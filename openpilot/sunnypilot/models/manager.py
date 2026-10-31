@@ -83,7 +83,9 @@ def _content_range_total(response: requests.Response) -> int | None:
 
 
 def _download_urls(url: str) -> tuple[str, ...]:
-  return tuple(dict.fromkeys((url, _mirror_url(url))))
+  # Prefer the mirror first: huggingface.co is frequently unreachable in CN and a per-piece
+  # connect timeout otherwise delays progress before every fallback.
+  return tuple(dict.fromkeys((_mirror_url(url), url)))
 
 
 def _probe_size(url: str) -> tuple[int, bool]:
@@ -397,7 +399,7 @@ class ModelManagerSP:
         validate_active_bundles(self.params, self.source_models)
         self.active_bundle = get_active_bundle(self.params, chestnut=self.chestnut_present)
 
-        if get_selected_bundle(self.params, "chestnut") is not None and get_selected_bundle(self.params, "qcom") is None:
+        if get_selected_bundle(self.params, "qcom") is None:
           if self.params.get("ModelManager_DownloadRef") is None:
             from openpilot.sunnypilot.models.model_name import DEFAULT_MODEL_REF
             self.params.put("ModelManager_DownloadRef", DEFAULT_MODEL_REF)

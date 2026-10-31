@@ -24,7 +24,7 @@ from openpilot.sunnypilot.models.helpers import (ACTIVE_BUNDLE_KEYS, get_active_
                                                   resolve_bundle_by_ref, validate_active_bundles, verify_file)
 
 # (connect, read) seconds. read is per-request inactivity, not a total cap
-DOWNLOAD_TIMEOUT = (30, 30)
+DOWNLOAD_TIMEOUT = (5, 30)  # fail over fast when a host is unreachable; keep a longer read timeout
 # HuggingFace throttles each connection to ~1-2 MB/s but not the connection count; 12 saturates the device link
 MAX_CONCURRENT_PIECES = 12
 PIECE_SIZE = 8 * 1024 * 1024

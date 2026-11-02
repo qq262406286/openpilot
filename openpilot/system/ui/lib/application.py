@@ -622,6 +622,13 @@ class GuiApplication(GuiApplicationExt):
       while not (self._window_close_requested or rl.window_should_close()):
         frame_start = time.monotonic()
 
+        # LanguageSetting can be changed from C3 Director or another Params writer.
+        # A full UI-process reload is required because some labels are created once.
+        multilang.sync_language()
+        if multilang.consume_reload_request():
+          self.request_close()
+          continue
+
         if PC:
           # Thread is not used on PC, need to manually add mouse events
           self._mouse._handle_mouse_event()

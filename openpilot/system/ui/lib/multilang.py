@@ -183,7 +183,7 @@ class Multilang:
       self._plurals = {}
 
   def change_language(self, language_code: str) -> bool:
-    if language_code not in self.codes.values():
+    if language_code not in self.codes:
       cloudlog.warning(f"Ignoring unsupported language: {language_code}")
       return False
     self._params.put("LanguageSetting", language_code, block=True)
@@ -204,7 +204,7 @@ class Multilang:
       language_code = str(self._params.get("LanguageSetting")).removeprefix("main_")
     except Exception:
       return False
-    if language_code in self.codes.values() and language_code != self._language:
+    if language_code in self.codes and language_code != self._language:
       self._language = language_code
       self.setup()
       self._reload_requested = True

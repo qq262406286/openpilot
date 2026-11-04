@@ -68,12 +68,12 @@
   {
     "full_check": false,
     "has_ab": true,
-    "hash": "79eb916305d4faab46eaf68085a1361670c739cf2be43e529115be32655f8337",
-    "hash_raw": "fb37211bc9376fb24ed0eb2e56d1b3551bf8f2cea4d7a7d7f59dc2c27f7652b1",
+    "hash": "0633a28954ae689ede1cd40f5982de2ffc89b3c405954a2d4f2d26f9cb6ca4a6",
+    "hash_raw": "9719e98794f46a445dafe3fdede8bb545a15d7b868366a84d40622f5f21b51c5",
     "name": "system",
-    "ondevice_hash": "fb37211bc9376fb24ed0eb2e56d1b3551bf8f2cea4d7a7d7f59dc2c27f7652b1",
+    "ondevice_hash": "9719e98794f46a445dafe3fdede8bb545a15d7b868366a84d40622f5f21b51c5",
     "size": 2147483648,
     "sparse": true,
-    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/system-79eb916305d4faab46eaf68085a1361670c739cf2be43e529115be32655f8337.img.xz"
+    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/system-0633a28954ae689ede1cd40f5982de2ffc89b3c405954a2d4f2d26f9cb6ca4a6.img.xz"
   }
 ]

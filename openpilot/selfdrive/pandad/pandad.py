@@ -159,7 +159,9 @@ def flash_panda(panda_serial: str):
     raise AssertionError
 
   set_cold_boot_required(False)
-  set_bootstub_provisioned(False)
+  # Keep the bootstub-provisioned marker for the lifetime of the device. If the
+  # app is slow to appear on a later boot, waiting for the bootstub is safe;
+  # reflashing the bootstub on every boot is not.
   panda.close()
 
 

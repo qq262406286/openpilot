@@ -210,10 +210,6 @@ def main() -> None:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
       bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
-      if bootstub_provisioned:
-        # The user has now started the required cold boot. Hide the old prompt
-        # while waiting for the already-provisioned bootstub to enumerate.
-        set_cold_boot_required(False)
 
       HARDWARE.reset_internal_panda()
       count += 1

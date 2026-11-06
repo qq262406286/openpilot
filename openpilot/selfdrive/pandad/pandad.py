@@ -16,18 +16,39 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.sunnypilot.selfdrive.pandad.rivian_long_flasher import flash_rivian_long
 
 PANDA_APP_BOOT_TIMEOUT = 6.0
+PANDA_POST_COLD_BOOT_TIMEOUT = 30.0
 PANDA_DFU_TIMEOUT = 5.0
 PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
 PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/params/d/PandaColdBootRequired")
+PANDA_BOOTSTUB_PROVISIONED = "PandaBootstubProvisioned"
+PANDA_BOOTSTUB_PROVISIONED_FN = Path("/data/params/d/PandaBootstubProvisioned")
+
+
+def get_bool_param(key: str, fallback_path: Path) -> bool:
+  try:
+    return Params().get_bool(key)
+  except UnknownKeyName:
+    try:
+      return fallback_path.read_text(encoding="utf-8").strip() == "1"
+    except OSError:
+      return False
+
+
+def set_bool_param(key: str, fallback_path: Path, value: bool) -> None:
+  try:
+    Params().put_bool(key, value, block=True)
+  except UnknownKeyName:
+    # Compatibility fallback for releases whose prebuilt libparams predates this key.
+    fallback_path.parent.mkdir(parents=True, exist_ok=True)
+    fallback_path.write_text("1" if value else "0", encoding="utf-8")
 
 
 def set_cold_boot_required(required: bool) -> None:
-  try:
-    Params().put_bool(PANDA_COLD_BOOT_REQUIRED, required, block=True)
-  except UnknownKeyName:
-    # Compatibility fallback for releases whose prebuilt libparams predates this key.
-    PANDA_COLD_BOOT_REQUIRED_FN.parent.mkdir(parents=True, exist_ok=True)
-    PANDA_COLD_BOOT_REQUIRED_FN.write_text("1" if required else "0", encoding="utf-8")
+  set_bool_param(PANDA_COLD_BOOT_REQUIRED, PANDA_COLD_BOOT_REQUIRED_FN, required)
+
+
+def set_bootstub_provisioned(provisioned: bool) -> None:
+  set_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN, provisioned)
 
 
 def wait_for_panda(timeout: float) -> list[str]:
@@ -90,6 +111,7 @@ def prepare_internal_bootstub() -> bool:
     raise
 
   cloudlog.warning("Bootstub flashed successfully; full power cycle required before app flashing")
+  set_bootstub_provisioned(True)
   set_cold_boot_required(True)
   return True
 
@@ -137,6 +159,7 @@ def flash_panda(panda_serial: str):
     raise AssertionError
 
   set_cold_boot_required(False)
+  set_bootstub_provisioned(False)
   panda.close()
 
 
@@ -184,22 +207,36 @@ def main() -> None:
   while not do_exit:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
+      bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
+      if bootstub_provisioned:
+        # The user has now started the required cold boot. Hide the old prompt
+        # while waiting for the already-provisioned bootstub to enumerate.
+        set_cold_boot_required(False)
+
       HARDWARE.reset_internal_panda()
       count += 1
 
       panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
       if not panda_serials:
-        cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
-        if prepare_internal_bootstub():
-          # A bootstub write must be followed by a real power cycle. Keep this
-          # process alive so manager does not immediately retry app flashing.
-          while not do_exit:
-            time.sleep(1)
-          break
-        panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
-        if not panda_serials:
-          cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
-          continue
+        if bootstub_provisioned:
+          cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
+          panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
+          if not panda_serials:
+            cloudlog.error("Provisioned bootstub did not enumerate after cold boot")
+            set_cold_boot_required(True)
+            continue
+        else:
+          cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
+          if prepare_internal_bootstub():
+            # A bootstub write must be followed by a real power cycle. Keep this
+            # process alive so manager does not immediately retry app flashing.
+            while not do_exit:
+              time.sleep(1)
+            break
+          panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+          if not panda_serials:
+            cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
+            continue
 
       panda_serials = Panda.list()
       if len(panda_serials):

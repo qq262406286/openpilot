@@ -2505,3 +2505,11 @@ msgstr ""
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Reverse"
 msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Panda firmware recovery required"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Disconnect the C3XL from power for at least 10 seconds, then power it on again. A normal reboot will not work."
+msgstr ""

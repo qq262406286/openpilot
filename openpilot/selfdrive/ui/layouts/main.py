@@ -1,8 +1,12 @@
 import pyray as rl
 from enum import IntEnum
+from pathlib import Path
 import openpilot.cereal.messaging as messaging
 from openpilot.system.ui.lib.application import gui_app
-from openpilot.system.ui.widgets import Widget
+from openpilot.system.ui.lib.multilang import tr
+from openpilot.system.ui.widgets import DialogResult, Widget
+from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
+from openpilot.common.params import UnknownKeyName
 from openpilot.selfdrive.ui.layouts.sidebar import Sidebar, SIDEBAR_WIDTH
 from openpilot.selfdrive.ui.layouts.home import HomeLayout
 from openpilot.selfdrive.ui.layouts.settings.settings import SettingsLayout, PanelType
@@ -31,6 +35,8 @@ class MainLayout(Widget):
     self._sidebar = Sidebar()
     self._current_mode = MainState.HOME
     self._prev_onroad = False
+    self._cold_boot_dialog = None
+    self._cold_boot_acknowledged = False
 
     # Initialize layouts
     self._home_layout = HomeLayout()
@@ -61,8 +67,39 @@ class MainLayout(Widget):
       layout.hide_event()
 
   def _render(self, _):
+    self._maybe_show_cold_boot_dialog()
     self._handle_onroad_transition()
     self._render_main_content()
+
+  def _cold_boot_required(self):
+    try:
+      return ui_state.params.get_bool("PandaColdBootRequired")
+    except UnknownKeyName:
+      try:
+        return Path("/data/params/d/PandaColdBootRequired").read_text(encoding="utf-8").strip() == "1"
+      except OSError:
+        return False
+
+  def _maybe_show_cold_boot_dialog(self):
+    required = self._cold_boot_required()
+    if not required:
+      self._cold_boot_acknowledged = False
+      return
+    if self._cold_boot_dialog is not None or self._cold_boot_acknowledged or ui_state.started:
+      return
+
+    message = (
+      "<h2>" + tr("Panda firmware recovery required") + "</h2>"
+      "<p>" + tr("Disconnect the C3XL from power for at least 10 seconds, then power it on again. A normal reboot will not work.") + "</p>"
+    )
+    self._cold_boot_dialog = ConfirmDialog(
+      message, tr("OK"), rich=True, cancel_text="", callback=self._on_cold_boot_dialog_closed
+    )
+    gui_app.push_widget(self._cold_boot_dialog)
+
+  def _on_cold_boot_dialog_closed(self, _result: DialogResult):
+    self._cold_boot_dialog = None
+    self._cold_boot_acknowledged = True
 
   def _setup_callbacks(self):
     self._sidebar.set_callbacks(on_settings=self._on_settings_clicked,

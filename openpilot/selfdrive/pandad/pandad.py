@@ -5,16 +5,93 @@ import usb1
 import time
 import signal
 import subprocess
+from pathlib import Path
 
 from panda import Panda, PandaDFU, PandaProtocolMismatch, McuType, FW_PATH
 from openpilot.common.basedir import BASEDIR
-from openpilot.common.params import Params
+from openpilot.common.params import Params, UnknownKeyName
 from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
 
 from openpilot.sunnypilot.selfdrive.pandad.rivian_long_flasher import flash_rivian_long
 
-MAX_NORMAL_RESETS_BEFORE_RECOVERY = 1
+PANDA_APP_BOOT_TIMEOUT = 6.0
+PANDA_DFU_TIMEOUT = 5.0
+PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
+PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/params/d/PandaColdBootRequired")
+
+
+def set_cold_boot_required(required: bool) -> None:
+  try:
+    Params().put_bool(PANDA_COLD_BOOT_REQUIRED, required, block=True)
+  except UnknownKeyName:
+    # Compatibility fallback for releases whose prebuilt libparams predates this key.
+    PANDA_COLD_BOOT_REQUIRED_FN.parent.mkdir(parents=True, exist_ok=True)
+    PANDA_COLD_BOOT_REQUIRED_FN.write_text("1" if required else "0", encoding="utf-8")
+
+
+def wait_for_panda(timeout: float) -> list[str]:
+  deadline = time.monotonic() + timeout
+  while time.monotonic() < deadline:
+    # Prefer the internal SPI panda so an external USB panda can never hide a
+    # blank or disconnected internal board during first-boot provisioning.
+    try:
+      spi_serials = Panda.spi_list()
+    except Exception:
+      spi_serials = []
+    if spi_serials:
+      return spi_serials
+
+    for serial in Panda.usb_list():
+      try:
+        with Panda(serial) as panda:
+          if panda.is_internal():
+            return [serial]
+      except Exception:
+        pass
+    time.sleep(0.2)
+  return []
+
+
+def wait_for_internal_dfu(timeout: float) -> list[str]:
+  deadline = time.monotonic() + timeout
+  while time.monotonic() < deadline:
+    dfu_serials = PandaDFU.spi_list()
+    if dfu_serials:
+      return dfu_serials
+    time.sleep(0.2)
+  return []
+
+
+def prepare_internal_bootstub() -> bool:
+  """Enter the ROM bootloader and provision the packaged bootstub.
+
+  Returns True when the panda must be fully powered off before app flashing.
+  The ROM path is only used when no app enumerated after the normal boot window.
+  """
+  HARDWARE.recover_internal_panda()
+  dfu_serials = wait_for_internal_dfu(PANDA_DFU_TIMEOUT)
+  if not dfu_serials:
+    cloudlog.error("Internal panda ROM bootloader did not appear; cold boot required")
+    set_cold_boot_required(True)
+    return True
+
+  serial = dfu_serials[0]
+  cloudlog.info(f"Internal panda ROM bootloader found: {serial}")
+  try:
+    with PandaDFU(serial) as dfu:
+      bootstub_fn = os.path.join(FW_PATH, dfu.get_mcu_type().config.bootstub_fn)
+      with open(bootstub_fn, "rb") as f:
+        bootstub = f.read()
+      cloudlog.info(f"Flashing internal panda bootstub ({len(bootstub)} bytes)")
+      dfu.program_bootstub(bootstub)
+  except Exception:
+    set_cold_boot_required(True)
+    raise
+
+  cloudlog.warning("Bootstub flashed successfully; full power cycle required before app flashing")
+  set_cold_boot_required(True)
+  return True
 
 
 def get_expected_signature() -> bytes:
@@ -59,6 +136,7 @@ def flash_panda(panda_serial: str):
     cloudlog.info("Version mismatch after flashing, exiting")
     raise AssertionError
 
+  set_cold_boot_required(False)
   panda.close()
 
 
@@ -103,42 +181,25 @@ def main() -> None:
     cloudlog.exception("pandad.uncaught_exception")
 
   count = 0
-  recover_attempts = 0
   while not do_exit:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
       HARDWARE.reset_internal_panda()
       count += 1
-      # The internal SPI panda can take a while (up to ~60s on occasion) to
-      # boot its app after a reset, so wait generously.
-      panda_serials: list[str] = []
-      for _ in range(120):
-        panda_serials = Panda.list()
-        if panda_serials:
-          try:
-            with Panda(panda_serials[0]) as p:
-              if not p.bootstub:
-                break
-          except Exception:
-            pass
-        time.sleep(0.5)
-      if not panda_serials:
-        # Allow one full boot window for an existing app to appear. If it
-        # still does not enumerate, recover through the ROM bootloader instead
-        # of leaving users in a multi-minute retry loop after an update.
-        if not PandaDFU.list() and recover_attempts < MAX_NORMAL_RESETS_BEFORE_RECOVERY:
-          recover_attempts += 1
-          cloudlog.warning(f"Panda did not appear after reset ({recover_attempts}/{MAX_NORMAL_RESETS_BEFORE_RECOVERY}), retrying normal reset...")
-          continue
-        cloudlog.info("Panda missing after normal resets, entering ROM bootloader (recover)...")
-        HARDWARE.recover_internal_panda()
-        time.sleep(2)
 
-      # Flash all Pandas in DFU mode
-      for serial in PandaDFU.list():
-        cloudlog.info(f"Panda in DFU mode found, flashing recovery {serial}")
-        PandaDFU(serial).recover()
-        time.sleep(1)
+      panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+      if not panda_serials:
+        cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
+        if prepare_internal_bootstub():
+          # A bootstub write must be followed by a real power cycle. Keep this
+          # process alive so manager does not immediately retry app flashing.
+          while not do_exit:
+            time.sleep(1)
+          break
+        panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+        if not panda_serials:
+          cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
+          continue
 
       panda_serials = Panda.list()
       if len(panda_serials):

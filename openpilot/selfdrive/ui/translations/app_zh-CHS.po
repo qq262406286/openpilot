@@ -2508,3 +2508,11 @@ msgstr "由 {} 驱动。若行程中失败，{} 将接管直到下次行程。"
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已订阅"
+
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Panda firmware recovery required"
+msgstr "Panda 恢复需要完整断电"
+
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Disconnect the C3XL from power for at least 10 seconds, then power it on again. A normal reboot will not work."
+msgstr "请断开 C3XL 电源，等待至少 10 秒后再上电。普通重启无效。"

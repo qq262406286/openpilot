@@ -331,6 +331,7 @@ extern CurvatureSteeringState curvature_state;
 
 // This flag allows AEB to be commanded from openpilot.
 #define ALT_EXP_ALLOW_AEB 16
+#define ALT_EXP_GM_REMAP_CANCEL_TO_DISTANCE 64
 
 extern int alternative_experience;
 

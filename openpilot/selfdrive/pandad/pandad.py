@@ -19,9 +19,9 @@ PANDA_APP_BOOT_TIMEOUT = 6.0
 PANDA_POST_COLD_BOOT_TIMEOUT = 30.0
 PANDA_DFU_TIMEOUT = 5.0
 PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
-PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/params/d/PandaColdBootRequired")
+PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/panda_cold_boot_required")
 PANDA_BOOTSTUB_PROVISIONED = "PandaBootstubProvisioned"
-PANDA_BOOTSTUB_PROVISIONED_FN = Path("/data/params/d/PandaBootstubProvisioned")
+PANDA_BOOTSTUB_PROVISIONED_FN = Path("/data/panda_bootstub_provisioned")
 
 
 def get_bool_param(key: str, fallback_path: Path) -> bool:

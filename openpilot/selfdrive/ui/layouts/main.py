@@ -76,7 +76,7 @@ class MainLayout(Widget):
       return ui_state.params.get_bool("PandaColdBootRequired")
     except UnknownKeyName:
       try:
-        return Path("/data/params/d/PandaColdBootRequired").read_text(encoding="utf-8").strip() == "1"
+        return Path("/data/panda_cold_boot_required").read_text(encoding="utf-8").strip() == "1"
       except OSError:
         return False
 

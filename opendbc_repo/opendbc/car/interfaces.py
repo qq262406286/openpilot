@@ -269,8 +269,11 @@ class CarInterfaceBase(ABC, CarInterfaceBaseSP):
     # get CarState
     ret, ret_sp = self.CS.update(self.can_parsers)
 
-    ret.canValid = all(cp.can_valid for cp in self.can_parsers.values())
-    ret.canTimeout = any(cp.bus_timeout for cp in self.can_parsers.values())
+    # Loopback only appears after openpilot starts transmitting and must not
+    # gate car validity at startup (notably GM camera-harness cars).
+    live_parsers = [cp for bus, cp in self.can_parsers.items() if bus != Bus.loopback]
+    ret.canValid = all(cp.can_valid for cp in live_parsers)
+    ret.canTimeout = any(cp.bus_timeout for cp in live_parsers)
 
     if ret.vEgoCluster == 0.0 and not self.v_ego_cluster_seen:
       ret.vEgoCluster = ret.vEgo

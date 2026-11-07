@@ -12,7 +12,7 @@ from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
 
 
-def panda_ready(timeout: float = 10.0) -> bool:
+def panda_ready(timeout: float = 15.0) -> bool:
   """Wait for the panda bootstub to hand off to the app and verify firmware."""
   start = time.monotonic()
   bootstub_warned = False
@@ -88,7 +88,7 @@ def main() -> None:
       count += 1
 
       HARDWARE.reset_internal_panda()
-      if not panda_ready(timeout=10.0):
+      if not panda_ready(timeout=15.0):
         flash_panda()
         assert panda_ready(timeout=15.0), "panda not ready after flashing"
 

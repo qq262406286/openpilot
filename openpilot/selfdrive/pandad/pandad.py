@@ -2,6 +2,7 @@
 # simple pandad wrapper that updates the panda first
 import os
 import signal
+import time
 import subprocess
 
 from panda import Panda, PandaDFU
@@ -11,39 +12,49 @@ from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
 
 
-def panda_ready() -> bool:
-  """Is the panda up and running the firmware we ship?"""
-  try:
-    # a healthy panda answers on SPI within ~200ms of reset
-    if not Panda.wait_for_panda(None, timeout=1):
-      cloudlog.warning("no panda found")
-      return False
-    with Panda(cli=False) as p:
-      if p.bootstub:
-        cloudlog.warning(f"panda stuck in bootstub, version {p.get_version()}")
-        return False
-      if not p.up_to_date():
-        cloudlog.warning(f"panda firmware out of date, version {p.get_version()}")
-        return False
-      return True
-  except Exception:
-    # e.g. SPI protocol mismatch with old firmware
-    cloudlog.exception("pandad.panda_check_failed")
-    return False
+def panda_ready(timeout: float = 10.0) -> bool:
+  """Wait for the panda bootstub to hand off to the app and verify firmware."""
+  start = time.monotonic()
+  bootstub_warned = False
+  error_logged = False
+  while time.monotonic() - start < timeout:
+    try:
+      if Panda.wait_for_panda(None, timeout=1):
+        with Panda(cli=False) as p:
+          if p.bootstub:
+            if not bootstub_warned:
+              cloudlog.warning(f"panda in bootstub, waiting for app, version {p.get_version()}")
+              bootstub_warned = True
+          elif not p.up_to_date():
+            cloudlog.warning(f"panda firmware out of date, version {p.get_version()}")
+            return False
+          else:
+            cloudlog.warning(f"panda app ready after {time.monotonic() - start:.2f}s")
+            return True
+    except Exception:
+      # e.g. SPI protocol mismatch while the MCU is still booting
+      if not error_logged:
+        cloudlog.exception("pandad.panda_check_failed")
+        error_logged = True
+    time.sleep(0.1)
+
+  cloudlog.warning(f"no ready panda after {timeout:.1f}s")
+  return False
 
 
 def flash_panda() -> None:
   """Reflash bootstub + app from the ST bootloader. Works from any state the panda can be in."""
+  start = time.monotonic()
   cloudlog.warning("flashing panda")
   HARDWARE.recover_internal_panda()
   assert Panda.wait_for_dfu(None, timeout=5), "panda didn't enter DFU"
   with PandaDFU(None) as dfu:
     dfu.recover()
 
-  assert Panda.wait_for_panda(None, timeout=5), "panda didn't boot into bootstub"
+  assert Panda.wait_for_panda(None, timeout=20), "panda didn't boot into bootstub"
   with Panda(cli=False) as p:
     p.flash()
-  cloudlog.warning("done flashing panda")
+  cloudlog.warning(f"done flashing panda after {time.monotonic() - start:.2f}s")
 
 
 def main() -> None:
@@ -77,9 +88,9 @@ def main() -> None:
       count += 1
 
       HARDWARE.reset_internal_panda()
-      if not panda_ready():
+      if not panda_ready(timeout=10.0):
         flash_panda()
-        assert panda_ready(), "panda not ready after flashing"
+        assert panda_ready(timeout=15.0), "panda not ready after flashing"
 
       # run real pandad
       os.environ['MANAGER_DAEMON'] = 'pandad'

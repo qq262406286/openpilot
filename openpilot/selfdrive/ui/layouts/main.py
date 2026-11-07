@@ -1,6 +1,7 @@
 import pyray as rl
 from enum import IntEnum
 from pathlib import Path
+import time
 import openpilot.cereal.messaging as messaging
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.lib.multilang import tr
@@ -37,6 +38,7 @@ class MainLayout(Widget):
     self._prev_onroad = False
     self._cold_boot_dialog = None
     self._cold_boot_acknowledged = False
+    self._cold_boot_started_at = time.monotonic()
 
     # Initialize layouts
     self._home_layout = HomeLayout()
@@ -71,7 +73,28 @@ class MainLayout(Widget):
     self._handle_onroad_transition()
     self._render_main_content()
 
+  def _clear_cold_boot_required(self):
+    try:
+      ui_state.params.put_bool("PandaColdBootRequired", False, block=False)
+    except UnknownKeyName:
+      pass
+    try:
+      Path("/data/panda_cold_boot_required").unlink(missing_ok=True)
+    except OSError:
+      pass
+
   def _cold_boot_required(self):
+    # A healthy Panda is authoritative. This also clears stale markers left by
+    # an older release or an interrupted recovery.
+    if ui_state.sm.seen["pandaStates"] and ui_state.sm.alive["pandaStates"]:
+      self._clear_cold_boot_required()
+      return False
+
+    # Do not show a recovery dialog during the normal startup window while
+    # pandad is still waiting for the internal Panda bootstub.
+    if time.monotonic() - self._cold_boot_started_at < 30.0:
+      return False
+
     try:
       return ui_state.params.get_bool("PandaColdBootRequired")
     except UnknownKeyName:

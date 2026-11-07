@@ -4,12 +4,31 @@ import os
 import signal
 import time
 import subprocess
+from pathlib import Path
 
 from panda import Panda, PandaDFU
 from openpilot.common.basedir import BASEDIR
-from openpilot.common.params import Params
+from openpilot.common.params import Params, UnknownKeyName
 from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
+
+PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
+PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/panda_cold_boot_required")
+
+
+def set_cold_boot_required(required: bool) -> None:
+  try:
+    Params().put_bool(PANDA_COLD_BOOT_REQUIRED, required, block=True)
+  except UnknownKeyName:
+    # Compatibility for prebuilt params libraries that do not yet contain the key.
+    PANDA_COLD_BOOT_REQUIRED_FN.parent.mkdir(parents=True, exist_ok=True)
+    PANDA_COLD_BOOT_REQUIRED_FN.write_text("1" if required else "0", encoding="utf-8")
+
+  if not required:
+    try:
+      PANDA_COLD_BOOT_REQUIRED_FN.unlink(missing_ok=True)
+    except OSError:
+      pass
 
 
 def panda_ready(timeout: float = 15.0) -> bool:
@@ -30,6 +49,7 @@ def panda_ready(timeout: float = 15.0) -> bool:
             return False
           else:
             cloudlog.warning(f"panda app ready after {time.monotonic() - start:.2f}s")
+            set_cold_boot_required(False)
             return True
     except Exception:
       # e.g. SPI protocol mismatch while the MCU is still booting
@@ -89,8 +109,13 @@ def main() -> None:
 
       HARDWARE.reset_internal_panda()
       if not panda_ready(timeout=15.0):
-        flash_panda()
-        assert panda_ready(timeout=15.0), "panda not ready after flashing"
+        try:
+          flash_panda()
+          assert panda_ready(timeout=15.0), "panda not ready after flashing"
+        except Exception:
+          set_cold_boot_required(True)
+          raise
+        set_cold_boot_required(False)
 
       # run real pandad
       os.environ['MANAGER_DAEMON'] = 'pandad'

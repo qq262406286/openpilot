@@ -149,7 +149,7 @@ class CarInterface(CarInterfaceBase):
   RadarInterface = RadarInterface
 
   @staticmethod
-  def get_pid_accel_limits(CP, current_speed, cruise_speed):
+  def get_pid_accel_limits(CP, CP_SP, current_speed, cruise_speed):
     if CP.deprecated.enableGasInterceptor and bool(CP.flags & GMFlags.PEDAL_LONG.value):
       if CP.carFingerprint == CAR.CHEVROLET_BOLT_ACC_2022_2023_PEDAL:
         accel_min = CarControllerParams.ACCEL_MIN

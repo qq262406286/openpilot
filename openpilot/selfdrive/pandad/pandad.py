@@ -93,9 +93,12 @@ def prepare_internal_bootstub() -> bool:
   HARDWARE.recover_internal_panda()
   dfu_serials = wait_for_internal_dfu(PANDA_DFU_TIMEOUT)
   if not dfu_serials:
-    cloudlog.error("Internal panda ROM bootloader did not appear; cold boot required")
-    set_cold_boot_required(True)
-    return True
+    # A power cycle cannot create a bootstub that was never written. Do not ask
+    # the user to cold boot in this case; keep the recovery failure as a log
+    # and let the next retry attempt the ROM bootloader again.
+    cloudlog.error("Internal panda ROM bootloader did not appear; hardware bootstub recovery required")
+    set_cold_boot_required(False)
+    return False
 
   serial = dfu_serials[0]
   cloudlog.info(f"Internal panda ROM bootloader found: {serial}")
@@ -107,7 +110,7 @@ def prepare_internal_bootstub() -> bool:
       cloudlog.info(f"Flashing internal panda bootstub ({len(bootstub)} bytes)")
       dfu.program_bootstub(bootstub)
   except Exception:
-    set_cold_boot_required(True)
+    set_cold_boot_required(False)
     raise
 
   cloudlog.warning("Bootstub flashed successfully; full power cycle required before app flashing")
@@ -211,10 +214,9 @@ def main() -> None:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
       bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
-      if bootstub_provisioned:
-        # The user has now started the required cold boot. Hide the old prompt
-        # while waiting for the already-provisioned bootstub to enumerate.
-        set_cold_boot_required(False)
+      # A cold-boot prompt is only actionable after a bootstub was successfully
+      # written. Clear any stale prompt while entering a new recovery attempt.
+      set_cold_boot_required(False)
 
       HARDWARE.reset_internal_panda()
       count += 1

@@ -1,80 +1,185 @@
 #!/usr/bin/env python3
 # simple pandad wrapper that updates the panda first
 import os
-import signal
+import usb1
 import time
+import signal
 import subprocess
 from pathlib import Path
 
-from panda import Panda, PandaDFU
+from panda import Panda, PandaDFU, PandaProtocolMismatch, McuType, FW_PATH
 from openpilot.common.basedir import BASEDIR
 from openpilot.common.params import Params, UnknownKeyName
 from openpilot.common.hardware import HARDWARE
 from openpilot.common.swaglog import cloudlog
 
+from openpilot.sunnypilot.selfdrive.pandad.rivian_long_flasher import flash_rivian_long
+
+PANDA_APP_BOOT_TIMEOUT = 15.0
+PANDA_POST_COLD_BOOT_TIMEOUT = 60.0
+PANDA_DFU_TIMEOUT = 5.0
 PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
 PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/panda_cold_boot_required")
+PANDA_BOOTSTUB_PROVISIONED = "PandaBootstubProvisioned"
+PANDA_BOOTSTUB_PROVISIONED_FN = Path("/data/panda_bootstub_provisioned")
+
+
+def get_bool_param(key: str, fallback_path: Path) -> bool:
+  try:
+    return Params().get_bool(key)
+  except UnknownKeyName:
+    try:
+      return fallback_path.read_text(encoding="utf-8").strip() == "1"
+    except OSError:
+      return False
+
+
+def set_bool_param(key: str, fallback_path: Path, value: bool) -> None:
+  try:
+    Params().put_bool(key, value, block=True)
+  except UnknownKeyName:
+    # Compatibility fallback for releases whose prebuilt libparams predates this key.
+    fallback_path.parent.mkdir(parents=True, exist_ok=True)
+    fallback_path.write_text("1" if value else "0", encoding="utf-8")
 
 
 def set_cold_boot_required(required: bool) -> None:
-  try:
-    Params().put_bool(PANDA_COLD_BOOT_REQUIRED, required, block=True)
-  except UnknownKeyName:
-    # Compatibility for prebuilt params libraries that do not yet contain the key.
-    PANDA_COLD_BOOT_REQUIRED_FN.parent.mkdir(parents=True, exist_ok=True)
-    PANDA_COLD_BOOT_REQUIRED_FN.write_text("1" if required else "0", encoding="utf-8")
+  set_bool_param(PANDA_COLD_BOOT_REQUIRED, PANDA_COLD_BOOT_REQUIRED_FN, required)
 
-  if not required:
+
+def set_bootstub_provisioned(provisioned: bool) -> None:
+  set_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN, provisioned)
+
+
+def wait_for_panda(timeout: float) -> list[str]:
+  deadline = time.monotonic() + timeout
+  while time.monotonic() < deadline:
+    # Prefer the internal SPI panda so an external USB panda can never hide a
+    # blank or disconnected internal board during first-boot provisioning.
     try:
-      PANDA_COLD_BOOT_REQUIRED_FN.unlink(missing_ok=True)
-    except OSError:
-      pass
-
-
-def panda_ready(timeout: float = 15.0) -> bool:
-  """Wait for the panda bootstub to hand off to the app and verify firmware."""
-  start = time.monotonic()
-  bootstub_warned = False
-  error_logged = False
-  while time.monotonic() - start < timeout:
-    try:
-      if Panda.wait_for_panda(None, timeout=1):
-        with Panda(cli=False) as p:
-          if p.bootstub:
-            if not bootstub_warned:
-              cloudlog.warning(f"panda in bootstub, waiting for app, version {p.get_version()}")
-              bootstub_warned = True
-          elif not p.up_to_date():
-            cloudlog.warning(f"panda firmware out of date, version {p.get_version()}")
-            return False
-          else:
-            cloudlog.warning(f"panda app ready after {time.monotonic() - start:.2f}s")
-            set_cold_boot_required(False)
-            return True
+      spi_serials = Panda.spi_list()
     except Exception:
-      # e.g. SPI protocol mismatch while the MCU is still booting
-      if not error_logged:
-        cloudlog.exception("pandad.panda_check_failed")
-        error_logged = True
-    time.sleep(0.1)
+      spi_serials = []
+    if spi_serials:
+      return spi_serials
 
-  cloudlog.warning(f"no ready panda after {timeout:.1f}s")
-  return False
+    for serial in Panda.usb_list():
+      try:
+        with Panda(serial) as panda:
+          if panda.is_internal():
+            return [serial]
+      except Exception:
+        pass
+    time.sleep(0.2)
+  return []
 
 
-def flash_panda() -> None:
-  """Reflash bootstub + app from the ST bootloader. Works from any state the panda can be in."""
-  start = time.monotonic()
-  cloudlog.warning("flashing panda")
+def wait_for_internal_dfu(timeout: float) -> list[str]:
+  deadline = time.monotonic() + timeout
+  while time.monotonic() < deadline:
+    dfu_serials = PandaDFU.spi_list()
+    if dfu_serials:
+      return dfu_serials
+    time.sleep(0.2)
+  return []
+
+
+def prepare_internal_bootstub() -> bool:
+  """Enter the ROM bootloader and provision the packaged bootstub.
+
+  Returns True when the panda must be fully powered off before app flashing.
+  The ROM path is only used when no app enumerated after the normal boot window.
+  """
   HARDWARE.recover_internal_panda()
-  assert Panda.wait_for_dfu(None, timeout=5), "panda didn't enter DFU"
-  with PandaDFU(None) as dfu:
-    dfu.recover()
+  dfu_serials = wait_for_internal_dfu(PANDA_DFU_TIMEOUT)
+  if not dfu_serials:
+    cloudlog.error("Internal panda ROM bootloader did not appear; cold boot required")
+    set_cold_boot_required(True)
+    return True
 
-  assert Panda.wait_for_panda(None, timeout=20), "panda didn't boot into bootstub"
-  with Panda(cli=False) as p:
-    p.flash()
-  cloudlog.warning(f"done flashing panda after {time.monotonic() - start:.2f}s")
+  serial = dfu_serials[0]
+  cloudlog.info(f"Internal panda ROM bootloader found: {serial}")
+  try:
+    with PandaDFU(serial) as dfu:
+      bootstub_fn = os.path.join(FW_PATH, dfu.get_mcu_type().config.bootstub_fn)
+      with open(bootstub_fn, "rb") as f:
+        bootstub = f.read()
+      cloudlog.info(f"Flashing internal panda bootstub ({len(bootstub)} bytes)")
+      dfu.program_bootstub(bootstub)
+  except Exception:
+    set_cold_boot_required(True)
+    raise
+
+  cloudlog.warning("Bootstub flashed successfully; full power cycle required before app flashing")
+  set_bootstub_provisioned(True)
+  set_cold_boot_required(True)
+  return True
+
+
+def get_expected_signature() -> bytes:
+  fn = os.path.join(FW_PATH, McuType.H7.config.app_fn)
+  return Panda.get_signature_from_firmware(fn)
+
+def flash_panda(panda_serial: str):
+  panda = Panda(panda_serial)
+
+  # skip flashing if the detected panda is not supported
+  if panda.get_type() not in Panda.SUPPORTED_DEVICES:
+    cloudlog.warning(f"Panda {panda_serial} is not supported (hw_type: {panda.get_type()}), skipping flash...")
+    panda.close()
+    return
+
+  fw_signature = get_expected_signature()
+  internal_panda = panda.is_internal()
+
+  panda_version = "bootstub" if panda.bootstub else panda.get_version()
+  panda_signature = b"" if panda.bootstub else panda.get_signature()
+  cloudlog.warning(f"Panda {panda_serial} connected, version: {panda_version}, signature {panda_signature.hex()[:16]}, expected {fw_signature.hex()[:16]}")
+
+  if panda.bootstub or panda_signature != fw_signature:
+    cloudlog.info("Panda firmware out of date, update required")
+    panda.flash()
+    cloudlog.info("Done flashing")
+
+  if panda.bootstub:
+    bootstub_version = panda.get_version()
+    cloudlog.info(f"Flashed firmware not booting, flashing development bootloader. {bootstub_version=}, {internal_panda=}")
+    if internal_panda:
+      HARDWARE.recover_internal_panda()
+    panda.recover(reset=(not internal_panda))
+    cloudlog.info("Done flashing bootstub")
+
+  if panda.bootstub:
+    cloudlog.info("Panda still not booting, exiting")
+    raise AssertionError
+
+  panda_signature = panda.get_signature()
+  if panda_signature != fw_signature:
+    cloudlog.info("Version mismatch after flashing, exiting")
+    raise AssertionError
+
+  set_bootstub_provisioned(True)
+  set_cold_boot_required(False)
+  # Keep the bootstub-provisioned marker for the lifetime of the device. If the
+  # app is slow to appear on a later boot, waiting for the bootstub is safe;
+  # reflashing the bootstub on every boot is not.
+  panda.close()
+
+
+def check_panda_support(panda_serials: list[str]) -> list[str]:
+  spi_serials = set(Panda.spi_list())
+  for serial in panda_serials:
+    if serial in spi_serials:
+      return [serial]
+
+  for serial in panda_serials:
+    panda = Panda(serial)
+    is_internal = panda.is_internal()
+    panda.close()
+    if is_internal:
+      return [serial]
+
+  return []
 
 
 def main() -> None:
@@ -105,22 +210,58 @@ def main() -> None:
   while not do_exit:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
-      count += 1
-
-      HARDWARE.reset_internal_panda()
-      if not panda_ready(timeout=15.0):
-        try:
-          flash_panda()
-          assert panda_ready(timeout=15.0), "panda not ready after flashing"
-        except Exception:
-          set_cold_boot_required(True)
-          raise
+      bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
+      if bootstub_provisioned:
+        # The user has now started the required cold boot. Hide the old prompt
+        # while waiting for the already-provisioned bootstub to enumerate.
         set_cold_boot_required(False)
 
-      # run real pandad
-      os.environ['MANAGER_DAEMON'] = 'pandad'
-      process = subprocess.Popen(["./pandad"], cwd=os.path.join(BASEDIR, "openpilot/selfdrive/pandad"))
-      process.wait()
+      HARDWARE.reset_internal_panda()
+      count += 1
+
+      panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+      if not panda_serials:
+        if bootstub_provisioned:
+          cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
+          panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
+          if not panda_serials:
+            cloudlog.error("Provisioned bootstub did not enumerate after cold boot")
+            set_cold_boot_required(True)
+            continue
+        else:
+          cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
+          if prepare_internal_bootstub():
+            # A bootstub write must be followed by a real power cycle. Keep this
+            # process alive so manager does not immediately retry app flashing.
+            while not do_exit:
+              time.sleep(1)
+            break
+          panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+          if not panda_serials:
+            cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
+            continue
+
+      panda_serials = Panda.list()
+      if len(panda_serials):
+        # custom flasher for xnor's Rivian Longitudinal Upgrade Kit
+        flash_rivian_long(panda_serials)
+        # find the internal supported panda (e.g. skip external Black Panda)
+        panda_serials = check_panda_support(panda_serials)
+
+        assert len(panda_serials) == 1
+        cloudlog.info(f"{len(panda_serials)} panda found, connecting - {panda_serials}")
+        flash_panda(panda_serials[0])
+
+        # run real pandad
+        os.environ['MANAGER_DAEMON'] = 'pandad'
+        process = subprocess.Popen(["./pandad"], cwd=os.path.join(BASEDIR, "openpilot/selfdrive/pandad"))
+        process.wait()
+    # TODO: wrap all panda exceptions in a base panda exception
+    except (usb1.USBErrorNoDevice, usb1.USBErrorPipe):
+      # a panda was disconnected while setting everything up. let's try again
+      cloudlog.exception("Panda USB exception while setting up")
+    except PandaProtocolMismatch:
+      cloudlog.exception("pandad.protocol_mismatch")
     except Exception:
       cloudlog.exception("pandad.uncaught_exception")
 

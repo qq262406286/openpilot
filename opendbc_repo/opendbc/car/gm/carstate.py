@@ -572,7 +572,7 @@ class CarState(CarStateBase):
 
     if CP.networkLocation == NetworkLocation.fwdCamera:
       pt_messages += [
-        ("ASCMLKASteeringCmd", 0),
+        ("ASCMLKASteeringCmd", float('nan')),
       ]
 
     if CP.transmissionType == TransmissionType.direct:
@@ -622,7 +622,7 @@ class CarState(CarStateBase):
         ]
 
     loopback_messages = [
-      ("ASCMLKASteeringCmd", 0),
+      ("ASCMLKASteeringCmd", float('nan')),
     ]
 
     return {

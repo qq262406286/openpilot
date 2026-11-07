@@ -227,8 +227,11 @@ def main() -> None:
           cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
           panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
           if not panda_serials:
-            cloudlog.error("Provisioned bootstub did not enumerate after cold boot")
-            set_cold_boot_required(True)
+            # The cold boot has already happened. Asking for another one cannot
+            # create a working bootstub, so surface this as a hardware recovery
+            # failure instead of showing the misleading cold-boot prompt.
+            cloudlog.error("Provisioned bootstub did not enumerate after cold boot; hardware bootstub recovery required")
+            set_cold_boot_required(False)
             continue
         else:
           cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")

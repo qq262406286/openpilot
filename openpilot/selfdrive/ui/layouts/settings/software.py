@@ -190,8 +190,9 @@ class SoftwareLayout(Widget):
     gui_app.push_widget(dialog)
 
   def _on_extract_secoc(self):
-    warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay "
-                 "in Not Ready to Drive for more than 5 minutes. Continue?")
+    warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "
+                 "to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. "
+                 "Before retrying, run the engine for 5 minutes. Continue?")
 
     def handle_extract_confirmation(result: DialogResult):
       if result == DialogResult.CONFIRM:

@@ -1026,7 +1026,7 @@ msgid "EXTRACT"
 msgstr "提取"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay in Not Ready to Drive for more than 5 minutes. Continue?"
+msgid "Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. Before retrying, run the engine for 5 minutes. Continue?"
 msgstr "仅适用于受支持的 2021-2023 款丰田车辆。请将车辆置于 IGNITION ON / Not Ready to Drive 且发动机不运行，关闭空调；每次停留不要超过 5 分钟。需要重试时，先启动发动机运行 5 分钟。是否继续？"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py

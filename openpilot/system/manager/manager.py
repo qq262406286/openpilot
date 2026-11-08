@@ -119,42 +119,39 @@ def manager_cleanup() -> None:
 def run_tsk_extract(params: Params) -> None:
   """Run the Toyota TSK extractor without pandad holding the CAN interface."""
   params.remove("DumpSecOC")
+  params.remove("TSKExtractResult")
+  params.put_bool("TSKExtractRunning", True, block=True)
 
-  if not params.get_bool("IsOffroad"):
-    output = "TSK key extraction is only available while offroad."
-  else:
-    for process_name in ("pandad", "_pandad"):
-      process = managed_processes.get(process_name)
-      if process is not None:
-        process.stop(block=True)
+  try:
+    if not params.get_bool("IsOffroad"):
+      output = "TSK key extraction is only available while offroad."
+    else:
+      for process_name in ("pandad", "_pandad"):
+        process = managed_processes.get(process_name)
+        if process is not None:
+          process.stop(block=True)
 
-    env = os.environ.copy()
-    env["PYTHONPATH"] = BASEDIR + os.pathsep + env.get("PYTHONPATH", "")
-    env["PWD"] = BASEDIR
-    script = os.path.join(BASEDIR, "openpilot", "tools", "tsk_extract.py")
+      env = os.environ.copy()
+      env["PYTHONPATH"] = BASEDIR + os.pathsep + env.get("PYTHONPATH", "")
+      env["PWD"] = BASEDIR
+      script = os.path.join(BASEDIR, "openpilot", "tools", "tsk_extract.py")
 
-    try:
-      result = subprocess.run([sys.executable, script], cwd=BASEDIR, env=env, capture_output=True, text=True,
-                              timeout=120, check=False)
-      details = "\n".join(part.strip() for part in (result.stdout, result.stderr) if part.strip())
-      if result.returncode == 0:
-        output = "TSK key extraction completed successfully.\n\n" + details
-      else:
-        output = f"TSK key extraction failed (exit {result.returncode}).\n\n" + details
-    except subprocess.TimeoutExpired:
-      output = "TSK key extraction timed out after 120 seconds."
-
-  cloudlog.info(output)
-
-  # TextWindow and the raylib UI both render to the framebuffer. Stop the UI
-  # first so the result is shown without flickering two independent screens.
-  ui_process = managed_processes.get("ui")
-  if ui_process is not None:
-    ui_process.stop(block=True)
-  time.sleep(0.2)
-
-  with TextWindow(output) as text_window:
-    text_window.wait_for_exit()
+      try:
+        result = subprocess.run([sys.executable, script], cwd=BASEDIR, env=env, capture_output=True, text=True,
+                                timeout=120, check=False)
+        details = "\n".join(part.strip() for part in (result.stdout, result.stderr) if part.strip())
+        if result.returncode == 0:
+          output = "TSK key extraction completed successfully.\n\n" + details
+        else:
+          output = f"TSK key extraction failed (exit {result.returncode}).\n\n" + details
+      except subprocess.TimeoutExpired:
+        output = "TSK key extraction timed out after 120 seconds."
+  except Exception as exc:
+    output = f"TSK key extraction failed: {exc}"
+  finally:
+    cloudlog.info(output)
+    params.put("TSKExtractResult", output, block=True)
+    params.put_bool("TSKExtractRunning", False, block=True)
 
 
 def manager_thread() -> None:

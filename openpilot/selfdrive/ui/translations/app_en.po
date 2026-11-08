@@ -1007,6 +1007,22 @@ msgstr "EXTRACT"
 msgid "Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay in Not Ready to Drive for more than 5 minutes. Continue?"
 msgstr "Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay in Not Ready to Drive for more than 5 minutes. Continue?"
 
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "EXTRACTING"
+msgstr "EXTRACTING"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "TSK Key Extraction Result"
+msgstr "TSK Key Extraction Result"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Retry"
+msgstr "Retry"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Return"
+msgstr "Return"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP Address"

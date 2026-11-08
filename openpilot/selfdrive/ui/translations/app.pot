@@ -532,6 +532,22 @@ msgid "Only use this on supported 2021-2023 Toyota vehicles. Keep the engine run
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "EXTRACTING"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "TSK Key Extraction Result"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Retry"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Return"
+msgstr ""
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Target Branch"
 msgstr ""
 

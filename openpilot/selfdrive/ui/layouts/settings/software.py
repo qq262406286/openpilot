@@ -63,6 +63,9 @@ class SoftwareLayout(Widget):
     self._install_btn = button_item(lambda: tr("Install Update"), lambda: tr("INSTALL"), callback=self._on_install_update)
     self._install_btn.set_visible(False)
 
+    self._extract_secoc_btn = button_item(lambda: tr("Extract SecOC Key"), lambda: tr("EXTRACT"),
+                                          callback=self._on_extract_secoc)
+
     # Track waiting-for-updater transition to avoid brief re-enable while still idle
     self._waiting_for_updater = False
     self._waiting_start_ts: float = 0.0
@@ -77,6 +80,7 @@ class SoftwareLayout(Widget):
       self._version_item,
       self._download_btn,
       self._install_btn,
+      self._extract_secoc_btn,
     ], line_separator=True, spacing=0)
 
   def show_event(self):
@@ -143,6 +147,7 @@ class SoftwareLayout(Widget):
 
     # Update install button
     self._install_btn.set_visible(ui_state.is_offroad() and update_available)
+    self._extract_secoc_btn.set_visible(ui_state.is_offroad())
     if update_available:
       new_desc = ui_state.params.get("UpdaterNewDescription") or ""
       new_release_notes = (ui_state.params.get("UpdaterNewReleaseNotes") or b"").decode("utf-8", "replace")
@@ -174,6 +179,17 @@ class SoftwareLayout(Widget):
         ui_state.params.put_bool("DoUninstall", True, block=True)
 
     dialog = ConfirmDialog(tr("Are you sure you want to uninstall?"), tr("Uninstall"), callback=handle_uninstall_confirmation)
+    gui_app.push_widget(dialog)
+
+  def _on_extract_secoc(self):
+    warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay "
+                 "in Not Ready to Drive for more than 5 minutes. Continue?")
+
+    def handle_extract_confirmation(result: DialogResult):
+      if result == DialogResult.CONFIRM:
+        ui_state.params.put_bool("DumpSecOC", True, block=True)
+
+    dialog = ConfirmDialog(warning, tr("Extract SecOC Key"), callback=handle_extract_confirmation)
     gui_app.push_widget(dialog)
 
   def _on_install_update(self):

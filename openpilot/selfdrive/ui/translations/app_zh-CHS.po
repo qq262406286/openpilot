@@ -1017,6 +1017,18 @@ msgstr "未激活：连接到非计费网络"
 msgid "INSTALL"
 msgstr "安装"
 
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Extract SecOC Key"
+msgstr "提取 SecOC 密钥"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "EXTRACT"
+msgstr "提取"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Only use this on supported 2021-2023 Toyota vehicles. Keep the engine running and do not stay in Not Ready to Drive for more than 5 minutes. Continue?"
+msgstr "仅适用于受支持的 2021-2023 款丰田车辆。请保持发动机运行，并且不要在“Not Ready to Drive”状态停留超过 5 分钟。是否继续？"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP 地址"

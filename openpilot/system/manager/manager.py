@@ -2,6 +2,7 @@
 import datetime
 import os
 import signal
+import subprocess
 import sys
 import time
 import traceback
@@ -11,6 +12,7 @@ import openpilot.cereal.messaging as messaging
 from openpilot.common.utils import atomic_write
 from openpilot.common.params import Params, ParamKeyFlag
 from openpilot.common.text_window import TextWindow
+from openpilot.common.basedir import BASEDIR
 from openpilot.common.hardware import HARDWARE, PC
 from openpilot.system.manager.helpers import unblock_stdout, save_bootlog
 from openpilot.system.manager.process import ensure_running
@@ -114,6 +116,38 @@ def manager_cleanup() -> None:
   cloudlog.info("everything is dead")
 
 
+def run_tsk_extract(params: Params) -> None:
+  """Run the Toyota TSK extractor without pandad holding the CAN interface."""
+  params.remove("DumpSecOC")
+
+  if not params.get_bool("IsOffroad"):
+    output = "TSK key extraction is only available while offroad."
+  else:
+    for process_name in ("pandad", "_pandad"):
+      process = managed_processes.get(process_name)
+      if process is not None:
+        process.stop(block=True)
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = BASEDIR + os.pathsep + env.get("PYTHONPATH", "")
+    script = os.path.join(BASEDIR, "openpilot", "tools", "tsk_extract.py")
+
+    try:
+      result = subprocess.run([sys.executable, script], cwd=BASEDIR, env=env, capture_output=True, text=True,
+                              timeout=120, check=False)
+      details = "\n".join(part.strip() for part in (result.stdout, result.stderr) if part.strip())
+      if result.returncode == 0:
+        output = "TSK key extraction completed successfully.\n\n" + details
+      else:
+        output = f"TSK key extraction failed (exit {result.returncode}).\n\n" + details
+    except subprocess.TimeoutExpired:
+      output = "TSK key extraction timed out after 120 seconds."
+
+  cloudlog.info(output)
+  with TextWindow(output) as text_window:
+    text_window.wait_for_exit()
+
+
 def manager_thread() -> None:
   cloudlog.bind(daemon="manager")
   cloudlog.info("manager start")
@@ -169,6 +203,9 @@ def manager_thread() -> None:
     msg = messaging.new_message('managerState', valid=True)
     msg.managerState.processes = [p.get_process_state_msg() for p in managed_processes.values()]
     pm.send('managerState', msg)
+
+    if params.get_bool("DumpSecOC"):
+      run_tsk_extract(params)
 
     # kick AGNOS power monitoring watchdog
     try:

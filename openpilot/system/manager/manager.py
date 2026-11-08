@@ -130,6 +130,7 @@ def run_tsk_extract(params: Params) -> None:
 
     env = os.environ.copy()
     env["PYTHONPATH"] = BASEDIR + os.pathsep + env.get("PYTHONPATH", "")
+    env["PWD"] = BASEDIR
     script = os.path.join(BASEDIR, "openpilot", "tools", "tsk_extract.py")
 
     try:

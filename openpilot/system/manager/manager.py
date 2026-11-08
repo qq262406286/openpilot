@@ -144,6 +144,14 @@ def run_tsk_extract(params: Params) -> None:
       output = "TSK key extraction timed out after 120 seconds."
 
   cloudlog.info(output)
+
+  # TextWindow and the raylib UI both render to the framebuffer. Stop the UI
+  # first so the result is shown without flickering two independent screens.
+  ui_process = managed_processes.get("ui")
+  if ui_process is not None:
+    ui_process.stop(block=True)
+  time.sleep(0.2)
+
   with TextWindow(output) as text_window:
     text_window.wait_for_exit()
 

@@ -19,8 +19,9 @@ from openpilot.system.ui.widgets import Widget
 
 REALDATA_DIR = "/data/media/0/realdata"
 ROUTE_RE = re.compile(r"^(.+)--([0-9]+)$")
-VIDEO_NAME = "qcamera.ts"
+VIDEO_NAMES = ("fcamera.hevc", "ecamera.hevc", "qcamera.ts")
 VISIBLE_ROUTES = 8
+HEVC_FPS = 20
 
 
 def _route_time(name: str, path: str) -> tuple[str, str]:
@@ -44,11 +45,14 @@ def list_recordings() -> list[dict]:
   for name in names:
     match = ROUTE_RE.match(name)
     path = os.path.join(REALDATA_DIR, name)
-    if match is None or not os.path.isdir(path) or not os.path.isfile(os.path.join(path, VIDEO_NAME)):
+    if match is None or not os.path.isdir(path):
+      continue
+    video_name = next((candidate for candidate in VIDEO_NAMES if os.path.isfile(os.path.join(path, candidate))), None)
+    if video_name is None:
       continue
     date, clock = _route_time(name, path)
-    recordings.append({"name": name, "path": os.path.join(path, VIDEO_NAME), "date": date, "time": clock,
-                       "seq": int(match.group(2))})
+    recordings.append({"name": name, "path": os.path.join(path, video_name), "video_name": video_name,
+                       "date": date, "time": clock, "seq": int(match.group(2))})
 
   recordings.sort(key=lambda item: (item["date"], item["time"], item["seq"]), reverse=True)
   return recordings
@@ -95,10 +99,11 @@ class DashcamPlayer(Widget):
       rl.unload_texture(self._texture)
       self._texture = None
 
-  def _probe(self, path: str) -> tuple[int, int]:
+  def _probe(self, route: dict) -> tuple[int, int]:
+    input_args = ["-f", "hevc"] if route["video_name"].endswith(".hevc") else []
     output = subprocess.check_output([
-      "ffprobe", "-v", "error", "-select_streams", "v:0",
-      "-show_entries", "stream=width,height", "-of", "json", path,
+      "ffprobe", "-v", "error", *input_args, "-select_streams", "v:0",
+      "-show_entries", "stream=width,height", "-of", "json", route["path"],
     ], stderr=subprocess.DEVNULL, timeout=10, text=True)
     stream = json.loads(output)["streams"][0]
     return int(stream["width"]), int(stream["height"])
@@ -152,15 +157,18 @@ class DashcamPlayer(Widget):
     self._stop_event.clear()
     self._resume_event.set()
     try:
-      width, height = self._probe(route["path"])
+      width, height = self._probe(route)
       self._texture_size = (width, height)
       if self._texture is not None:
         rl.unload_texture(self._texture)
       image = rl.gen_image_color(width, height, rl.BLACK)
       self._texture = rl.load_texture_from_image(image)
       rl.unload_image(image)
+      input_args = []
+      if route["video_name"].endswith(".hevc"):
+        input_args = ["-f", "hevc", "-framerate", str(HEVC_FPS)]
       self._proc = subprocess.Popen([
-        "ffmpeg", "-v", "error", "-nostdin", "-re", "-i", route["path"], "-map", "0:v:0", "-an",
+        "ffmpeg", "-v", "error", "-nostdin", "-re", *input_args, "-i", route["path"], "-map", "0:v:0", "-an",
         "-pix_fmt", "rgba", "-f", "rawvideo", "pipe:1",
       ], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
       self._reader = threading.Thread(target=self._reader_loop, args=(width, height, width * height * 4), daemon=True)
@@ -205,7 +213,8 @@ class DashcamPlayer(Widget):
       for i, route in enumerate(visible):
         row = rl.Rectangle(list_rect.x + 12, list_rect.y + 12 + i * row_height, list_rect.width - 24, row_height - 8)
         self._route_rects.append((row, i))
-        self._draw_button(row, f"{route['date']}  {route['time']}", i == self._selected)
+        quality = "HD" if route["video_name"].endswith(".hevc") else "SD"
+        self._draw_button(row, f"{route['date']}  {route['time']}  {quality}", i == self._selected)
 
     video_rect = rl.Rectangle(list_rect.x + list_rect.width + 25, rect.y + 110,
                               rect.width - list_rect.width - 75, rect.height - 240)

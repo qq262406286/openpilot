@@ -80,6 +80,7 @@ class DashcamPlayer(Widget):
     self._paused = False
     self._ended = False
     self._error = ""
+    self._frame_count = 0
 
   def show_event(self) -> None:
     super().show_event()
@@ -144,6 +145,7 @@ class DashcamPlayer(Widget):
         break
       with self._frame_lock:
         self._latest_frame = data
+      self._frame_count += 1
 
   def _select_route(self, index: int) -> None:
     if not self._routes:
@@ -154,6 +156,7 @@ class DashcamPlayer(Widget):
     self._ended = False
     self._paused = False
     self._error = ""
+    self._frame_count = 0
     self._stop_event.clear()
     self._resume_event.set()
     try:
@@ -161,7 +164,7 @@ class DashcamPlayer(Widget):
       self._texture_size = (width, height)
       if self._texture is not None:
         rl.unload_texture(self._texture)
-      image = rl.gen_image_color(width, height, rl.BLACK)
+      image = rl.Image(None, width, height, 1, rl.PixelFormat.PIXELFORMAT_UNCOMPRESSED_R8G8B8)
       self._texture = rl.load_texture_from_image(image)
       rl.unload_image(image)
       input_args = []
@@ -169,9 +172,9 @@ class DashcamPlayer(Widget):
         input_args = ["-f", "hevc", "-framerate", str(HEVC_FPS)]
       self._proc = subprocess.Popen([
         "ffmpeg", "-v", "error", "-nostdin", "-re", *input_args, "-i", route["path"], "-map", "0:v:0", "-an",
-        "-pix_fmt", "rgba", "-f", "rawvideo", "pipe:1",
+        "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1",
       ], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
-      self._reader = threading.Thread(target=self._reader_loop, args=(width, height, width * height * 4), daemon=True)
+      self._reader = threading.Thread(target=self._reader_loop, args=(width, height, width * height * 3), daemon=True)
       self._reader.start()
     except Exception as exc:
       self._error = f"{tr('Decode failed')}: {exc}"
@@ -231,6 +234,11 @@ class DashcamPlayer(Widget):
       message = self._error or tr("No recordings")
       rl.draw_text_ex(gui_app.font(FontWeight.NORMAL), message,
                       rl.Vector2(video_rect.x + 25, video_rect.y + 25), 30, 0, rl.GRAY)
+
+    if self._texture is not None:
+      status = f"{self._frame_count} frames  {self._texture_size[0]}x{self._texture_size[1]}"
+      rl.draw_text_ex(gui_app.font(FontWeight.NORMAL), status,
+                      rl.Vector2(video_rect.x + 15, video_rect.y + 12), 22, 0, rl.LIGHTGRAY)
 
     controls_y = rect.y + rect.height - 100
     self._prev_rect = rl.Rectangle(video_rect.x, controls_y, 160, 62)

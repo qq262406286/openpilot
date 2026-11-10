@@ -27,6 +27,7 @@ DID_202_IV = b"\x00" * 16
 
 APPLICATION_VERSIONS = {
   b"\x018965B4209000\x00\x00\x00\x00": b"\x01!!!!!!!!!!!!!!!!",  # 2021 RAV4 Prime
+  b"\x018965B4221000\x00\x00\x00\x00": b"\x01!!!!!!!!!!!!!!!!",  # 2021 RAV4 Prime alternate EPS calibration
   b"\x018965B4233100\x00\x00\x00\x00": b"\x01!!!!!!!!!!!!!!!!",  # 2023 RAV4 Prime
   b"\x018965B4509100\x00\x00\x00\x00": b"\x01!!!!!!!!!!!!!!!!",  # 2021 Sienna
 }

@@ -11,6 +11,7 @@ import threading
 import time
 
 import pyray as rl
+import numpy as np
 
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.system.ui.lib.multilang import tr
@@ -167,6 +168,7 @@ class DashcamPlayer(Widget):
       image = rl.Image(None, width, height, 1, rl.PixelFormat.PIXELFORMAT_UNCOMPRESSED_R8G8B8)
       self._texture = rl.load_texture_from_image(image)
       rl.unload_image(image)
+      rl.set_texture_filter(self._texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
       input_args = []
       if route["video_name"].endswith(".hevc"):
         input_args = ["-f", "hevc", "-framerate", str(HEVC_FPS)]
@@ -186,7 +188,8 @@ class DashcamPlayer(Widget):
       frame = self._latest_frame
       self._latest_frame = None
     if frame is not None:
-      rl.update_texture(self._texture, rl.ffi.cast("void *", rl.ffi.from_buffer(frame)))
+      rgb = np.frombuffer(frame, dtype=np.uint8).reshape((self._texture_size[1], self._texture_size[0], 3))
+      rl.update_texture(self._texture, rl.ffi.cast("void *", rl.ffi.from_buffer(rgb)))
 
   def _draw_button(self, rect: rl.Rectangle, label: str, selected: bool = False) -> None:
     color = rl.Color(74, 112, 154, 255) if selected else rl.Color(48, 48, 48, 255)

@@ -23,6 +23,7 @@ ROUTE_RE = re.compile(r"^(.+)--([0-9]+)$")
 VIDEO_NAMES = ("fcamera.hevc", "ecamera.hevc", "qcamera.ts")
 VISIBLE_ROUTES = 8
 HEVC_FPS = 20
+MIN_FCAM_SIZE = 1_000_000
 
 
 def _route_time(name: str, path: str) -> tuple[str, str]:
@@ -51,9 +52,12 @@ def list_recordings() -> list[dict]:
     video_name = next((candidate for candidate in VIDEO_NAMES if os.path.isfile(os.path.join(path, candidate))), None)
     if video_name is None:
       continue
+    video_size = os.path.getsize(os.path.join(path, video_name))
+    if video_name == "fcamera.hevc" and video_size < MIN_FCAM_SIZE:
+      continue
     date, clock = _route_time(name, path)
     recordings.append({"name": name, "path": os.path.join(path, video_name), "video_name": video_name,
-                       "date": date, "time": clock, "seq": int(match.group(2))})
+                       "date": date, "time": clock, "seq": int(match.group(2)), "size": video_size})
 
   recordings.sort(key=lambda item: (item["date"], item["time"], item["seq"]), reverse=True)
   return recordings

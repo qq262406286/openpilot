@@ -2,12 +2,13 @@ from openpilot.common.params import Params
 from openpilot.selfdrive.ui.widgets.ssh_key import ssh_key_item
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.widgets import Widget
-from openpilot.system.ui.widgets.list_view import toggle_item
+from openpilot.system.ui.widgets.list_view import button_item, toggle_item
 from openpilot.system.ui.widgets.scroller_tici import Scroller
 from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.widgets import DialogResult
+from openpilot.selfdrive.ui.widgets.dashcam_player import DashcamPlayer
 
 if gui_app.sunnypilot_ui():
   from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp as toggle_item
@@ -105,12 +106,16 @@ class DeveloperLayout(Widget):
     )
     self._on_enable_ui_debug(self._params.get_bool("ShowDebugInfo"))
 
+    self._dashcam_btn = button_item(lambda: tr("Dashcam Player"), lambda: tr("Open"),
+                                    callback=self._on_open_dashcam)
+
     self._scroller = Scroller([
       self._adb_toggle,
       self._ssh_toggle,
       self._ssh_keys,
       self._alpha_long_toggle,
       self._navigation_toggle,
+      self._dashcam_btn,
     ], line_separator=True, spacing=0)
 
     # Toggles should be not available to change in onroad state
@@ -126,6 +131,7 @@ class DeveloperLayout(Widget):
 
   def _update_toggles(self):
     ui_state.update_params()
+    self._dashcam_btn.set_visible(ui_state.is_offroad())
 
     # Hide non-release toggles on release builds
     # TODO: we can do an onroad cycle, but alpha long toggle requires a deinit function to re-enable radar and not fault
@@ -166,6 +172,9 @@ class DeveloperLayout(Widget):
 
   def _on_navigation_enabled(self, state: bool):
     self._params.put_bool("NavigationEnabled", state, block=True)
+
+  def _on_open_dashcam(self):
+    gui_app.push_widget(DashcamPlayer())
 
   def _on_enable_ui_debug(self, state: bool):
     self._params.put_bool("ShowDebugInfo", state, block=True)

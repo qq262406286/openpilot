@@ -82,6 +82,7 @@ class DeveloperLayoutSP(DeveloperLayout):
     gui_app.push_widget(dialog)
 
   def _update_state(self):
+    self._dashcam_btn.set_visible(ui_state.is_offroad())
     disable_updates = ui_state.params.get_bool("DisableUpdates")
     show_advanced = ui_state.params.get_bool("ShowAdvancedControls")
 

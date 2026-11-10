@@ -12,8 +12,6 @@ from openpilot.system.ui.widgets.list_view import button_item, text_item, ListIt
 from openpilot.system.ui.widgets.option_dialog import MultiOptionDialog
 from openpilot.system.ui.widgets.scroller_tici import Scroller
 
-from openpilot.selfdrive.ui.widgets.dashcam_player import DashcamPlayer
-
 if gui_app.sunnypilot_ui():
   from openpilot.system.ui.sunnypilot.widgets.list_view import button_item_sp as button_item
 
@@ -70,9 +68,6 @@ class SoftwareLayout(Widget):
                                           callback=self._on_extract_secoc)
     self._secoc_result_dialog: ConfirmDialog | None = None
 
-    self._dashcam_btn = button_item(lambda: tr("Dashcam Player"), lambda: tr("Open"),
-                                    callback=self._on_open_dashcam)
-
     # Track waiting-for-updater transition to avoid brief re-enable while still idle
     self._waiting_for_updater = False
     self._waiting_start_ts: float = 0.0
@@ -88,7 +83,6 @@ class SoftwareLayout(Widget):
       self._download_btn,
       self._install_btn,
       self._extract_secoc_btn,
-      self._dashcam_btn,
     ], line_separator=True, spacing=0)
 
   def show_event(self):
@@ -156,7 +150,6 @@ class SoftwareLayout(Widget):
     # Update install button
     self._install_btn.set_visible(ui_state.is_offroad() and update_available)
     self._extract_secoc_btn.set_visible(ui_state.is_offroad())
-    self._dashcam_btn.set_visible(ui_state.is_offroad())
     extracting = ui_state.params.get_bool("TSKExtractRunning")
     self._extract_secoc_btn.action_item.set_text(tr("EXTRACTING") if extracting else tr("EXTRACT"))
     self._extract_secoc_btn.action_item.set_enabled(ui_state.is_offroad() and not extracting)
@@ -195,9 +188,6 @@ class SoftwareLayout(Widget):
 
     dialog = ConfirmDialog(tr("Are you sure you want to uninstall?"), tr("Uninstall"), callback=handle_uninstall_confirmation)
     gui_app.push_widget(dialog)
-
-  def _on_open_dashcam(self):
-    gui_app.push_widget(DashcamPlayer())
 
   def _on_extract_secoc(self):
     warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "

@@ -542,6 +542,31 @@ msgstr "DOWNLOAD"
 msgid "Dashcam Mode"
 msgstr ""
 
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Dashcam Player"
+msgstr "Dashcam Player"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Play"
+msgstr "Play"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Previous"
+msgstr "Previous"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Next"
+msgstr "Next"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "No recordings"
+msgstr "No recordings"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Decode failed"
+msgstr "Decode failed"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Dashcam mode"
 msgstr ""

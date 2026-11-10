@@ -566,6 +566,31 @@ msgstr "行车记录模式"
 msgid "Dashcam mode"
 msgstr "行车记录模式"
 
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Dashcam Player"
+msgstr "行车记录播放器"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Play"
+msgstr "播放"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Previous"
+msgstr "上一段"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Next"
+msgstr "下一段"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "No recordings"
+msgstr "暂无行车记录"
+
+#: openpilot/selfdrive/ui/widgets/dashcam_player.py
+msgid "Decode failed"
+msgstr "视频解码失败"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Dashcam mode for unsupported car"
 msgstr "不支持的车辆：行车记录模式"

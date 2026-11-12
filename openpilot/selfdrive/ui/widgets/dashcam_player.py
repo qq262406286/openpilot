@@ -86,6 +86,8 @@ class DashcamPlayer(Widget):
     self._ended = False
     self._error = ""
     self._frame_count = 0
+    self._video_start_time: float | None = None
+    self._video_fps = HEVC_FPS
 
   def show_event(self) -> None:
     super().show_event()
@@ -105,14 +107,14 @@ class DashcamPlayer(Widget):
       rl.unload_texture(self._texture)
       self._texture = None
 
-  def _probe(self, route: dict) -> tuple[int, int]:
+  def _probe(self, route: dict) -> tuple[int, int, int]:
     input_args = ["-f", "hevc"] if route["video_name"].endswith(".hevc") else []
     output = subprocess.check_output([
-      "ffprobe", "-v", "error", *input_args, "-select_streams", "v:0",
-      "-show_entries", "stream=width,height", "-of", "json", route["path"],
+      "ffprobe", "-v", "error", *input_args, "-select_streams", "v:0", "-count_packets",
+      "-show_entries", "stream=width,height,nb_read_packets", "-of", "json", route["path"],
     ], stderr=subprocess.DEVNULL, timeout=10, text=True)
     stream = json.loads(output)["streams"][0]
-    return int(stream["width"]), int(stream["height"])
+    return int(stream["width"]), int(stream["height"]), int(stream.get("nb_read_packets", 0) or 0)
 
   def _stop_playback(self) -> None:
     self._stop_event.set()
@@ -162,11 +164,15 @@ class DashcamPlayer(Widget):
     self._paused = False
     self._error = ""
     self._frame_count = 0
+    self._video_start_time: float | None = None
+    self._video_fps = HEVC_FPS
     self._stop_event.clear()
     self._resume_event.set()
     try:
-      width, height = self._probe(route)
+      width, height, frame_count = self._probe(route)
       self._texture_size = (width, height)
+      self._video_fps = HEVC_FPS
+      self._video_start_time = os.path.getmtime(route["path"]) - (frame_count / self._video_fps if frame_count else 60.)
       if self._texture is not None:
         rl.unload_texture(self._texture)
       image = rl.Image(None, width, height, 1, rl.PixelFormat.PIXELFORMAT_UNCOMPRESSED_R8G8B8)
@@ -194,6 +200,12 @@ class DashcamPlayer(Widget):
     if frame is not None:
       rgb = np.frombuffer(frame, dtype=np.uint8).reshape((self._texture_size[1], self._texture_size[0], 3))
       rl.update_texture(self._texture, rl.ffi.cast("void *", rl.ffi.from_buffer(rgb)))
+
+  def _timestamp_text(self) -> str:
+    if self._video_start_time is None:
+      return ""
+    stamp = self._video_start_time + self._frame_count / self._video_fps
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(stamp))
 
   def _draw_button(self, rect: rl.Rectangle, label: str, selected: bool = False) -> None:
     color = rl.Color(74, 112, 154, 255) if selected else rl.Color(48, 48, 48, 255)
@@ -246,6 +258,17 @@ class DashcamPlayer(Widget):
       status = f"{self._frame_count} frames  {self._texture_size[0]}x{self._texture_size[1]}"
       rl.draw_text_ex(gui_app.font(FontWeight.NORMAL), status,
                       rl.Vector2(video_rect.x + 15, video_rect.y + 12), 22, 0, rl.LIGHTGRAY)
+
+      timestamp = self._timestamp_text()
+      if timestamp:
+        timestamp_font = gui_app.font(FontWeight.BOLD)
+        timestamp_size = measure_text_cached(timestamp_font, timestamp, 28)
+        padding_x, padding_y = 14, 9
+        timestamp_rect = rl.Rectangle(video_rect.x + video_rect.width - timestamp_size.x - 2 * padding_x - 15,
+                                      video_rect.y + 12, timestamp_size.x + 2 * padding_x, timestamp_size.y + 2 * padding_y)
+        rl.draw_rectangle_rounded(timestamp_rect, 0.25, 8, rl.Color(0, 0, 0, 165))
+        rl.draw_text_ex(timestamp_font, timestamp, rl.Vector2(timestamp_rect.x + padding_x, timestamp_rect.y + padding_y),
+                        28, 0, rl.WHITE)
 
     controls_y = rect.y + rect.height - 100
     self._prev_rect = rl.Rectangle(video_rect.x, controls_y, 160, 62)

@@ -1,4 +1,3 @@
-import html
 import subprocess
 import time
 import datetime
@@ -64,10 +63,6 @@ class SoftwareLayout(Widget):
     self._install_btn = button_item(lambda: tr("Install Update"), lambda: tr("INSTALL"), callback=self._on_install_update)
     self._install_btn.set_visible(False)
 
-    self._extract_secoc_btn = button_item(lambda: tr("Extract SecOC Key"), lambda: tr("EXTRACT"),
-                                          callback=self._on_extract_secoc)
-    self._secoc_result_dialog: ConfirmDialog | None = None
-
     # Track waiting-for-updater transition to avoid brief re-enable while still idle
     self._waiting_for_updater = False
     self._waiting_start_ts: float = 0.0
@@ -82,7 +77,6 @@ class SoftwareLayout(Widget):
       self._version_item,
       self._download_btn,
       self._install_btn,
-      self._extract_secoc_btn,
     ], line_separator=True, spacing=0)
 
   def show_event(self):
@@ -149,13 +143,6 @@ class SoftwareLayout(Widget):
 
     # Update install button
     self._install_btn.set_visible(ui_state.is_offroad() and update_available)
-    self._extract_secoc_btn.set_visible(ui_state.is_offroad())
-    extracting = ui_state.params.get_bool("TSKExtractRunning")
-    self._extract_secoc_btn.action_item.set_text(tr("EXTRACTING") if extracting else tr("EXTRACT"))
-    self._extract_secoc_btn.action_item.set_enabled(ui_state.is_offroad() and not extracting)
-    secoc_result = ui_state.params.get("TSKExtractResult")
-    if secoc_result and self._secoc_result_dialog is None:
-      self._show_secoc_result(secoc_result)
     if update_available:
       new_desc = ui_state.params.get("UpdaterNewDescription") or ""
       new_release_notes = (ui_state.params.get("UpdaterNewReleaseNotes") or b"").decode("utf-8", "replace")
@@ -188,31 +175,6 @@ class SoftwareLayout(Widget):
 
     dialog = ConfirmDialog(tr("Are you sure you want to uninstall?"), tr("Uninstall"), callback=handle_uninstall_confirmation)
     gui_app.push_widget(dialog)
-
-  def _on_extract_secoc(self):
-    warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "
-                 "to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. "
-                 "Before retrying, run the engine for 5 minutes. Continue?")
-
-    def handle_extract_confirmation(result: DialogResult):
-      if result == DialogResult.CONFIRM:
-        ui_state.params.put_bool("DumpSecOC", True, block=True)
-
-    dialog = ConfirmDialog(warning, tr("Extract SecOC Key"), callback=handle_extract_confirmation)
-    gui_app.push_widget(dialog)
-
-  def _show_secoc_result(self, result: str):
-    def handle_result(dialog_result: DialogResult):
-      self._secoc_result_dialog = None
-      ui_state.params.remove("TSKExtractResult")
-      if dialog_result == DialogResult.CONFIRM:
-        ui_state.params.put_bool("DumpSecOC", True, block=True)
-
-    heading = html.escape(tr("TSK Key Extraction Result"))
-    details = html.escape(result).replace("\n", "<br>")
-    self._secoc_result_dialog = ConfirmDialog(f"{heading}<br><br>{details}", tr("Retry"), tr("Return"),
-                                              rich=True, callback=handle_result)
-    gui_app.push_widget(self._secoc_result_dialog)
 
   def _on_install_update(self):
     # Trigger reboot to install update

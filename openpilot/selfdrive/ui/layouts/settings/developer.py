@@ -1,3 +1,5 @@
+import html
+
 from openpilot.common.params import Params
 from openpilot.selfdrive.ui.widgets.ssh_key import ssh_key_item
 from openpilot.selfdrive.ui.ui_state import ui_state
@@ -109,6 +111,10 @@ class DeveloperLayout(Widget):
     self._dashcam_btn = button_item(lambda: tr("Dashcam Player"), lambda: tr("Open"),
                                     callback=self._on_open_dashcam)
 
+    self._extract_secoc_btn = button_item(lambda: tr("Extract SecOC Key"), lambda: tr("EXTRACT"),
+                                          callback=self._on_extract_secoc)
+    self._secoc_result_dialog: ConfirmDialog | None = None
+
     self._scroller = Scroller([
       self._adb_toggle,
       self._ssh_toggle,
@@ -116,6 +122,7 @@ class DeveloperLayout(Widget):
       self._alpha_long_toggle,
       self._navigation_toggle,
       self._dashcam_btn,
+      self._extract_secoc_btn,
     ], line_separator=True, spacing=0)
 
     # Toggles should be not available to change in onroad state
@@ -132,6 +139,13 @@ class DeveloperLayout(Widget):
   def _update_toggles(self):
     ui_state.update_params()
     self._dashcam_btn.set_visible(ui_state.is_offroad())
+    self._extract_secoc_btn.set_visible(ui_state.is_offroad())
+    extracting = ui_state.params.get_bool("TSKExtractRunning")
+    self._extract_secoc_btn.action_item.set_text(tr("EXTRACTING") if extracting else tr("EXTRACT"))
+    self._extract_secoc_btn.action_item.set_enabled(ui_state.is_offroad() and not extracting)
+    secoc_result = ui_state.params.get("TSKExtractResult")
+    if secoc_result and self._secoc_result_dialog is None:
+      self._show_secoc_result(secoc_result)
 
     # Hide non-release toggles on release builds
     # TODO: we can do an onroad cycle, but alpha long toggle requires a deinit function to re-enable radar and not fault
@@ -175,6 +189,31 @@ class DeveloperLayout(Widget):
 
   def _on_open_dashcam(self):
     gui_app.push_widget(DashcamPlayer())
+
+  def _on_extract_secoc(self):
+    warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "
+                 "to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. "
+                 "Before retrying, run the engine for 5 minutes. Continue?")
+
+    def handle_extract_confirmation(result: DialogResult):
+      if result == DialogResult.CONFIRM:
+        ui_state.params.put_bool("DumpSecOC", True, block=True)
+
+    dialog = ConfirmDialog(warning, tr("Extract SecOC Key"), callback=handle_extract_confirmation)
+    gui_app.push_widget(dialog)
+
+  def _show_secoc_result(self, result: str):
+    def handle_result(dialog_result: DialogResult):
+      self._secoc_result_dialog = None
+      ui_state.params.remove("TSKExtractResult")
+      if dialog_result == DialogResult.CONFIRM:
+        ui_state.params.put_bool("DumpSecOC", True, block=True)
+
+    heading = html.escape(tr("TSK Key Extraction Result"))
+    details = html.escape(result).replace("\n", "<br>")
+    self._secoc_result_dialog = ConfirmDialog(f"{heading}<br><br>{details}", tr("Retry"), tr("Return"),
+                                              rich=True, callback=handle_result)
+    gui_app.push_widget(self._secoc_result_dialog)
 
   def _on_enable_ui_debug(self, state: bool):
     self._params.put_bool("ShowDebugInfo", state, block=True)

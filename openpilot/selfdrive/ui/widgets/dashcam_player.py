@@ -20,10 +20,10 @@ from openpilot.system.ui.widgets import Widget
 
 REALDATA_DIR = "/data/media/0/realdata"
 ROUTE_RE = re.compile(r"^(.+)--([0-9]+)$")
-VIDEO_NAMES = ("fcamera.hevc", "ecamera.hevc", "qcamera.ts")
+VIDEO_NAMES = ("ecamera.hevc", "fcamera.hevc", "qcamera.ts")
 VISIBLE_ROUTES = 8
 HEVC_FPS = 20
-MIN_FCAM_SIZE = 1_000_000
+MIN_HEVC_SIZE = 1_000_000
 
 
 def _route_time(name: str, path: str) -> tuple[str, str]:
@@ -53,7 +53,7 @@ def list_recordings() -> list[dict]:
     if video_name is None:
       continue
     video_size = os.path.getsize(os.path.join(path, video_name))
-    if video_name == "fcamera.hevc" and video_size < MIN_FCAM_SIZE:
+    if video_name.endswith(".hevc") and video_size < MIN_HEVC_SIZE:
       continue
     date, clock = _route_time(name, path)
     recordings.append({"name": name, "path": os.path.join(path, video_name), "video_name": video_name,

@@ -10,7 +10,6 @@ from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.widgets import DialogResult
-from openpilot.selfdrive.ui.widgets.dashcam_player import DashcamPlayer
 
 if gui_app.sunnypilot_ui():
   from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp as toggle_item
@@ -108,9 +107,6 @@ class DeveloperLayout(Widget):
     )
     self._on_enable_ui_debug(self._params.get_bool("ShowDebugInfo"))
 
-    self._dashcam_btn = button_item(lambda: tr("Dashcam Player"), lambda: tr("Open"),
-                                    callback=self._on_open_dashcam)
-
     self._extract_secoc_btn = button_item(lambda: tr("Extract SecOC Key"), lambda: tr("EXTRACT"),
                                           callback=self._on_extract_secoc)
     self._secoc_result_dialog: ConfirmDialog | None = None
@@ -121,7 +117,6 @@ class DeveloperLayout(Widget):
       self._ssh_keys,
       self._alpha_long_toggle,
       self._navigation_toggle,
-      self._dashcam_btn,
       self._extract_secoc_btn,
     ], line_separator=True, spacing=0)
 
@@ -138,7 +133,6 @@ class DeveloperLayout(Widget):
 
   def _update_toggles(self):
     ui_state.update_params()
-    self._dashcam_btn.set_visible(ui_state.is_offroad())
     self._extract_secoc_btn.set_visible(ui_state.is_offroad())
     extracting = ui_state.params.get_bool("TSKExtractRunning")
     self._extract_secoc_btn.action_item.set_text(tr("EXTRACTING") if extracting else tr("EXTRACT"))
@@ -186,9 +180,6 @@ class DeveloperLayout(Widget):
 
   def _on_navigation_enabled(self, state: bool):
     self._params.put_bool("NavigationEnabled", state, block=True)
-
-  def _on_open_dashcam(self):
-    gui_app.push_widget(DashcamPlayer())
 
   def _on_extract_secoc(self):
     warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "

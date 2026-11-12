@@ -82,7 +82,6 @@ class DeveloperLayoutSP(DeveloperLayout):
     gui_app.push_widget(dialog)
 
   def _update_state(self):
-    self._dashcam_btn.set_visible(ui_state.is_offroad())
     disable_updates = ui_state.params.get_bool("DisableUpdates")
     show_advanced = ui_state.params.get_bool("ShowAdvancedControls")
 
@@ -99,5 +98,6 @@ class DeveloperLayoutSP(DeveloperLayout):
     else:
       self.prebuilt_toggle.set_description(tr("Quickboot mode requires updates to be disabled.<br>Enable 'Disable Updates' in the Software panel first."))
 
+    self.show_advanced_controls.set_visible(False)
     self.enable_copyparty_toggle.set_visible(show_advanced)
-    self.error_log_btn.set_visible(not self._is_release_branch)
+    self.error_log_btn.set_visible(False)

@@ -140,19 +140,19 @@ class HomeLayoutSP(HomeLayout):
     rl.draw_rectangle_rec(c, HOME_BG)
 
     pad = 8
-    gap = 18
+    gap = 20
     x = c.x + pad
     y = c.y + pad
     width = c.width - pad * 2
     height = c.height - pad * 2
-    top_h = int(height * 0.58)
-    bottom_h = height - top_h - gap
-    ready_w = int(width * 0.60)
-    nav_w = width - ready_w - gap
+    left_w = int(width * 0.57)
+    right_w = width - left_w - gap
 
-    ready = rl.Rectangle(x, y, ready_w, top_h)
-    nav = rl.Rectangle(x + ready_w + gap, y, nav_w, top_h)
-    overview = rl.Rectangle(x, y + top_h + gap, width, bottom_h)
+    left = rl.Rectangle(x, y, left_w, height)
+    right = rl.Rectangle(x + left_w + gap, y, right_w, height)
+    tile_gap = 16
+    tile_w = (left.width - tile_gap) / 2
+    tile_h = (left.height - tile_gap) / 2
 
     ds = self._device_state()
     panda_type_raw = getattr(ui_state.panda_type, "raw", ui_state.panda_type)
@@ -161,101 +161,56 @@ class HomeLayoutSP(HomeLayout):
     gps_ok = (ui_state.sm.seen["gpsLocationExternal"] and ui_state.sm.valid["gpsLocationExternal"]) or \
              (ui_state.sm.seen["gpsLocation"] and ui_state.sm.valid["gpsLocation"])
     npu_text, npu_color = self._npu_status()
-    system_ok = panda_ok and self.alert_count == 0
+    model = ui_state.CP.carFingerprint.replace("_", " ").title() if ui_state.CP is not None else "未识别车型"
 
-    # Main readiness card
-    self._draw_card(ready)
-    self._draw_text("驾驶准备状态", ready.x + 34, ready.y + 30, 18, TEXT_DIM, FontWeight.BOLD)
-    self._draw_dot(ready.x + 43, ready.y + 104, GOOD if panda_ok else WARN, 10)
-    self._draw_text("车辆已就绪" if panda_ok else "车辆待连接", ready.x + 66, ready.y + 67, 56,
-                    TEXT_PRIMARY, FontWeight.BOLD)
-    self._draw_text("车辆点火后自动进入驾驶状态" if panda_ok else "请检查 Panda、供电和车辆连接",
-                    ready.x + 36, ready.y + 143, 22, TEXT_MUTED)
-
-    now = time.localtime()
-    weekdays = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
-    self._draw_text(time.strftime("%H:%M", now), ready.x + ready.width - 195, ready.y + 33, 62,
-                    TEXT_PRIMARY, FontWeight.SEMI_BOLD)
-    date_text = f"{time.strftime('%m月%d日', now)} {weekdays[now.tm_wday]}"
-    date_w = measure_text_cached(gui_app.font(FontWeight.NORMAL), date_text, 18).x
-    self._draw_text(date_text, ready.x + ready.width - 38 - date_w, ready.y + 105, 18, TEXT_MUTED)
-
-    pill_gap = 14
-    pill_w = (ready.width - 68 - pill_gap) / 2
-    pill_h = 91
-    pill_y = ready.y + ready.height - 222
-    pills = [
-      ("PANDA", "已连接" if panda_ok else "未连接", GOOD if panda_ok else DANGER),
-      ("广角相机", "画面正常" if wide_ok else "待机", GOOD if wide_ok else TEXT_MUTED),
-      ("GPS", "已定位" if gps_ok else "搜索中", GOOD if gps_ok else WARN),
-      ("手机 NPU", npu_text, npu_color),
+    tiles = [
+      ("车辆", model, "Panda 在线" if panda_ok else "Panda 未连接", GOOD if panda_ok else DANGER),
+      ("手机 NPU", npu_text, "外接推理算力" if npu_text == "已连接" else "等待手机连接", npu_color),
+      ("最近记录", self._recent_record_text(), "保存在本机", TEXT_MUTED),
+      ("连接", self._network_name(), "GPS 已定位" if gps_ok else "GPS 搜索中", GOOD if gps_ok else WARN),
     ]
-    for i, (label, value, color) in enumerate(pills):
+
+    for i, (title, value, subtitle, color) in enumerate(tiles):
       col, row = i % 2, i // 2
-      r = rl.Rectangle(ready.x + 34 + col * (pill_w + pill_gap), pill_y + row * (pill_h + 12), pill_w, pill_h)
-      rl.draw_rectangle_rounded(r, 0.20, 8, rl.Color(255, 255, 255, 8))
-      rl.draw_rectangle_rounded_lines_ex(r, 0.20, 8, 1.0, rl.Color(255, 255, 255, 18))
-      self._draw_text(label, r.x + 18, r.y + 15, 15, TEXT_DIM, FontWeight.BOLD)
-      self._draw_dot(r.x + 24, r.y + 61, color, 6)
-      self._draw_text(value, r.x + 41, r.y + 47, 21, color, FontWeight.SEMI_BOLD)
+      r = rl.Rectangle(left.x + col * (tile_w + tile_gap), left.y + row * (tile_h + tile_gap), tile_w, tile_h)
+      self._draw_card(r, CARD_BG_ALT)
+      self._draw_text(title, r.x + 30, r.y + 28, 24, TEXT_DIM, FontWeight.BOLD)
+      self._draw_dot(r.x + 38, r.y + 103, color, 8)
+      self._draw_text(value, r.x + 58, r.y + 75, 34, TEXT_PRIMARY, FontWeight.SEMI_BOLD)
+      self._draw_text(subtitle, r.x + 30, r.y + 137, 19, color if color != TEXT_MUTED else TEXT_MUTED,
+                      FontWeight.SEMI_BOLD)
 
-    self._draw_text("系统状态正常，无需手动启动" if system_ok else "存在需要检查的项目", ready.x + 36,
-                    ready.y + ready.height - 46, 18, GOOD if system_ok else WARN, FontWeight.SEMI_BOLD)
+    # Right navigation panel
+    self._draw_card(right, rl.Color(10, 24, 30, 255))
+    rl.draw_rectangle_rounded(right, 0.035, 12, rl.Color(9, 23, 29, 255))
+    rl.draw_rectangle_rounded_lines_ex(right, 0.035, 12, 1.0, CARD_BORDER)
+    rl.draw_line_ex(rl.Vector2(right.x - 20, right.y + 180), rl.Vector2(right.x + right.width * 0.72, right.y - 30),
+                    7, rl.Color(35, 52, 62, 255))
+    rl.draw_line_ex(rl.Vector2(right.x + 50, right.y + right.height), rl.Vector2(right.x + right.width * 0.78, right.y + 72),
+                    7, rl.Color(35, 52, 62, 255))
+    rl.draw_line_ex(rl.Vector2(right.x + right.width * 0.82, right.y - 20), rl.Vector2(right.x + right.width * 0.48, right.y + right.height),
+                    7, rl.Color(35, 52, 62, 255))
 
-    # Navigation card
-    self._draw_card(nav, rl.Color(11, 25, 31, 255))
-    rl.draw_rectangle_rounded(nav, 0.035, 12, rl.Color(9, 25, 31, 255))
-    rl.draw_rectangle_rounded_lines_ex(nav, 0.035, 12, 1.0, CARD_BORDER)
-    rl.draw_line_ex(rl.Vector2(nav.x - 30, nav.y + 145), rl.Vector2(nav.x + nav.width * 0.72, nav.y - 30),
-                    6, rl.Color(35, 52, 62, 255))
-    rl.draw_line_ex(rl.Vector2(nav.x + 40, nav.y + nav.height), rl.Vector2(nav.x + nav.width * 0.78, nav.y + 70),
-                    6, rl.Color(35, 52, 62, 255))
-    rl.draw_line_ex(rl.Vector2(nav.x + nav.width * 0.82, nav.y - 20), rl.Vector2(nav.x + nav.width * 0.48, nav.y + nav.height),
-                    6, rl.Color(35, 52, 62, 255))
-    route_start = rl.Vector2(nav.x + 76, nav.y + nav.height - 100)
-    route_mid = rl.Vector2(nav.x + nav.width * 0.46, nav.y + nav.height * 0.60)
-    route_end = rl.Vector2(nav.x + nav.width - 85, nav.y + 82)
-    rl.draw_line_ex(route_start, route_mid, 7, rl.Color(46, 182, 232, 46))
-    rl.draw_line_ex(route_mid, route_end, 7, rl.Color(46, 182, 232, 46))
+    route_start = rl.Vector2(right.x + 86, right.y + right.height - 120)
+    route_mid = rl.Vector2(right.x + right.width * 0.48, right.y + right.height * 0.57)
+    route_end = rl.Vector2(right.x + right.width - 90, right.y + 100)
+    rl.draw_line_ex(route_start, route_mid, 8, rl.Color(46, 182, 232, 45))
+    rl.draw_line_ex(route_mid, route_end, 8, rl.Color(46, 182, 232, 45))
     rl.draw_line_ex(route_start, route_mid, 3, rl.Color(92, 210, 255, 255))
     rl.draw_line_ex(route_mid, route_end, 3, rl.Color(92, 210, 255, 255))
-    self._draw_dot(route_start.x, route_start.y, ACCENT, 10)
-    self._draw_dot(route_end.x, route_end.y, GOOD, 10)
+    self._draw_dot(route_start.x, route_start.y, ACCENT, 11)
+    self._draw_dot(route_end.x, route_end.y, GOOD, 11)
 
-    search = rl.Rectangle(nav.x + 24, nav.y + 24, nav.width - 48, 69)
-    rl.draw_rectangle_rounded(search, 0.22, 8, rl.Color(7, 12, 17, 225))
-    rl.draw_rectangle_rounded_lines_ex(search, 0.22, 8, 1.0, rl.Color(255, 255, 255, 28))
-    self._draw_text("导航", search.x + 21, search.y + 22, 18, TEXT_MUTED, FontWeight.BOLD)
+    self._draw_text("手机导航", right.x + 34, right.y + 30, 38, TEXT_PRIMARY, FontWeight.BOLD)
     nav_state = "已设置目的地" if ui_state.nav_destination_set else ("等待手机目的地" if ui_state.navigation_enabled else "导航未启用")
-    self._draw_text(nav_state, search.x + 82, search.y + 20, 20, TEXT_PRIMARY, FontWeight.SEMI_BOLD)
+    self._draw_text(nav_state, right.x + 34, right.y + 82, 22, TEXT_MUTED)
+    now = time.localtime()
+    clock = time.strftime("%H:%M", now)
+    clock_w = measure_text_cached(gui_app.font(FontWeight.SEMI_BOLD), clock, 48).x
+    self._draw_text(clock, right.x + right.width - 34 - clock_w, right.y + 25, 48, TEXT_PRIMARY, FontWeight.SEMI_BOLD)
 
-    nav_label = rl.Rectangle(nav.x + 24, nav.y + nav.height - 122, nav.width - 48, 96)
-    rl.draw_rectangle_rounded(nav_label, 0.18, 8, rl.Color(5, 11, 15, 220))
-    self._draw_text("手机导航" if ui_state.navigation_enabled else "导航待命", nav_label.x + 19, nav_label.y + 14,
-                    23, TEXT_PRIMARY, FontWeight.BOLD)
-    self._draw_text("目的地和路线由手机端发送", nav_label.x + 19, nav_label.y + 52, 17, TEXT_MUTED)
-
-    # Bottom overview card
-    self._draw_card(overview, CARD_BG_ALT)
-    self._draw_text("状态概览", overview.x + 28, overview.y + 24, 18, TEXT_DIM, FontWeight.BOLD)
-    model = ui_state.CP.carFingerprint.replace("_", " ").title() if ui_state.CP is not None else "未识别车型"
-    version = self.params.get("UpdaterCurrentDescription") or "MR.ONE 2026"
-    items = [
-      ("最近记录", self._recent_record_text(), "本机行车记录"),
-      ("车辆", model, f"Panda {'在线' if panda_ok else '未连接'}"),
-      ("网络与定位", self._network_name(), "GPS 已定位" if gps_ok else "GPS 搜索中"),
-      ("手机 NPU", npu_text, version),
-    ]
-    item_w = overview.width / len(items)
-    content_y = overview.y + 88
-    for i, (label, value, subtext) in enumerate(items):
-      ix = overview.x + i * item_w
-      if i:
-        rl.draw_line_ex(rl.Vector2(ix, overview.y + 44), rl.Vector2(ix, overview.y + overview.height - 32), 1,
-                        rl.Color(255, 255, 255, 18))
-      self._draw_text(label, ix + 30, content_y, 16, TEXT_DIM, FontWeight.BOLD)
-      color = GOOD if label == "手机 NPU" else TEXT_PRIMARY
-      if label == "网络与定位" and not gps_ok:
-        color = WARN
-      self._draw_text(value, ix + 30, content_y + 42, 27, color, FontWeight.SEMI_BOLD)
-      self._draw_text(subtext, ix + 30, content_y + 88, 15, TEXT_MUTED)
+    panel = rl.Rectangle(right.x + 30, right.y + right.height - 132, right.width - 60, 102)
+    rl.draw_rectangle_rounded(panel, 0.18, 8, rl.Color(5, 11, 15, 220))
+    self._draw_text("目的地和路线由手机端发送", panel.x + 21, panel.y + 18, 21, TEXT_MUTED)
+    self._draw_text("广角相机在线" if wide_ok else "广角相机待机", panel.x + 21, panel.y + 55, 25,
+                    GOOD if wide_ok else TEXT_MUTED, FontWeight.SEMI_BOLD)

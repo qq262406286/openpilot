@@ -352,6 +352,18 @@ class TestVolkswagenMebGen2Safety(TestVolkswagenMebSafety):
   DBC = "vw_meb_2024_generated"
 
   SAFETY_PARAM = VolkswagenSafetyFlags.MEB_ALT_CRC
+
+
+class TestVolkswagenMqbEvoStockSafety(TestVolkswagenMebSafety):
+  DBC = "vw_mqbevo"
+  SAFETY_MODEL = CarParams.SafetyModel.volkswagenMqbEvo
+
+
+class TestVolkswagenMqbEvoGen2StockSafety(TestVolkswagenMqbEvoStockSafety):
+  DBC = "vw_mqbevo_2024"
+  SAFETY_PARAM = VolkswagenSafetyFlags.MEB_ALT_CRC
+
+
 # ZAS_Kl_15=1
 class TestVolkswagenMebIgnition(common.SafetyTestBase):
   DBC = "vw_meb_generated"

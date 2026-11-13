@@ -17,6 +17,7 @@ from openpilot.common.hardware import HARDWARE, PC
 from openpilot.system.manager.helpers import unblock_stdout, save_bootlog
 from openpilot.system.manager.process import ensure_running
 from openpilot.system.manager.process_config import managed_processes
+from openpilot.system.manager.eps_flash_safety import eps_stage_succeeded, validate_eps_flash_request
 from openpilot.system.athena.registration import register, UNREGISTERED_DONGLE_ID
 from openpilot.common.swaglog import cloudlog, add_file_handler
 from openpilot.common.version import get_build_metadata
@@ -154,6 +155,108 @@ def run_tsk_extract(params: Params) -> None:
     params.put_bool("TSKExtractRunning", False, block=True)
 
 
+def _param_string(params: Params, key: str, default: str = "") -> str:
+  value = params.get(key)
+  if isinstance(value, bytes):
+    return value.decode("utf-8", "replace")
+  return str(value or default)
+
+
+def run_eps_flash(params: Params, brand: str) -> None:
+  """Run one checked EPS stage without pandad holding the CAN interface."""
+  action = _param_string(params, "EpsFlashAction")
+  image = _param_string(params, "EpsFlashImage")
+  bus = _param_string(params, "EpsFlashBus", "1")
+  params.remove("EpsFlashAction")
+  params.remove("EpsFlashResult")
+  params.remove("EpsFlashResultAction")
+  params.remove("EpsFlashResultSuccess")
+  params.put_bool("EpsFlashRunning", True, block=True)
+
+  eps_dir = os.path.join(BASEDIR, "openpilot", "sunnypilot", "nrdr", "tools", "eps")
+  eps_flash = None
+  success = False
+  output = ""
+
+  try:
+    guided_files = ()
+    if action != "diag":
+      from openpilot.sunnypilot.nrdr.tools.eps import flash as eps_flash
+      guided_files = eps_flash.GUIDED_FLASH_FILES
+
+    approved_image = _param_string(params, "EpsFlashDryRunImage")
+    approved_bus = _param_string(params, "EpsFlashDryRunBus")
+    image = validate_eps_flash_request(
+      action, bus, image, offroad=params.get_bool("IsOffroad"), brand=brand, eps_dir=eps_dir,
+      guided_files=guided_files, approved_image=approved_image, approved_bus=approved_bus,
+    )
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = BASEDIR + os.pathsep + env.get("PYTHONPATH", "")
+    env["PWD"] = BASEDIR
+    env["PYTHONUTF8"] = "1"
+
+    if action == "diag":
+      command = [sys.executable, os.path.join(eps_dir, "eps-diag.py"), "-b", bus, "--strict"]
+      timeout = 120
+    else:
+      if action == "dry_run":
+        params.remove("EpsFlashDryRunImage")
+        params.remove("EpsFlashDryRunBus")
+
+      command = [sys.executable, os.path.join(eps_dir, "eps-update.py"), image, "-b", bus,
+                 "--seed-timeout", "600", "--require-offroad"]
+      if action == "flash":
+        # A write approval is single-use. Any retry must go through another
+        # diagnostic and dry run instead of blindly repeating a failed write.
+        params.remove("EpsFlashDryRunImage")
+        params.remove("EpsFlashDryRunBus")
+        command.append("--danger")
+      timeout = 900
+
+    # No process other than this manager runner may hold the panda while the
+    # standalone tool opens it. Validation above happens before this transition.
+    for process_name in ("pandad", "_pandad"):
+      process = managed_processes.get(process_name)
+      if process is not None:
+        process.stop(block=True)
+
+    result = subprocess.run(command, cwd=BASEDIR, env=env, capture_output=True, text=True,
+                            timeout=timeout, check=False)
+    details = "\n".join(part.strip() for part in (result.stdout, result.stderr) if part and part.strip())
+    if len(details) > 12000:
+      details = "...\n" + details[-12000:]
+
+    dry_run_marker = eps_flash.DRY_RUN_OK_MARKER if eps_flash is not None else ""
+    success = eps_stage_succeeded(action, result.returncode, details, dry_run_marker)
+    if success and action == "dry_run":
+      params.put("EpsFlashDryRunImage", image, block=True)
+      params.put("EpsFlashDryRunBus", bus, block=True)
+    elif action == "dry_run":
+      params.remove("EpsFlashDryRunImage")
+      params.remove("EpsFlashDryRunBus")
+
+    if success:
+      labels = {
+        "dry_run": "EPS dry run completed successfully.",
+        "flash": "EPS flash completed successfully.",
+        "diag": "EPS diagnostic completed successfully.",
+      }
+      output = labels[action] + "\n\n" + details
+    else:
+      output = f"EPS {action.replace('_', ' ')} failed (exit {result.returncode}).\n\n" + details
+  except subprocess.TimeoutExpired:
+    output = f"EPS {action.replace('_', ' ')} timed out."
+  except Exception as exc:
+    output = f"EPS {action.replace('_', ' ')} failed: {exc}"
+  finally:
+    cloudlog.info(output)
+    params.put("EpsFlashResultAction", action, block=True)
+    params.put_bool("EpsFlashResultSuccess", success, block=True)
+    params.put("EpsFlashResult", output, block=True)
+    params.put_bool("EpsFlashRunning", False, block=True)
+
+
 def manager_thread() -> None:
   cloudlog.bind(daemon="manager")
   cloudlog.info("manager start")
@@ -212,6 +315,9 @@ def manager_thread() -> None:
 
     if params.get_bool("DumpSecOC"):
       run_tsk_extract(params)
+
+    if params.get("EpsFlashAction"):
+      run_eps_flash(params, sm['carParams'].brand)
 
     # kick AGNOS power monitoring watchdog
     try:

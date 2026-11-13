@@ -281,6 +281,8 @@ def main():
                   help="Scan all common Honda ECU addresses")
   ap.add_argument("--sniff-only", action="store_true",
                   help="Only run the passive sniff, skip UDS probes")
+  ap.add_argument("--strict", action="store_true",
+                  help="Exit non-zero unless the selected bus answers an extended UDS session")
   args = ap.parse_args()
 
   buses = [args.bus] if args.bus is not None else list(DEFAULT_BUSES)
@@ -295,7 +297,7 @@ def main():
   except Exception as e:
     print(f"\nFailed to connect to Panda: {e}")
     print("Make sure the Panda is connected via USB and the car is in ACC ON / ignition.")
-    return
+    return 2 if args.strict else 0
 
   if args.scan:
     for bus in buses:
@@ -347,6 +349,11 @@ def main():
   else:
     print_recovery_advice("alive", detected_eps)
 
+  if args.strict and not eps_alive_session:
+    print("\nSTRICT CHECK FAILED: the selected bus did not answer an extended UDS session.")
+    return 2
+  return 0
+
 
 if __name__ == "__main__":
-  main()
+  sys.exit(main() or 0)

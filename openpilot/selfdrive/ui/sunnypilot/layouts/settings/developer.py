@@ -82,6 +82,7 @@ class DeveloperLayoutSP(DeveloperLayout):
     gui_app.push_widget(dialog)
 
   def _update_state(self):
+    super()._update_state()
     disable_updates = ui_state.params.get_bool("DisableUpdates")
     show_advanced = ui_state.params.get_bool("ShowAdvancedControls")
 

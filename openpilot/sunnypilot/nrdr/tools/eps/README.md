@@ -55,6 +55,27 @@ python3 flash.py --seed-timeout 600  # wait up to 10 min for a security lockout 
 It confirms the car is OFF, stops openpilot, then prompts you to switch to
 accessory mode (ignition ON, engine OFF) before bus detect / dry run / flash.
 
+## UI workflow
+
+On Honda/Acura vehicles, the developer settings page exposes **EPS Firmware
+Flashing** while offroad. It follows the same reviewed catalog and separates
+each stage into its own confirmation:
+
+1. Risk acknowledgement.
+2. Firmware selection, filtered to images compatible with the detected EPS
+   part number. The UI is blocked if no reviewed image matches.
+3. CAN bus selection.
+4. Read-only strict diagnostic (extended UDS session required).
+5. Dry run, which must reach the deliberate pre-write safe-abort marker.
+6. Final **WRITE FIRMWARE** confirmation.
+7. Result screen with the full diagnostic/flash output.
+
+The manager independently enforces the reviewed image allowlist and requires a
+successful dry run for the exact image and CAN bus. Dry-run approval is cleared
+when a write starts, so any retry must repeat the diagnostic and dry run. When
+launched by the manager, the flasher process also rechecks that openpilot is
+still offroad immediately before erase/write.
+
 **Dry run:** by default you get an in-script choice — run dry run first
 (recommended) or skip (not recommended). Some EPS units lock security access
 after a dry run; if the real flash then fails with a timeout/security error,

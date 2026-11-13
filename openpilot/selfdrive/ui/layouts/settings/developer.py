@@ -1,6 +1,7 @@
 import html
 
 from openpilot.common.params import Params
+from openpilot.selfdrive.ui.layouts.settings.eps_flash import EPS_FLASH_DESCRIPTION, EpsFlashWizard
 from openpilot.selfdrive.ui.widgets.ssh_key import ssh_key_item
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.widgets import Widget
@@ -111,6 +112,12 @@ class DeveloperLayout(Widget):
                                           callback=self._on_extract_secoc)
     self._secoc_result_dialog: ConfirmDialog | None = None
 
+    self._eps_flash_wizard = EpsFlashWizard()
+    self._eps_flash_btn = button_item(lambda: tr("EPS Firmware Flashing"),
+                                      lambda: self._eps_flash_wizard.action_text,
+                                      description=lambda: tr(EPS_FLASH_DESCRIPTION),
+                                      callback=self._on_eps_flash)
+
     self._scroller = Scroller([
       self._adb_toggle,
       self._ssh_toggle,
@@ -118,10 +125,20 @@ class DeveloperLayout(Widget):
       self._alpha_long_toggle,
       self._navigation_toggle,
       self._extract_secoc_btn,
+      self._eps_flash_btn,
     ], line_separator=True, spacing=0)
 
     # Toggles should be not available to change in onroad state
     ui_state.add_offroad_transition_callback(self._update_toggles)
+
+  def _update_state(self):
+    brand = ui_state.CP.brand if ui_state.CP is not None else ""
+    eps_flash_visible = ui_state.is_offroad()
+    eps_flash_supported = brand == "honda"
+    self._eps_flash_btn.set_visible(eps_flash_visible)
+    self._eps_flash_btn.action_item.set_text(self._eps_flash_wizard.action_text)
+    self._eps_flash_btn.action_item.set_enabled(eps_flash_visible and eps_flash_supported and not self._eps_flash_wizard.busy)
+    self._eps_flash_wizard.update()
 
   def _render(self, rect):
     self._scroller.render(rect)
@@ -180,6 +197,9 @@ class DeveloperLayout(Widget):
 
   def _on_navigation_enabled(self, state: bool):
     self._params.put_bool("NavigationEnabled", state, block=True)
+
+  def _on_eps_flash(self):
+    self._eps_flash_wizard.start()
 
   def _on_extract_secoc(self):
     warning = tr("Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready "

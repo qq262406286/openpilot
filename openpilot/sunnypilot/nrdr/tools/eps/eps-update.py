@@ -45,6 +45,13 @@ PILOT_CHECKSUM_ENDS = (0xa000, 0x1d000, 0x4ff00)
 def auto_int(i):
   return int(i, 0)
 
+
+def require_offroad() -> None:
+  from openpilot.common.params import Params
+  if not Params().get_bool("IsOffroad"):
+    raise RuntimeError("Vehicle left offroad before an EPS mutating action")
+
+
 def read_file(fn):
   f_name, f_ext = os.path.splitext(fn)
   open_fn = open
@@ -202,7 +209,12 @@ if __name__ == "__main__":
   parser.add_argument("--seed-timeout", default=DEFAULT_SEED_TIMEOUT_S, type=float,
                       help=f"Seconds to keep retrying the security-access seed request while the EPS "
                            f"reports a delay/lockout (default {DEFAULT_SEED_TIMEOUT_S:.0f})")
+  parser.add_argument("--require-offroad", action="store_true",
+                      help="Abort if openpilot is no longer offroad, including immediately before writing")
   args = parser.parse_args()
+
+  if args.require_offroad:
+    require_offroad()
 
   fw = x5a(read_file(args.rwd))
   if not args.skip_checksum:
@@ -252,6 +264,9 @@ if __name__ == "__main__":
 
     if not args.danger:
       raise RuntimeError('Safe mode: aborting before mutating actions')
+
+    if args.require_offroad:
+      require_offroad()
 
     print("Erasing flash")
     data = uds_client.routine_control(ROUTINE_CONTROL_TYPE.START, ROUTINE_IDENTIFIER_TYPE.ERASE_MEMORY)

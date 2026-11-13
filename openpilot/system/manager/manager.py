@@ -157,12 +157,27 @@ def run_tsk_extract(params: Params) -> None:
     params.put_bool("TSKExtractRunning", False, block=True)
 
 
+def resolve_car_brand(params: Params, live_brand: str) -> str:
+  if live_brand:
+    return live_brand
+  data = params.get("CarParamsPersistent")
+  if not data:
+    return ""
+  try:
+    from opendbc.car.structs import car
+    with car.CarParams.from_bytes(data) as cp:
+      return cp.brand
+  except Exception:
+    return ""
+
+
 def run_eps_flash(params: Params, brand: str, request: dict) -> None:
   """Run one checked EPS stage without pandad holding the CAN interface."""
   action = str(request.get("action", ""))
   image = str(request.get("image", ""))
   bus = str(request.get("bus", "1"))
   request_id = str(request.get("request_id", ""))
+  cloudlog.info({"eps_flash_request": action, "request_id": request_id, "brand": brand})
 
   eps_dir = os.path.join(BASEDIR, "openpilot", "sunnypilot", "nrdr", "tools", "eps")
   eps_flash = None
@@ -317,7 +332,8 @@ def manager_thread() -> None:
       run_tsk_extract(params)
 
     if request := take_request():
-      run_eps_flash(params, sm['carParams'].brand, request)
+      brand = resolve_car_brand(params, sm['carParams'].brand)
+      run_eps_flash(params, brand, request)
 
     # kick AGNOS power monitoring watchdog
     try:

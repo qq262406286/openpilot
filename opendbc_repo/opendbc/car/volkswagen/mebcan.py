@@ -158,7 +158,7 @@ class MebLongStateMachine:
     return accel, acc_status, acc_hold_type, braking_to_stop, leaving_standstill
 
 
-def create_acc_accel_control(packer, bus, CCP, acc_type, acc_enabled, accel, acc_status, acc_hold_type,
+def create_acc_accel_control(packer, bus, CP, CCP, acc_type, acc_enabled, accel, acc_status, acc_hold_type,
                              braking_to_stop, leaving_standstill, speed, travel_assist_available):
   # active longitudinal control disables one pedal driving (regen mode) while using overriding mechanism
   # error mitigation when stopping or stopped: (newer gen cars can be very sensitive)

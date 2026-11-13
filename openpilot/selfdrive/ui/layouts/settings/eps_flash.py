@@ -1,7 +1,8 @@
 import html
 import os
+import time
 
-from openpilot.common.params import Params
+from openpilot.common.eps_flash_state import read_status, reset_control_state, submit_request, update_status
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.sunnypilot.nrdr.tools.eps import flash as eps_flash
 from openpilot.system.ui.lib.application import gui_app
@@ -35,12 +36,6 @@ EPS_FINAL_WARNING = tr_noop(
   "FINAL CONFIRMATION: The next operation erases and writes EPS firmware. If the image is wrong, the EPS "
   "may be permanently bricked. Do not touch the vehicle or disconnect power. Write the selected firmware now?"
 )
-
-
-def _param_text(value) -> str:
-  if isinstance(value, bytes):
-    return value.decode("utf-8", "replace")
-  return str(value or "")
 
 
 def guided_images() -> list[tuple[str, str]]:
@@ -78,8 +73,10 @@ class EpsFlashWizard:
   """Sequential, fail-closed EPS flashing workflow backed by manager-side checks."""
 
   def __init__(self):
-    self._params = Params()
     self._pending_action: str | None = None
+    self._request_id = ""
+    self._status_cache: dict = {}
+    self._status_cache_ts = 0.0
     self._selected_image_label = ""
     self._selected_image_path = ""
     self._selected_bus = ""
@@ -87,9 +84,16 @@ class EpsFlashWizard:
     self._result_dialog: ConfirmDialog | None = None
     self._last_result = ""
 
+  def _status(self, force: bool = False) -> dict:
+    now = time.monotonic()
+    if force or now - self._status_cache_ts >= 0.25:
+      self._status_cache = read_status()
+      self._status_cache_ts = now
+    return self._status_cache
+
   @property
   def busy(self) -> bool:
-    return self._pending_action is not None or self._params.get_bool("EpsFlashRunning")
+    return self._pending_action is not None or bool(self._status().get("running", False))
 
   @property
   def action_text(self) -> str:
@@ -116,7 +120,7 @@ class EpsFlashWizard:
       gui_app.push_widget(alert_dialog(tr("An EPS operation is already running. Wait for it to finish.")))
       return
 
-    self._clear_result_params()
+    self._reset_state()
     content = (
       f"<h1>{html.escape(tr('EPS Firmware Flashing'))}</h1>"
       f"<p>{html.escape(tr(EPS_FLASH_WARNING))}</p>"
@@ -128,18 +132,19 @@ class EpsFlashWizard:
 
   def update(self):
     """Poll manager results and advance the next modal step exactly once."""
-    if self._params.get_bool("EpsFlashRunning"):
+    status = self._status(force=True)
+    if status.get("running", False):
       return
 
-    result = _param_text(self._params.get("EpsFlashResult"))
+    result = str(status.get("result", ""))
     if not result or result == self._last_result:
       return
 
-    action = _param_text(self._params.get("EpsFlashResultAction")) or self._pending_action or ""
+    action = str(status.get("result_action", "")) or self._pending_action or ""
     if action not in ("diag", "dry_run", "flash"):
       return
 
-    success = self._params.get_bool("EpsFlashResultSuccess")
+    success = bool(status.get("success", False))
     self._last_result = result
     self._pending_action = None
 
@@ -243,15 +248,13 @@ class EpsFlashWizard:
     if not ui_state.is_offroad():
       gui_app.push_widget(alert_dialog(tr("EPS flashing is only available while offroad.")))
       return
-    if self._params.get_bool("EpsFlashRunning"):
+    if self._status(force=True).get("running", False):
       gui_app.push_widget(alert_dialog(tr("An EPS operation is already running. Wait for it to finish.")))
       return
 
     self._clear_result_params()
-    self._params.put("EpsFlashImage", self._selected_image_path, block=True)
-    self._params.put("EpsFlashBus", self._selected_bus, block=True)
+    self._request_id = submit_request(action, self._selected_image_path, self._selected_bus)
     self._pending_action = action
-    self._params.put("EpsFlashAction", action, block=True)
 
   def _show_diag_result(self, success: bool, result: str):
     if success:
@@ -304,9 +307,15 @@ class EpsFlashWizard:
     self._result_dialog = dialog
     gui_app.push_widget(dialog)
 
+  def _reset_state(self):
+    reset_control_state()
+    self._status_cache = {}
+    self._status_cache_ts = 0.0
+    self._last_result = ""
+
   def _clear_result_params(self):
-    self._params.remove("EpsFlashResult")
-    self._params.remove("EpsFlashResultAction")
-    self._params.remove("EpsFlashResultSuccess")
+    update_status(request_id="", action="", running=False, result_action="", success=False, result="")
+    self._status_cache = {}
+    self._status_cache_ts = 0.0
     self._result_dialog = None
     self._last_result = ""

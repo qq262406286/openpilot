@@ -76,6 +76,11 @@ when a write starts, so any retry must repeat the diagnostic and dry run. When
 launched by the manager, the flasher process also rechecks that openpilot is
 still offroad immediately before erase/write.
 
+The UI and manager exchange one-shot requests and status through atomic JSON
+files under `/data/params/d` (`EpsFlashRequest.json` and
+`EpsFlashStatus.json`). These are control files, not Params keys, so adding the
+UI workflow does not require rebuilding the compiled Params extension.
+
 **Dry run:** by default you get an in-script choice — run dry run first
 (recommended) or skip (not recommended). Some EPS units lock security access
 after a dry run; if the real flash then fails with a timeout/security error,

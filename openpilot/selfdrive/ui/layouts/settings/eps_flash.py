@@ -83,6 +83,30 @@ class EpsFlashWizard:
     self._current_eps_fw = ""
     self._result_dialog: ConfirmDialog | None = None
     self._last_result = ""
+    self._brand_cache = ""
+    self._brand_cache_ts = 0.0
+
+  def _current_brand(self) -> str:
+    if ui_state.CP is not None and ui_state.CP.brand:
+      return ui_state.CP.brand
+
+    now = time.monotonic()
+    if now - self._brand_cache_ts >= 1.0:
+      self._brand_cache_ts = now
+      self._brand_cache = ""
+      data = ui_state.params.get("CarParamsPersistent")
+      if data:
+        try:
+          from opendbc.car.structs import car
+          with car.CarParams.from_bytes(data) as cp:
+            self._brand_cache = cp.brand
+        except Exception:
+          pass
+    return self._brand_cache
+
+  @property
+  def vehicle_supported(self) -> bool:
+    return self._current_brand() == "honda"
 
   def _status(self, force: bool = False) -> dict:
     now = time.monotonic()
@@ -111,8 +135,7 @@ class EpsFlashWizard:
       gui_app.push_widget(alert_dialog(tr("EPS flashing is only available while offroad.")))
       return
 
-    brand = ui_state.CP.brand if ui_state.CP is not None else ""
-    if brand != "honda":
+    if not self.vehicle_supported:
       gui_app.push_widget(alert_dialog(tr("EPS flashing is only available on Honda and Acura vehicles.")))
       return
 

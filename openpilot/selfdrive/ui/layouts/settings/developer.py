@@ -132,9 +132,8 @@ class DeveloperLayout(Widget):
     ui_state.add_offroad_transition_callback(self._update_toggles)
 
   def _update_state(self):
-    brand = ui_state.CP.brand if ui_state.CP is not None else ""
     eps_flash_visible = ui_state.is_offroad()
-    eps_flash_supported = brand == "honda"
+    eps_flash_supported = self._eps_flash_wizard.vehicle_supported
     self._eps_flash_btn.set_visible(eps_flash_visible)
     self._eps_flash_btn.action_item.set_text(self._eps_flash_wizard.action_text)
     self._eps_flash_btn.action_item.set_enabled(eps_flash_visible and eps_flash_supported and not self._eps_flash_wizard.busy)

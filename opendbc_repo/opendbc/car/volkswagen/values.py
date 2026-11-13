@@ -239,7 +239,7 @@ class VolkswagenFlags(IntFlag):
   KOMBI_PRESENT = 4
   ALT_GEAR = 32
   STOCK_KLR_PRESENT = 64
-  HAS_BSM = 256  # blind spot monitoring
+  HAS_BSM = 2 ** 18  # blind spot monitoring
 
   # Static flags
   PQ = 2
@@ -420,7 +420,7 @@ class CAR(Platforms):
   )
   VOLKSWAGEN_GOLF_MK8 = VolkswagenMQBevoPlatformConfig(
     [VWCarDocs("Volkswagen Golf 2020-25")],
-    VolkswagenCarSpecs(mass=1397, wheelbase=2.62),
+    VolkswagenCarSpecs(wheelbase=2.62),
     chassis_codes={"CD"},
     wmis={WMI.VOLKSWAGEN_EUROPE_CAR},
   )
@@ -543,7 +543,7 @@ class CAR(Platforms):
   )
   AUDI_A3_MK4 = VolkswagenMQBevoPlatformConfig(
     [VWCarDocs("Audi RS3 2026")],
-    VolkswagenCarSpecs(mass=1650, wheelbase=2.631),
+    VolkswagenCarSpecs(wheelbase=2.631),
     chassis_codes={"GY"},
     wmis={WMI.AUDI_EUROPE_MPV},
     flags=VolkswagenFlags.MQB_EVO_GEN2 | VolkswagenFlags.CLUSTER_NO_TA_LANES,
@@ -586,7 +586,7 @@ class CAR(Platforms):
     [
       VWCarDocs("SEAT Leon 2020-25"),
     ],
-    VolkswagenCarSpecs(mass=1300, wheelbase=2.685),
+    VolkswagenCarSpecs(wheelbase=2.685),
     chassis_codes={"KL"},
     wmis={WMI.SEAT},
   )

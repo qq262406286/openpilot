@@ -787,6 +787,22 @@ class TestGMInterface:
     assert "BCMBlindSpotMonitor" in pt_parser.vl
     assert pt_parser.message_states[bsm_addr].ignore_alive
 
+  def test_malibu_sdgm_bcm_turn_signals_are_optional(self):
+    cp = SimpleNamespace(
+      carFingerprint=CAR.CHEVROLET_MALIBU_SDGM,
+      networkLocation=structs.CarParams.NetworkLocation.fwdCamera,
+      flags=0,
+      transmissionType=structs.CarParams.TransmissionType.unknown,
+      deprecated=SimpleNamespace(enableGasInterceptor=False),
+      enableGasInterceptorDEPRECATED=False,
+    )
+
+    pt_parser = GMCarState.get_can_parsers(cp, None)[Bus.pt]
+    turn_signal_addr = pt_parser.dbc.name_to_msg["BCMTurnSignals"].address
+
+    assert "BCMTurnSignals" in pt_parser.vl
+    assert pt_parser.message_states[turn_signal_addr].ignore_alive
+
   def test_volt_ascm_cam_parser_includes_optional_aeb_cmd(self):
     cam_parser = GMCarState.get_can_parsers(SimpleNamespace(
       carFingerprint=CAR.CHEVROLET_VOLT_ASCM,

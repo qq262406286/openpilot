@@ -553,11 +553,15 @@ class CarState(CarStateBase):
         ("ECMEngineStatus", 80),
       ]
     else:
+      # Some Malibu SDGM harnesses do not expose BCM messages until well
+      # after the ignition is on. Keep turn-signal parsing available, but
+      # don't make this message a hard canValid heartbeat for that platform.
+      bcm_turn_signal_rate = float("nan") if CP.carFingerprint == CAR.CHEVROLET_MALIBU_SDGM else 1
       pt_messages += [
         ("ECMPRDNL2", prndl2_rate),
         ("AcceleratorPedal2", 33),
         ("ECMEngineStatus", 100),
-        ("BCMTurnSignals", 1),
+        ("BCMTurnSignals", bcm_turn_signal_rate),
         ("BCMDoorBeltStatus", 10),
         ("BCMGeneralPlatformStatus", 10),
         ("ASCMSteeringButton", 33),

@@ -21,6 +21,10 @@ void can_send(CANPacket_t *to_push, uint8_t bus_number, bool skip_tx_hook) {
   (void)skip_tx_hook;
 }
 
+void can_set_checksum(CANPacket_t *packet) {
+  (void)packet;
+}
+
 bool safety_config_valid() {
   if (current_safety_config.rx_checks_len <= 0) {
     printf("missing RX checks\n");

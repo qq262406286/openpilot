@@ -154,6 +154,8 @@ class CarInterface(CarInterfaceBase):
     if ret.flags & (VolkswagenFlags.MEB | VolkswagenFlags.MQB_EVO):
       # Camera-side installations only support lateral control; stock ACC remains active.
       ret.openpilotLongitudinalControl = ret.networkLocation == NetworkLocation.gateway
+      if ret.openpilotLongitudinalControl:
+        safety_configs[0].safetyParam |= VolkswagenSafetyFlags.LONG_CONTROL.value
       ret.longitudinalActuatorDelay = 0.3
       ret.radarDelay = 0.15
       ret.longitudinalTuning.kiBP = [0., 30.]

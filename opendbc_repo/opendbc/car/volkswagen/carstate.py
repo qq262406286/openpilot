@@ -269,7 +269,8 @@ class CarState(CarStateBase):
     hca_status = self.CCP.hca_status_values.get(pt_cp.vl["QFK_01"]["LatCon_HCA_Status"])
     ret.steerFaultTemporary, ret.steerFaultPermanent = self.update_hca_state(hca_status, in_drive)
 
-    ret.carFaultedNonCritical = alt_cp.vl["EA_01"]["EA_Funktionsstatus"] in (3, 4, 5, 6)
+    if not (self.CP.flags & VolkswagenFlags.MQB_EVO_GEN2):
+      ret.carFaultedNonCritical = alt_cp.vl["EA_01"]["EA_Funktionsstatus"] in (3, 4, 5, 6)
 
     ret.gasPressed = pt_cp.vl["Motor_51"]["Accel_Pedal_Pressure"] > 0
     ret.brakePressed = bool(pt_cp.vl["Motor_14"]["MO_Fahrer_bremst"])
@@ -472,7 +473,9 @@ class CarState(CarStateBase):
     if CP.networkLocation == NetworkLocation.gateway:
       cam_messages.append(("AWV_03", 1)) # Front Collision Detection (1 Hz when inactive, 50 Hz when active)
 
-    alt_messages = [("EA_01", 1)]  # Emergency Assist status is on the alt/powertrain bus
+    alt_messages = []
+    if not (CP.flags & VolkswagenFlags.MQB_EVO_GEN2):
+      alt_messages.append(("EA_01", 1))  # Emergency Assist status is on the alt/powertrain bus
 
     return {
       Bus.pt: CANParser(DBC[CP.carFingerprint][Bus.pt], pt_messages, CanBus(CP).pt),

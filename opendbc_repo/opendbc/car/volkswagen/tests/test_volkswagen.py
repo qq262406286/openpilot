@@ -54,8 +54,9 @@ class TestVolkswagenPlatformConfigs(unittest.TestCase):
     assert cp.flags & VolkswagenFlags.MQB_EVO
     assert cp.flags & VolkswagenFlags.MQB_EVO_GEN2
     assert cp.safetyConfigs[0].safetyModel == CarParams.SafetyModel.volkswagenMqbEvo
-    assert cp.safetyConfigs[0].safetyParam & 2  # MEB_ALT_CRC
-    assert cp.pcmCruise is False
+    assert cp.safetyConfigs[0].safetyParam == 2  # MEB_ALT_CRC, no DISABLE_RADAR
+    assert cp.openpilotLongitudinalControl is False
+    assert cp.pcmCruise is True
     assert cp.dashcamOnly is False
 
   def test_spare_part_fw_pattern(self):

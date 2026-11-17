@@ -98,12 +98,6 @@ class CarInterface(CarInterfaceBase):
       if 0x24C in fingerprint[0]:  # MEB_Side_Assist_01
         ret.flags |= VolkswagenFlags.HAS_BSM.value
 
-      # The camera side of the relay cannot see the radar. Lateral-only mode retains stock ACC
-      # and does not issue the radar-disable UDS sequence.
-      if ret.networkLocation == NetworkLocation.fwdCamera:
-        ret.flags |= VolkswagenFlags.DISABLE_RADAR.value
-        safety_configs[0].safetyParam |= VolkswagenSafetyFlags.DISABLE_RADAR.value
-
       if 0x25D in fingerprint[0]:  # KLR_01
         ret.flags |= VolkswagenFlags.STOCK_KLR_PRESENT.value
       if 0x3DC in fingerprint[0]:  # Gateway_73

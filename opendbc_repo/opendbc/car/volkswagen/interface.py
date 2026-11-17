@@ -98,7 +98,8 @@ class CarInterface(CarInterfaceBase):
       if 0x24C in fingerprint[0]:  # MEB_Side_Assist_01
         ret.flags |= VolkswagenFlags.HAS_BSM.value
 
-      # The camera side of the relay can not see the radar, so openpilot disables it over UDS
+      # The camera side of the relay cannot see the radar. Lateral-only mode retains stock ACC
+      # and does not issue the radar-disable UDS sequence.
       if ret.networkLocation == NetworkLocation.fwdCamera:
         ret.flags |= VolkswagenFlags.DISABLE_RADAR.value
         safety_configs[0].safetyParam |= VolkswagenSafetyFlags.DISABLE_RADAR.value
@@ -157,7 +158,8 @@ class CarInterface(CarInterfaceBase):
     # Global longitudinal tuning defaults, can be overridden per-vehicle
 
     if ret.flags & (VolkswagenFlags.MEB | VolkswagenFlags.MQB_EVO):
-      ret.openpilotLongitudinalControl = True
+      # Camera-side installations only support lateral control; stock ACC remains active.
+      ret.openpilotLongitudinalControl = ret.networkLocation == NetworkLocation.gateway
       ret.longitudinalActuatorDelay = 0.3
       ret.radarDelay = 0.15
       ret.longitudinalTuning.kiBP = [0., 30.]

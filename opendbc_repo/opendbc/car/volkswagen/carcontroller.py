@@ -3,6 +3,7 @@ from opendbc.can import CANPacker
 from opendbc.car import Bus, DT_CTRL, structs
 from opendbc.car.lateral import apply_driver_steer_torque_limits
 from opendbc.car.common.conversions import Conversions as CV
+from opendbc.car.common.filter_simple import FirstOrderFilter
 from opendbc.car.interfaces import CarControllerBase
 from opendbc.car.volkswagen import mebcan, mlbcan, mqbcan, pqcan
 from opendbc.car.volkswagen.values import CanBus, CarControllerParams, VolkswagenFlags
@@ -56,6 +57,7 @@ class CarController(CarControllerBase):
 
     self.apply_torque_last = 0
     self.apply_curvature_last = 0.
+    self.curvature_filter = FirstOrderFilter(0., 0.08, DT_CTRL * self.CCP.STEER_STEP)
     self.steering_power_last = 0
     self.accel_last = 0.
     self.lead_distance_bars_last = None
@@ -81,9 +83,15 @@ class CarController(CarControllerBase):
         if CC.latActive:
           hca_enabled = True
           # compensate the gap between measured and current curvature
-          apply_curvature = actuators.curvature + (CS.curvature_meas - CC.currentCurvature)
-          apply_curvature = self.CCP.CURVATURE_LIMITS.apply_limits(apply_curvature, self.apply_curvature_last, CS.out.vEgoRaw, CS.curvature_meas,
+          target_curvature = actuators.curvature + (CS.curvature_meas - CC.currentCurvature)
+          # MEB/MQB EVO rack follows curvature directly and the low-speed PID is feedforward-only.
+          # Smooth model curvature jitter below 36 km/h, then fade the filter out by 10 m/s.
+          filter_rc = float(np.interp(CS.out.vEgoRaw, [5., 10.], [0.08, 0.]))
+          self.curvature_filter.update_alpha(filter_rc)
+          target_curvature = self.curvature_filter.update(target_curvature)
+          apply_curvature = self.CCP.CURVATURE_LIMITS.apply_limits(target_curvature, self.apply_curvature_last, CS.out.vEgoRaw, CS.curvature_meas,
                                                                    CC.latActive, self.CCP.STEER_STEP)
+          self.curvature_filter.x = apply_curvature
 
           min_power = max(self.steering_power_last - self.CCP.STEERING_POWER_STEP, self.CCP.STEERING_POWER_MIN)
           max_power = min(self.steering_power_last + self.CCP.STEERING_POWER_STEP, self.CCP.STEERING_POWER_MAX)
@@ -101,6 +109,8 @@ class CarController(CarControllerBase):
             hca_enabled = False
             apply_curvature = 0.  # inactive curvature
             steering_power = 0
+
+          self.curvature_filter.x = float(np.clip(CS.curvature_meas, -self.CCP.CURVATURE_MAX, self.CCP.CURVATURE_MAX))
 
         can_sends.append(mebcan.create_steering_control(self.packer_pt, self.CAN.pt, apply_curvature, hca_enabled, steering_power))
         self.apply_curvature_last = apply_curvature

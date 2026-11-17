@@ -214,7 +214,8 @@ class CarState(CarStateBase):
       CAR.CHEVROLET_MALIBU_SDGM,
       CAR.CHEVROLET_MALIBU_HYBRID_CC,
     }
-    sdgm_non_volt = self.CP.carFingerprint in SDGM_CAR and self.CP.carFingerprint not in kaofui_state_cars
+    # Non-Volt SDGM cars expose BCM/ASCM body messages on the camera bus.
+    sdgm_non_volt = self.CP.carFingerprint in SDGM_CAR and self.CP.carFingerprint not in volt_like
 
     prev_cruise_buttons = self.cruise_buttons
     prev_hard_cruise_buttons = self.hard_cruise_buttons
@@ -536,7 +537,8 @@ class CarState(CarStateBase):
       CAR.CHEVROLET_MALIBU_SDGM,
       CAR.CHEVROLET_MALIBU_HYBRID_CC,
     }
-    sdgm_non_volt = CP.carFingerprint in SDGM_CAR and CP.carFingerprint not in kaofui_state_cars
+    # Non-Volt SDGM cars expose BCM/ASCM body messages on the camera bus.
+    sdgm_non_volt = CP.carFingerprint in SDGM_CAR and CP.carFingerprint not in volt_like
 
     pt_messages = [
       ("PSCMStatus", 10),

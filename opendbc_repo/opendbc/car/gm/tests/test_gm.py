@@ -838,6 +838,29 @@ class TestGMInterface:
     assert "BCMTurnSignals" in pt_parser.vl
     assert pt_parser.message_states[turn_signal_addr].ignore_alive
 
+  def test_non_volt_sdgm_body_messages_use_camera_bus(self):
+    cp = SimpleNamespace(
+      carFingerprint=CAR.CADILLAC_XT6,
+      networkLocation=structs.CarParams.NetworkLocation.fwdCamera,
+      flags=GMFlags.HAS_BSM.value,
+      transmissionType=structs.CarParams.TransmissionType.automatic,
+      deprecated=SimpleNamespace(enableGasInterceptor=False),
+      enableGasInterceptorDEPRECATED=False,
+      enableBsm=True,
+    )
+
+    parsers = GMCarState.get_can_parsers(cp, structs.CarParamsSP())
+    cam_messages = {
+      "BCMTurnSignals",
+      "BCMDoorBeltStatus",
+      "BCMGeneralPlatformStatus",
+      "ASCMSteeringButton",
+      "BCMBlindSpotMonitor",
+    }
+
+    assert cam_messages <= set(parsers[Bus.cam].vl)
+    assert cam_messages.isdisjoint(parsers[Bus.pt].vl)
+
   def test_volt_ascm_cam_parser_includes_optional_aeb_cmd(self):
     cam_parser = GMCarState.get_can_parsers(SimpleNamespace(
       carFingerprint=CAR.CHEVROLET_VOLT_ASCM,

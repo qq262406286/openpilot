@@ -849,7 +849,9 @@ class TestGMInterface:
       enableBsm=True,
     )
 
-    parsers = GMCarState.get_can_parsers(cp, structs.CarParamsSP())
+    param_sp = structs.CarParamsSP()
+    car_state = GMCarState(cp, param_sp)
+    parsers = car_state.get_can_parsers(cp, param_sp)
     cam_messages = {
       "BCMTurnSignals",
       "BCMDoorBeltStatus",
@@ -860,6 +862,9 @@ class TestGMInterface:
 
     assert cam_messages <= set(parsers[Bus.cam].vl)
     assert cam_messages.isdisjoint(parsers[Bus.pt].vl)
+
+    car_state.update(parsers)
+    assert "BCMGeneralPlatformStatus" not in parsers[Bus.pt].vl
 
   def test_volt_ascm_cam_parser_includes_optional_aeb_cmd(self):
     cam_parser = GMCarState.get_can_parsers(SimpleNamespace(

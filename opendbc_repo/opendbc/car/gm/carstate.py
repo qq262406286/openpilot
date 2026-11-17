@@ -389,15 +389,17 @@ class CarState(CarStateBase):
     ret.espDisabled = pt_cp.vl["ESPStatus"]["TractionControlOn"] != 1
     acc_state = pt_cp.vl["AcceleratorPedal2"]["CruiseState"]
     friction_brake_unavailable = pt_cp.vl["EBCMFrictionBrakeStatus"]["FrictionBrakeUnavailable"] == 1
+    body_cp = cam_cp if sdgm_non_volt else pt_cp
+    system_power_mode = int(body_cp.vl["BCMGeneralPlatformStatus"]["SystemPowerMode"])
     self.startup_acc_fault_suppression_timer, suppress_startup_acc_fault = update_startup_acc_fault_suppression(
       self.CP.carFingerprint,
-      int(pt_cp.vl["BCMGeneralPlatformStatus"]["SystemPowerMode"]),
+      system_power_mode,
       self.system_power_mode,
       self.startup_acc_fault_suppression_timer,
       acc_state,
       friction_brake_unavailable,
     )
-    self.system_power_mode = int(pt_cp.vl["BCMGeneralPlatformStatus"]["SystemPowerMode"])
+    self.system_power_mode = system_power_mode
     ret.accFaulted = (acc_state == AccState.FAULTED and not suppress_startup_acc_fault) or friction_brake_unavailable
 
     ret.cruiseState.enabled = pt_cp.vl["AcceleratorPedal2"]["CruiseState"] != AccState.OFF

@@ -1,3 +1,5 @@
+import math
+
 from opendbc.can import CANParser
 from opendbc.car import Bus, structs
 from opendbc.car.interfaces import CarStateBase
@@ -472,6 +474,11 @@ class CarState(CarStateBase):
     cam_messages = []
     if CP.networkLocation == NetworkLocation.gateway:
       cam_messages.append(("AWV_03", 1)) # Front Collision Detection (1 Hz when inactive, 50 Hz when active)
+    else:
+      # Both are optional camera-side signals. TA_01 can be absent on Gen2
+      # variants, and LDW_02 is intermittent while the camera bus is waking up.
+      # Ignore only their liveness checks; still parse their values when present.
+      cam_messages += [("TA_01", math.nan), ("LDW_02", math.nan)]
 
     alt_messages = []
     if not (CP.flags & VolkswagenFlags.MQB_EVO_GEN2):

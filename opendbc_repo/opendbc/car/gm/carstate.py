@@ -293,6 +293,10 @@ class CarState(CarStateBase):
       ret.brakePressed = ret.deprecated.brake >= VOLT_EBCM_BRAKE_PRESSED_THRESHOLD
     elif self.CP.carFingerprint in {CAR.CHEVROLET_MALIBU_CC} or (self.CP.carFingerprint == CAR.CHEVROLET_BLAZER and not no_accel_pos):
       ret.brakePressed = ret.deprecated.brake >= 8
+    elif self.CP.carFingerprint == CAR.CHEVROLET_EQUINOX and not no_accel_pos:
+      # The camera-harness Equinox can report ECMEngineStatus.BrakePressed hundreds of milliseconds after
+      # the analog pedal moves. Leaving ACC active during that window makes the ECM enter a cruise fault.
+      ret.brakePressed = pt_cp.vl["ECMEngineStatus"]["BrakePressed"] != 0 or ret.deprecated.brake >= 8
     elif (self.CP.flags & GMFlags.FORCE_BRAKE_C9.value) or (
       self.CP.networkLocation == NetworkLocation.fwdCamera and
       self.CP.carFingerprint not in (SDGM_CAR | ASCM_INT | {CAR.CHEVROLET_BLAZER})

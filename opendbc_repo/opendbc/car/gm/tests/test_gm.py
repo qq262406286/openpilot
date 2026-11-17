@@ -211,6 +211,41 @@ class TestBoltGps:
 
 
 class TestGMCarState:
+  def test_equinox_camera_uses_analog_brake_when_digital_switch_is_late(self):
+    cp = SimpleNamespace(
+      carFingerprint=CAR.CHEVROLET_EQUINOX,
+      flags=GMFlags.HAS_BSM.value,
+      networkLocation=structs.CarParams.NetworkLocation.fwdCamera,
+      transmissionType=structs.CarParams.TransmissionType.automatic,
+      alternativeExperience=0,
+      deprecated=SimpleNamespace(enableGasInterceptor=False),
+      minSteerSpeed=0.0,
+      wheelSpeedFactor=1.0,
+      pcmCruise=False,
+      enableBsm=False,
+    )
+    fpcp = structs.CarParamsSP()
+    car_state = GMCarState(cp, fpcp)
+    parsers = GMCarState.get_can_parsers(cp, fpcp)
+    packer = CANPacker(DBC[CAR.CHEVROLET_EQUINOX][Bus.pt])
+
+    engine_status = packer.make_can_msg("ECMEngineStatus", 0, {"BrakePressed": 0, "CruiseMainOn": 1})
+    accelerator_pos = packer.make_can_msg("ECMAcceleratorPos", 0, {"BrakePedalPos": 1})
+    parsers[Bus.pt].update([0, [engine_status, accelerator_pos]])
+    cs, _ = car_state.update(parsers)
+    assert not cs.brakePressed
+
+    accelerator_pos = packer.make_can_msg("ECMAcceleratorPos", 0, {"BrakePedalPos": 8})
+    parsers[Bus.pt].update([0, [accelerator_pos]])
+    cs, _ = car_state.update(parsers)
+    assert cs.brakePressed
+
+    engine_status = packer.make_can_msg("ECMEngineStatus", 0, {"BrakePressed": 1, "CruiseMainOn": 1})
+    accelerator_pos = packer.make_can_msg("ECMAcceleratorPos", 0, {"BrakePedalPos": 1})
+    parsers[Bus.pt].update([0, [engine_status, accelerator_pos]])
+    cs, _ = car_state.update(parsers)
+    assert cs.brakePressed
+
   @parameterized.expand([
     (CAR.BUICK_LACROSSE, True, True, True, True, False, True),
     (CAR.CHEVROLET_VOLT, True, True, True, True, False, True),

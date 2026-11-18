@@ -6,9 +6,7 @@ import time
 import tqdm
 import traceback
 from argparse import ArgumentParser
-from opendbc.car.structs import CarParams
 from rwd_format.x5a import x5a
-from panda import Panda
 from opendbc.car.uds import UdsClient, SESSION_TYPE, ACCESS_TYPE, ROUTINE_CONTROL_TYPE, ROUTINE_IDENTIFIER_TYPE, DATA_IDENTIFIER_TYPE, RESET_TYPE, NegativeResponseError
 from unittest import mock
 
@@ -123,8 +121,8 @@ def calculate_session_key(const_bytes, seed_bytes):
 
 def get_uds_client(can_addr, bus):
   try:
-    panda = Panda(disable_checks=True)
-    panda.set_safety_mode(CarParams.SafetyModel.elm327)
+    from panda_diag import enter_eps_diagnostic_mode
+    panda = enter_eps_diagnostic_mode()
     uds_client = UdsClient(panda, can_addr, bus=bus)
     print("Using real client")
   except Exception:

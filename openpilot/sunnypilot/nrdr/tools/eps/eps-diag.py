@@ -23,7 +23,7 @@ import sys
 import time
 
 from panda import Panda
-from opendbc.car.structs import CarParams
+from openpilot.sunnypilot.nrdr.tools.eps.panda_diag import enter_eps_diagnostic_mode
 from opendbc.car.uds import (
   UdsClient,
   SESSION_TYPE,
@@ -56,11 +56,8 @@ SNIFF_DURATION_S = 3.0   # seconds to passively listen
 UDS_TIMEOUT_S    = 3.0   # seconds to wait for each UDS response
 
 
-def connect_panda() -> Panda:
-  p = Panda(disable_checks=True)
-  p.set_safety_mode(CarParams.SafetyModel.elm327)
-  print(f"  Connected to Panda (serial: {p.get_serial()})")
-  return p
+def connect_panda():
+  return enter_eps_diagnostic_mode()
 
 
 def format_app_id(data) -> str:
@@ -357,3 +354,4 @@ def main():
 
 if __name__ == "__main__":
   sys.exit(main() or 0)
+

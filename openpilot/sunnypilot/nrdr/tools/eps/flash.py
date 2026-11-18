@@ -199,8 +199,7 @@ def probe_eps_buses(addr):
     A negative UDS response still means the ECU is on that bus (same as eps-diag).
     """
     try:
-        from panda import Panda
-        from opendbc.car.structs import CarParams
+        from panda_diag import enter_eps_diagnostic_mode
         from opendbc.car.uds import UdsClient, NegativeResponseError
     except Exception as e:
         print(f"  Live bus probe unavailable ({e})")
@@ -208,8 +207,7 @@ def probe_eps_buses(addr):
 
     panda = None
     try:
-        panda = Panda(disable_checks=True)
-        panda.set_safety_mode(CarParams.SafetyModel.elm327)
+        panda = enter_eps_diagnostic_mode()
 
         alive = []
         for bus in PROBE_BUSES:

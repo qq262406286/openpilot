@@ -11,13 +11,14 @@ LongCtrlState = car.CarControl.Actuators.LongControlState
 
 
 def long_control_state_trans(CP_SP, active, long_control_state,
-                             should_stop, brake_pressed, cruise_standstill):
+                             should_stop, brake_pressed, cruise_standstill,
+                             allow_resume_from_standstill=False):
   # Gas Interceptor
   cruise_standstill = cruise_standstill and not CP_SP.enableGasInterceptor
 
   starting_condition = (not should_stop and
-                        not cruise_standstill and
-                        not brake_pressed)
+                        not brake_pressed and
+                        (not cruise_standstill or allow_resume_from_standstill))
 
   if not active:
     long_control_state = LongCtrlState.off
@@ -56,9 +57,13 @@ class LongControl:
     self.pid.neg_limit = accel_limits[0]
     self.pid.pos_limit = accel_limits[1]
 
+    # Ford uses openpilot for gas/brakes, but its stock ACC can remain in standstill while openpilot
+    # holds the vehicle. Allow the planner to release the brake and resume when it wants to move.
+    allow_resume_from_standstill = self.CP.brand == "ford" and self.CP.openpilotLongitudinalControl
     self.long_control_state = long_control_state_trans(self.CP_SP, active, self.long_control_state,
                                                        should_stop, CS.brakePressed,
-                                                       CS.cruiseState.standstill)
+                                                       CS.cruiseState.standstill,
+                                                       allow_resume_from_standstill)
     if self.long_control_state == LongCtrlState.off:
       self.reset()
       output_accel = 0.

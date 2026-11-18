@@ -57,9 +57,9 @@ class LongControl:
     self.pid.neg_limit = accel_limits[0]
     self.pid.pos_limit = accel_limits[1]
 
-    # Ford uses openpilot for gas/brakes, but its stock ACC can remain in standstill while openpilot
-    # holds the vehicle. Allow the planner to release the brake and resume when it wants to move.
-    allow_resume_from_standstill = self.CP.brand == "ford" and self.CP.openpilotLongitudinalControl
+    # Explorer MK6 can remain latched in stock ACC standstill after openpilot has stopped the car.
+    # Other Ford platforms release cruise standstill when the planner asks them to resume.
+    allow_resume_from_standstill = self.CP.carFingerprint == "FORD_EXPLORER_MK6" and self.CP.openpilotLongitudinalControl
     self.long_control_state = long_control_state_trans(self.CP_SP, active, self.long_control_state,
                                                        should_stop, CS.brakePressed,
                                                        CS.cruiseState.standstill,

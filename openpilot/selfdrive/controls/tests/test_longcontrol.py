@@ -43,7 +43,7 @@ class TestLongControlStateTransition(OpenpilotTestCase):
                              should_stop=False, brake_pressed=False, cruise_standstill=False)
     assert next_state == LongCtrlState.pid
 
-  def test_ford_can_resume_openpilot_held_standstill(self):
+  def test_explorer_mk6_can_resume_openpilot_held_standstill(self):
     CP_SP = custom.CarParamsSP.new_message()
     current_state = LongCtrlState.stopping
 

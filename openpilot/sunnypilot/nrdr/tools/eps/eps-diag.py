@@ -22,14 +22,18 @@ import os
 import sys
 import time
 
-from panda import Panda
-from openpilot.sunnypilot.nrdr.tools.eps.panda_diag import enter_eps_diagnostic_mode
-from opendbc.car.uds import (
-  UdsClient,
-  SESSION_TYPE,
-  DATA_IDENTIFIER_TYPE,
-  NegativeResponseError,
-)
+DEPENDENCY_ERROR = None
+try:
+  from panda import Panda
+  from openpilot.sunnypilot.nrdr.tools.eps.panda_diag import enter_eps_diagnostic_mode
+  from opendbc.car.uds import (
+    UdsClient,
+    SESSION_TYPE,
+    DATA_IDENTIFIER_TYPE,
+    NegativeResponseError,
+  )
+except ImportError as e:
+  DEPENDENCY_ERROR = e
 
 # ── addresses ────────────────────────────────────────────────────────────────
 EPS_ADDR = 0x18DA30F1   # tester → EPS  (29-bit, ISO 15765-4 physical)
@@ -106,8 +110,11 @@ def passive_sniff(panda: Panda, buses: list[int], resp_addr: int,
   print(f"[1/3] Passive CAN sniff on bus(es) {label} for {duration:.0f}s …")
   print(f"      Watching for frames from 0x{resp_addr:08X} (EPS response addr)")
 
+  # can_clear(bus) only drops queued TX; 0xFFFF drops buffered RX so stale
+  # frames aren't counted.
   for bus in bus_list:
     panda.can_clear(bus)
+  panda.can_clear(0xFFFF)
 
   deadline = time.monotonic() + duration
   eps_counts = {b: 0 for b in bus_list}
@@ -290,6 +297,8 @@ def main():
   print(f"  EPS addr:   0x{args.addr:08X}  (response 0x{resp_addr:08X})")
 
   try:
+    if DEPENDENCY_ERROR is not None:
+      raise RuntimeError(f"Openpilot dependencies unavailable: {DEPENDENCY_ERROR}")
     panda = connect_panda()
   except Exception as e:
     print(f"\nFailed to connect to Panda: {e}")

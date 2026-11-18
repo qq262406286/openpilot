@@ -483,7 +483,7 @@ def flash_failure_menu(rel, bus, skip_checksum, env, name, rc, seed_timeout=None
 
 def main():
     ap = argparse.ArgumentParser(description="Guided EPS flash helper")
-    ap.add_argument("-b", "--bus", type=int, default=None,
+    ap.add_argument("-b", "--bus", type=lambda x: int(x, 0), default=None,
                     help="CAN bus number (default: auto-detect; fallback 1)")
     ap.add_argument("--skip-dry-run", action="store_true",
                     help="Skip the dry-run prompt and dry run (not recommended)")
@@ -522,7 +522,7 @@ def main():
     for i, f in enumerate(shown):
         ok = validate(f)
         rows.append((f, ok))
-        status = "valid ✓" if ok else "INVALID ✗  -> will need --skip-checksum (brick risk)"
+        status = "valid ✓" if ok else "INVALID ✗  -> malformed or failed checksum; cannot be flashed"
         print(f"  [{i + 1:>2}] {image_display_name(f)}  {status}")
 
     sel = input("\nSelect a firmware number to flash (q to quit): ").strip()
@@ -539,13 +539,10 @@ def main():
 
     rel = os.path.relpath(path, HERE)
     name = image_display_name(path)
-    skip_checksum = not ok
 
     if not ok:
-        print(f"\n!! {name} FAILED checksum validation.")
-        print("!! It can only be flashed with --skip-checksum. A bad image can BRICK the EPS.")
-        if input("   Type 'yes' to continue with this unvalidated image: ").strip().lower() != "yes":
-            sys.exit("Aborted.")
+        sys.exit(f"\n{name} is malformed or failed a checksum \u2014 refusing to flash it. "
+                 f"Run `python3 check_rwd.py {rel}` for details.")
 
     # Power sequence: kill openpilot with the car OFF, then switch to accessory
     # mode — so openpilot doesn't re-grab the panda when CAN comes alive.
@@ -560,7 +557,7 @@ def main():
     env = subprocess_env()
 
     if choose_dry_run(args.skip_dry_run):
-        run_dry_run(rel, bus, skip_checksum, env, name, args.seed_timeout)
+        run_dry_run(rel, bus, False, env, name, args.seed_timeout)
 
     print(f"\n=== READY TO FLASH: {name} (bus {bus}) ===")
     print("Make sure the car is in accessory mode (ignition ON, engine OFF, A/C off).")
@@ -569,12 +566,12 @@ def main():
     if input("Type 'FLASH' to commit the real flash (--danger): ").strip() != "FLASH":
         exit_with_op_stopped("Aborted — no flash performed.")
 
-    rc = run_real_flash(rel, bus, skip_checksum, env, name, args.seed_timeout)
+    rc = run_real_flash(rel, bus, False, env, name, args.seed_timeout)
     if rc == 0:
         print(f"\nFlash process exited ({rc}).")
         print("Flash reported success (exit 0).")
     else:
-        rc = flash_failure_menu(rel, bus, skip_checksum, env, name, rc, args.seed_timeout)
+        rc = flash_failure_menu(rel, bus, False, env, name, rc, args.seed_timeout)
 
     post_flash_menu(env, bus, eps_addr=eps_addr)
     sys.exit(rc)

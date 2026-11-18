@@ -11,14 +11,13 @@ LongCtrlState = car.CarControl.Actuators.LongControlState
 
 
 def long_control_state_trans(CP_SP, active, long_control_state,
-                             should_stop, brake_pressed, cruise_standstill,
-                             allow_resume_from_standstill=False):
+                             should_stop, brake_pressed, cruise_standstill):
   # Gas Interceptor
   cruise_standstill = cruise_standstill and not CP_SP.enableGasInterceptor
 
   starting_condition = (not should_stop and
-                        not brake_pressed and
-                        (not cruise_standstill or allow_resume_from_standstill))
+                        not cruise_standstill and
+                        not brake_pressed)
 
   if not active:
     long_control_state = LongCtrlState.off
@@ -57,13 +56,9 @@ class LongControl:
     self.pid.neg_limit = accel_limits[0]
     self.pid.pos_limit = accel_limits[1]
 
-    # Explorer MK6 can remain latched in stock ACC standstill after openpilot has stopped the car.
-    # Other Ford platforms release cruise standstill when the planner asks them to resume.
-    allow_resume_from_standstill = self.CP.carFingerprint == "FORD_EXPLORER_MK6" and self.CP.openpilotLongitudinalControl
     self.long_control_state = long_control_state_trans(self.CP_SP, active, self.long_control_state,
                                                        should_stop, CS.brakePressed,
-                                                       CS.cruiseState.standstill,
-                                                       allow_resume_from_standstill)
+                                                       CS.cruiseState.standstill)
     if self.long_control_state == LongCtrlState.off:
       self.reset()
       output_accel = 0.

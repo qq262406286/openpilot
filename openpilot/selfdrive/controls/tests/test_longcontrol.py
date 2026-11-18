@@ -42,21 +42,3 @@ class TestLongControlStateTransition(OpenpilotTestCase):
     next_state = long_control_state_trans(CP_SP, active, current_state,
                              should_stop=False, brake_pressed=False, cruise_standstill=False)
     assert next_state == LongCtrlState.pid
-
-  def test_explorer_mk6_can_resume_openpilot_held_standstill(self):
-    CP_SP = custom.CarParamsSP.new_message()
-    current_state = LongCtrlState.stopping
-
-    next_state = long_control_state_trans(CP_SP, True, current_state,
-                                          should_stop=False, brake_pressed=False, cruise_standstill=True)
-    assert next_state == LongCtrlState.stopping
-
-    next_state = long_control_state_trans(CP_SP, True, current_state,
-                                          should_stop=False, brake_pressed=True, cruise_standstill=True,
-                                          allow_resume_from_standstill=True)
-    assert next_state == LongCtrlState.stopping
-
-    next_state = long_control_state_trans(CP_SP, True, current_state,
-                                          should_stop=False, brake_pressed=False, cruise_standstill=True,
-                                          allow_resume_from_standstill=True)
-    assert next_state == LongCtrlState.pid

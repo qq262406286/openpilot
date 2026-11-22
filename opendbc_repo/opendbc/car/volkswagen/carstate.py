@@ -482,7 +482,10 @@ class CarState(CarStateBase):
 
     alt_messages = []
     if not (CP.flags & VolkswagenFlags.MQB_EVO_GEN2):
-      alt_messages.append(("EA_01", 1))  # Emergency Assist status is on the alt/powertrain bus
+      # EA_01 is not present on the alt/powertrain bus on every MQB EVO GEN1 gateway layout
+      # (e.g. Golf MK8 sends it on the camera bus). Ignore only its liveness check so a
+      # missing EA_01 can never invalidate the whole CarState CAN validity.
+      alt_messages.append(("EA_01", math.nan))
 
     return {
       Bus.pt: CANParser(DBC[CP.carFingerprint][Bus.pt], pt_messages, CanBus(CP).pt),

@@ -2159,7 +2159,7 @@ msgstr "未知"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Unknown Vehicle Variant"
-msgstr "未知车型"
+msgstr "通讯协议不匹配，请联系客服"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Unrecognized Vehicle"

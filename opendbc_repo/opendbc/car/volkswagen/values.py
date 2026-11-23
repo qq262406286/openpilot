@@ -470,6 +470,13 @@ class CAR(Platforms):
     chassis_codes={"A3"},
     wmis={WMI.VOLKSWAGEN_USA_CAR},
   )
+
+  VOLKSWAGEN_PASSAT_NMS_UNLOCKED = VolkswagenPQPlatformConfig(
+    [VWCarDocs("Volkswagen Passat NMS Unlocked 2017-22")],
+    VolkswagenCarSpecs(wheelbase=2.80, minSteerSpeed=0., minEnableSpeed=20 * CV.KPH_TO_MS),
+    chassis_codes={"A3"},
+    wmis={WMI.VOLKSWAGEN_USA_CAR},
+  )
   VOLKSWAGEN_POLO_MK6 = VolkswagenMQBPlatformConfig(
     [
       VWCarDocs("Volkswagen Polo 2018-23", footnotes=[Footnote.VW_MQB_A0]),

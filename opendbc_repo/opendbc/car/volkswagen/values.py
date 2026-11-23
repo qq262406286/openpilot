@@ -664,7 +664,7 @@ def match_fw_to_car_fuzzy(live_fw_versions, vin, offline_fw_versions) -> set[str
 
   for platform in CAR:
     valid_ecus = set()
-    for ecu in offline_fw_versions[platform]:
+    for ecu in offline_fw_versions.get(platform, {}):
       addr = ecu[1:]
       if ecu[0] not in CHECK_FUZZY_ECUS:
         continue

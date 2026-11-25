@@ -11,13 +11,19 @@ from openpilot.system.ui.lib.multilang import multilang
 from openpilot.selfdrive.ui.layouts.main import MainLayout
 from openpilot.selfdrive.ui.ui_state import ui_state
 
+BIG_UI = gui_app.big_ui()
+
 def main():
   cores = {5, }
   # above plannerd and radard
   config_realtime_process(0, Priority.CTRL_HIGH)
 
   gui_app.init_window("UI")
-  main_layout = MainLayout()
+  if BIG_UI:
+    main_layout = MainLayout()
+  else:
+    from openpilot.selfdrive.ui.mici.layouts.main import MiciMainLayout
+    main_layout = MiciMainLayout()
 
   pm = messaging.PubMaster(['uiDebug'])
   for should_render, frame_time, cpu_time in gui_app.render():
@@ -25,7 +31,11 @@ def main():
       cloudlog.info(f"Rebuilding UI in-process for language: {multilang.language}")
       main_layout.close()
       gui_app.reset_nav_stack()
-      main_layout = MainLayout()
+      if BIG_UI:
+        main_layout = MainLayout()
+      else:
+        from openpilot.selfdrive.ui.mici.layouts.main import MiciMainLayout
+        main_layout = MiciMainLayout()
       continue
 
     extra_start = time.monotonic()

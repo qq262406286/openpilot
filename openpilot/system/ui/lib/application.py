@@ -741,7 +741,7 @@ class GuiApplication(GuiApplicationExt):
       with as_file(FONT_DIR) as fspath:
         # Load CJK fallback with a smaller base size so every drawn glyph
         # renders ~1.3x larger (raylib scales by fontSize / baseSize).
-        font = rl.load_font_ex((fspath / NOTO_FONTS[language]).as_posix(), 48,
+        font = rl.load_font_ex((fspath / NOTO_FONTS[language]).as_posix(), 96,
                                rl.ffi.cast("int *", codepoint_buffer), len(codepoints))
       rl.gen_texture_mipmaps(font.texture)
       rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)

@@ -2248,6 +2248,7 @@ msgstr ""
 msgid "No models available"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "slide to"
 msgstr ""
@@ -2389,6 +2390,22 @@ msgid "serial"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset calibration"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reboot"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "power off"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 msgid "regulatory info"
 msgstr ""
 
@@ -2431,7 +2448,15 @@ msgid "Please connect to Wi-Fi to complete initial pairing."
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "Preview the cabin camera to check driver monitoring visibility. The vehicle must be off."
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 msgid "Device must be registered with the comma.ai backend to pair."
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "disengage to"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py

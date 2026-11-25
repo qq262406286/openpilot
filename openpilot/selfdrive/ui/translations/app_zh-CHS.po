@@ -1534,6 +1534,10 @@ msgstr "在计量制 Wi‑Fi 连接时避免大量上传"
 msgid "Prevent large data uploads when on a metered cellular connection"
 msgstr "在计量制蜂窝网络时避免大量上传"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "Preview the cabin camera to check driver monitoring visibility. The vehicle must be off."
+msgstr "预览车内摄像头，检查驾驶员监控视野。车辆必须处于熄火状态。"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
 msgstr "预览车内摄像头以确保驾驶员监控视野良好。（车辆必须熄火）"
@@ -2498,6 +2502,10 @@ msgstr "设备"
 msgid "device ID"
 msgstr "设备 ID"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "disengage to"
+msgstr "请先退出控制以"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "disengage to enable always offroad"
 msgstr "请先退出控制以启用始终离车模式"
@@ -2603,9 +2611,7 @@ msgstr "小时"
 msgid ""
 "joystick debug\n"
 "mode"
-msgstr ""
-"摇杆调试\\n"
-"模式"
+msgstr "摇杆调试\\n模式"
 
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
@@ -2732,6 +2738,10 @@ msgstr "paramsd 永久错误"
 msgid "paramsd Temporary Error"
 msgstr "paramsd 临时错误"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "power off"
+msgstr "关机"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "progress"
 msgstr "进度"
@@ -2740,6 +2750,10 @@ msgstr "进度"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "queued"
 msgstr "已排队"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reboot"
+msgstr "重启"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
 msgid "record & upload cabin camera"
@@ -2760,6 +2774,14 @@ msgstr "法规信息"
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
 msgid "relaxed"
 msgstr "轻松"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset"
+msgstr "重置"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "reset calibration"
+msgstr "重置校准"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -2794,6 +2816,7 @@ msgstr "选择模型"
 msgid "serial"
 msgstr "序列号"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "slide to"
 msgstr "滑动以"

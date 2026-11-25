@@ -23,8 +23,8 @@ SET_SPEED_PERSISTENCE = 2.5  # seconds
 
 @dataclass(frozen=True)
 class FontSizes:
-  current_speed: int = 176
-  speed_unit: int = 66
+  current_speed: int = 54
+  speed_unit: int = 20
   max_speed: int = 36
   set_speed: int = 112
 
@@ -308,13 +308,25 @@ class HudRenderer(Widget):
     )
 
   def _draw_current_speed(self, rect: rl.Rectangle) -> None:
-    """Draw the current vehicle speed and unit."""
+    """Draw a compact current-speed readout for the mici display."""
     speed_text = str(round(self.speed))
     speed_text_size = measure_text_cached(self._font_bold, speed_text, FONT_SIZES.current_speed)
-    speed_pos = rl.Vector2(rect.x + rect.width / 2 - speed_text_size.x / 2, 180 - speed_text_size.y / 2)
-    rl.draw_text_ex(self._font_bold, speed_text, speed_pos, FONT_SIZES.current_speed, 0, COLORS.WHITE)
+    speed_pos = rl.Vector2(
+      rect.x + rect.width - 14 - speed_text_size.x,
+      rect.y + 6,
+    )
 
     unit_text = tr("km/h") if ui_state.is_metric else tr("mph")
     unit_text_size = measure_text_cached(self._font_medium, unit_text, FONT_SIZES.speed_unit)
-    unit_pos = rl.Vector2(rect.x + rect.width / 2 - unit_text_size.x / 2, 290 - unit_text_size.y / 2)
+    unit_pos = rl.Vector2(
+      rect.x + rect.width - 14 - unit_text_size.x,
+      speed_pos.y + speed_text_size.y - 2,
+    )
+
+    shadow = rl.Color(0, 0, 0, 180)
+    rl.draw_text_ex(self._font_bold, speed_text, rl.Vector2(speed_pos.x + 2, speed_pos.y + 2),
+                    FONT_SIZES.current_speed, 0, shadow)
+    rl.draw_text_ex(self._font_bold, speed_text, speed_pos, FONT_SIZES.current_speed, 0, COLORS.WHITE)
+    rl.draw_text_ex(self._font_medium, unit_text, rl.Vector2(unit_pos.x + 1, unit_pos.y + 1),
+                    FONT_SIZES.speed_unit, 0, shadow)
     rl.draw_text_ex(self._font_medium, unit_text, unit_pos, FONT_SIZES.speed_unit, 0, COLORS.WHITE_TRANSLUCENT)

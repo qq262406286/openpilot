@@ -1,6 +1,7 @@
 import pyray as rl
 
 from openpilot.cereal import log
+from openpilot.system.ui.lib.multilang import tr
 from openpilot.selfdrive.ui.mici.layouts.settings.network.wifi_ui import WifiIcon
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton
 from openpilot.common.hardware import HARDWARE
@@ -81,7 +82,7 @@ class WifiNetworkButton(BigButton):
       self.set_value(self._wifi_manager.ipv4_address or "obtaining IP...")
     else:
       display_network = None
-      self.set_text("wi-fi")
+      self.set_text(tr("wi-fi"))
       self.set_value("not connected")
 
     if display_network is not None:

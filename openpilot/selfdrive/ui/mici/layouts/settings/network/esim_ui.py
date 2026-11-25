@@ -295,7 +295,7 @@ class EsimProfileButton(BigButton):
 class EsimErrorDialog(NavRawScrollPanel):
   def __init__(self, error: str):
     super().__init__()
-    self._title = UnifiedLabel("esim error", font_size=64, font_weight=FontWeight.BOLD)
+    self._title = UnifiedLabel(tr("esim error"), font_size=64, font_weight=FontWeight.BOLD)
     self._error = UnifiedLabel(error, font_size=36, elide=False)
 
   def _render(self, rect: rl.Rectangle):
@@ -318,7 +318,7 @@ class EsimUI(NavScroller):
     self._cellular_manager = cellular_manager
     self._profiles_enabled = profiles_enabled
 
-    self._add_profile_btn = BigButton("add profile", "scan QR code")
+    self._add_profile_btn = BigButton(tr("add profile"), "scan QR code")
     self._add_profile_btn.set_click_callback(self._on_add_profile)
     self._scroller.add_widget(self._add_profile_btn)
     self._installing_dialog: InstallingProfileDialog | None = None

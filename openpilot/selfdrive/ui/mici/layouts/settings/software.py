@@ -123,7 +123,7 @@ class CheckUpdateButton(BigButton):
     if value:
       self.set_text("")
     else:
-      self.set_text("check for update")
+      self.set_text(tr("check for update"))
 
   def _update_state(self):
     super()._update_state()

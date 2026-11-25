@@ -1,4 +1,5 @@
 from openpilot.cereal import log
+from openpilot.system.ui.lib.multilang import tr
 
 from openpilot.system.ui.widgets.scroller import NavScroller
 from openpilot.selfdrive.ui.mici.widgets.button import BigToggle, BigParamControl, BigMultiParamToggle

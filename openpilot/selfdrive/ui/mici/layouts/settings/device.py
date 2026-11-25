@@ -13,12 +13,13 @@ from openpilot.selfdrive.ui.mici.widgets.pairing_dialog import PairingDialog
 from openpilot.selfdrive.ui.mici.onroad.cabin_camera_dialog import CabinCameraDialog
 from openpilot.selfdrive.ui.mici.layouts.onboarding import TrainingGuide, TermsPage
 from openpilot.system.ui.lib.application import gui_app, FontWeight, MousePos
-from openpilot.system.ui.lib.multilang import tr
-from openpilot.system.ui.widgets import Widget
+from openpilot.system.ui.lib.multilang import multilang, tr
+from openpilot.system.ui.widgets import Widget, DialogResult
 from openpilot.selfdrive.ui.ui_state import device, ui_state
 from openpilot.system.ui.widgets.label import UnifiedLabel
 from openpilot.system.ui.widgets.html_render import HtmlRenderer
 from openpilot.system.athena.registration import UNREGISTERED_DONGLE_ID
+from openpilot.system.ui.widgets.option_dialog import MultiOptionDialog
 
 
 class ReviewTermsPage(TermsPage, NavScroller):
@@ -205,6 +206,9 @@ class DeviceLayoutMici(NavScroller):
     terms_btn = BigButton(tr("terms &\nconditions"), "", gui_app.texture("icons_mici/settings/device/info.png", 64, 64))
     terms_btn.set_click_callback(lambda: gui_app.push_widget(ReviewTermsPage()))
 
+    language_btn = BigButton(tr("change language"), "", gui_app.texture("icons_mici/settings.png", 64, 64))
+    language_btn.set_click_callback(self._show_language_dialog)
+
     self._scroller.add_widgets([
       DeviceInfoLayoutMici(),
       PairBigButton(),
@@ -212,10 +216,20 @@ class DeviceLayoutMici(NavScroller):
       cabin_cam_btn,
       terms_btn,
       regulatory_btn,
+      language_btn,
       reset_calibration_btn,
       reboot_btn,
       self._power_off_btn,
     ])
+
+
+  def _show_language_dialog(self):
+    dialog = None
+    def handle(result: DialogResult):
+      if result == DialogResult.CONFIRM and dialog is not None:
+        multilang.change_language(multilang.languages[dialog.selection])
+    dialog = MultiOptionDialog(tr("select a language"), multilang.languages, multilang.codes[multilang.language], callback=handle)
+    gui_app.push_widget(dialog)
 
   def _on_regulatory(self):
     if not self._fcc_dialog:

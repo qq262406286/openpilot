@@ -1233,6 +1233,10 @@ msgstr "模型"
 msgid "Modular Assistive Driving System (MADS)"
 msgstr "全时车道居中控制 (MADS)"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "Monitor the driver even when sunnypilot is not engaged."
+msgstr "即使 sunnypilot 未激活也会监控驾驶员。"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "N/A"
@@ -2190,6 +2194,10 @@ msgstr "必须先进入停车设置模式才能进行更新"
 msgid "Upgrade Now"
 msgstr "立即升级"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "Upload cabin camera data to help improve driver monitoring."
+msgstr "上传车内摄像头数据，帮助改进驾驶员监控。"
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
 msgstr "上传车内摄像头数据，帮助改进驾驶员监控算法。"
@@ -2370,6 +2378,10 @@ msgstr "当前模型"
 msgid "add profile"
 msgstr "添加配置"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "aggressive"
+msgstr "激进"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "apn settings"
 msgstr "APN 设置"
@@ -2417,6 +2429,10 @@ msgstr "正在取消..."
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "cellular metered"
 msgstr "蜂窝网络计费"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "change language"
+msgstr "切换语言"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
 msgid "check for update"
@@ -2535,6 +2551,10 @@ msgstr "正在完成更新..."
 msgid "firehose"
 msgstr "Firehose 模式"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "following distance"
+msgstr "跟车距离"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "用于“{}”"
@@ -2626,6 +2646,14 @@ msgstr "现在"
 msgid "openpilot Canceled"
 msgstr "openpilot 已取消"
 
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid ""
+"openpilot can't start\n"
+"check alerts"
+msgstr ""
+"openpilot 无法启动\\n"
+"请检查警报"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 msgid "pair"
 msgstr "配对"
@@ -2659,6 +2687,10 @@ msgstr "已排队"
 msgid "refresh models"
 msgstr "刷新模型"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "relaxed"
+msgstr "轻松"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "resuming..."
@@ -2679,6 +2711,10 @@ msgstr "右"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "s"
 msgstr "秒"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "select a language"
+msgstr "选择语言"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "select model"
@@ -2712,6 +2748,18 @@ msgstr "小模型"
 msgid "software"
 msgstr "软件"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "standard"
+msgstr "标准"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid ""
+"start the car to\n"
+"use sunnypilot"
+msgstr ""
+"启动车辆以使用\\n"
+"sunnypilot"
+
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
 msgstr "sunnypilot 纵向控制（测试版）"
@@ -2739,6 +2787,10 @@ msgstr "sunnypilot 不会接管油门和刹车控制。将使用原厂 Toyota �
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "swipe for QR code"
 msgstr "滑动查看二维码"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "system booting"
+msgstr "系统启动中"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "take control"

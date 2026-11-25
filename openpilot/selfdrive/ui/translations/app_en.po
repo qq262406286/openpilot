@@ -1231,6 +1231,10 @@ msgstr ""
 msgid "Modular Assistive Driving System (MADS)"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "Monitor the driver even when sunnypilot is not engaged."
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "N/A"
@@ -2185,6 +2189,10 @@ msgstr "Updates are only downloaded while the car is off."
 msgid "Upgrade Now"
 msgstr "Upgrade Now"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "Upload cabin camera data to help improve driver monitoring."
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
 msgstr "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
@@ -2365,6 +2373,10 @@ msgstr ""
 msgid "add profile"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "aggressive"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "apn settings"
 msgstr ""
@@ -2411,6 +2423,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "cellular metered"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "change language"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
@@ -2526,6 +2542,10 @@ msgstr "finalizing update..."
 msgid "firehose"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "following distance"
+msgstr ""
+
 #: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "for \"{}\""
@@ -2617,6 +2637,12 @@ msgstr "now"
 msgid "openpilot Canceled"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid ""
+"openpilot can't start\n"
+"check alerts"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 msgid "pair"
 msgstr ""
@@ -2650,6 +2676,10 @@ msgstr ""
 msgid "refresh models"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "relaxed"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "resuming..."
@@ -2667,6 +2697,10 @@ msgstr "right"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "s"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "select a language"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -2701,6 +2735,16 @@ msgstr ""
 msgid "software"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "standard"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid ""
+"start the car to\n"
+"use sunnypilot"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
 msgstr ""
@@ -2727,6 +2771,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "swipe for QR code"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "system booting"
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py

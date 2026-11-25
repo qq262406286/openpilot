@@ -4,6 +4,10 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid " "
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid " (Default)"
 msgstr ""
@@ -1724,6 +1728,10 @@ msgstr "SELECT"
 msgid "SSH Keys"
 msgstr "SSH Keys"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "SSH keys"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/volkswagen.py
 msgid "Scale steering torque down at low speeds to avoid EPS lockout."
 msgstr ""
@@ -2377,6 +2385,14 @@ msgstr ""
 msgid "aggressive"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "alpha longitudinal"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "always-on driver monitor"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "apn settings"
 msgstr ""
@@ -2399,6 +2415,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "blendful (alpha)"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "branch"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
@@ -2469,6 +2489,10 @@ msgstr ""
 msgid "device"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "device ID"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "disengage to enable always offroad"
 msgstr ""
@@ -2514,8 +2538,16 @@ msgstr ""
 msgid "enable roaming"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "enable sunnypilot"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "enable tethering"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "enabling alpha longitudinal"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -2558,6 +2590,12 @@ msgstr ""
 msgid "h"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid ""
+"joystick debug\n"
+"mode"
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
@@ -2569,6 +2607,14 @@ msgstr "km/h"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
 msgid "kph"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "lane departure warnings"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "lateral maneuver mode"
 msgstr ""
 
 #: openpilot/system/ui/widgets/network.py
@@ -2585,6 +2631,10 @@ msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "locationd Temporary Error"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "longitudinal maneuver mode"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
@@ -2613,6 +2663,10 @@ msgstr ""
 msgid "mph"
 msgstr "mph"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "navigation (alpha)"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/settings.py
 msgid "network"
 msgstr ""
@@ -2632,6 +2686,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "now"
 msgstr "now"
+
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid "openpilot"
+msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "openpilot Canceled"
@@ -2672,8 +2730,20 @@ msgstr ""
 msgid "queued"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload cabin camera"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload mic audio"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "refresh models"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "regulatory info"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
@@ -2705,6 +2775,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "select model"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "serial"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -2743,6 +2817,10 @@ msgstr ""
 msgid ""
 "start the car to\n"
 "use sunnypilot"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "sunnylink"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
@@ -2801,6 +2879,10 @@ msgstr ""
 msgid "toggles"
 msgstr ""
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "ui debug mode"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "unavailable"
 msgstr ""
@@ -2825,9 +2907,17 @@ msgstr "up to date, last checked {}"
 msgid "update available"
 msgstr "update available"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "use metric units"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "verifying"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "version"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py

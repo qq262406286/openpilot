@@ -130,7 +130,7 @@ class SpeedScroller(Widget):
 class InitialCruiseSpeedPicker(BigDialogBase):
   def __init__(self, change_callback: Callable[[], None]):
     super().__init__()
-    self._unit_label = self._child(UnifiedLabel("", 36, FontWeight.BOLD, LABEL_COLOR, alignment=TextAlignment.CENTER, letter_spacing=-0.03))
+    self._unit_label = self._child(UnifiedLabel(tr(""), 36, FontWeight.BOLD, LABEL_COLOR, alignment=TextAlignment.CENTER, letter_spacing=-0.03))
     self._speed_scroller = self._child(SpeedScroller(change_callback))
     self._speed_scroller.set_enabled(lambda: self.enabled and not self.is_dismissing)
 

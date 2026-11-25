@@ -2164,6 +2164,18 @@ msgstr ""
 msgid "disengage to enable always offroad"
 msgstr ""
 
+#: openpilot/selfdrive/selfdrived/events.py
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+#: openpilot/selfdrive/ui/mici/widgets/dialog.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid ""
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "small model"
 msgstr ""
@@ -2256,6 +2268,10 @@ msgstr ""
 msgid "downloading"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "sunnylink"
+msgstr ""
+
 #: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
 msgid ""
 "start the car to\n"
@@ -2270,6 +2286,14 @@ msgstr ""
 msgid ""
 "openpilot can't start\n"
 "check alerts"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid "openpilot"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid " "
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
@@ -2313,6 +2337,14 @@ msgid "swipe for QR code"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "version"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "branch"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
 msgid "Please connect to Wi-Fi to update."
 msgstr ""
 
@@ -2346,6 +2378,18 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/settings.py
 msgid "firehose"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "device ID"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "serial"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "regulatory info"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
@@ -2395,6 +2439,30 @@ msgid "following distance"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "use metric units"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "lane departure warnings"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "always-on driver monitor"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload cabin camera"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload mic audio"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "enable sunnypilot"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
 msgid "aggressive"
 msgstr ""
 
@@ -2412,6 +2480,40 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
 msgid "Upload cabin camera data to help improve driver monitoring."
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "SSH keys"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid ""
+"joystick debug\n"
+"mode"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "longitudinal maneuver mode"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "lateral maneuver mode"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "alpha longitudinal"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "navigation (alpha)"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "ui debug mode"
+msgstr ""
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "enabling alpha longitudinal"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
@@ -2688,10 +2790,6 @@ msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Release Brake to Engage"
-msgstr ""
-
-#: openpilot/selfdrive/selfdrived/events.py
-msgid ""
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py

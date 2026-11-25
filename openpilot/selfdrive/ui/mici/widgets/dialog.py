@@ -47,7 +47,7 @@ class SettingDescriptionDialog(NavScroller):
     paragraphs = description.splitlines() if "\n" in description else re.split(r"(?<=[.!?])\s+", description.strip())
     # Measure each card so longer text still fits with the actual font and padding.
     for sentence in paragraphs:
-      card = GreyBigButton("", "")
+      card = GreyBigButton(tr(""), "")
       words: list[str] = []
       for word in sentence.split():
         card.set_value(" ".join([*words, word]))
@@ -55,7 +55,7 @@ class SettingDescriptionDialog(NavScroller):
         if words and height > card.rect.height - 2 * card.LABEL_VERTICAL_PADDING:
           card.set_value(" ".join(words))
           cards.append(card)
-          card = GreyBigButton("", "")
+          card = GreyBigButton(tr(""), "")
           words = []
         words.append(word)
       if words:

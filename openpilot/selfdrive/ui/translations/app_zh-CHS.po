@@ -4,6 +4,10 @@ msgstr ""
 "Language: zh-CHS\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid " "
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid " (Default)"
 msgstr "（默认）"
@@ -1726,6 +1730,10 @@ msgstr "选择"
 msgid "SSH Keys"
 msgstr "SSH 密钥"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "SSH keys"
+msgstr "SSH 密钥"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/volkswagen.py
 msgid "Scale steering torque down at low speeds to avoid EPS lockout."
 msgstr "低速时按速度降低转向扭矩，避免EPS锁定。"
@@ -2382,6 +2390,14 @@ msgstr "添加配置"
 msgid "aggressive"
 msgstr "激进"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "alpha longitudinal"
+msgstr "Alpha 纵向控制"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "always-on driver monitor"
+msgstr "常开驾驶员监控"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "apn settings"
 msgstr "APN 设置"
@@ -2405,6 +2421,10 @@ msgstr "大模型"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "blendful (alpha)"
 msgstr "混合模式（Alpha）"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "branch"
+msgstr "分支"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
@@ -2474,6 +2494,10 @@ msgstr "开发者"
 msgid "device"
 msgstr "设备"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "device ID"
+msgstr "设备 ID"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "disengage to enable always offroad"
 msgstr "请先退出控制以启用始终离车模式"
@@ -2523,9 +2547,17 @@ msgstr ""
 msgid "enable roaming"
 msgstr "启用漫游"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "enable sunnypilot"
+msgstr "启用 sunnypilot"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "enable tethering"
 msgstr "启用网络共享"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "enabling alpha longitudinal"
+msgstr "正在启用 Alpha 纵向控制"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "error"
@@ -2567,6 +2599,14 @@ msgstr "准备中"
 msgid "h"
 msgstr "小时"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid ""
+"joystick debug\n"
+"mode"
+msgstr ""
+"摇杆调试\\n"
+"模式"
+
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
@@ -2579,6 +2619,14 @@ msgstr "km/h"
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
 msgid "kph"
 msgstr "公里/小时"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "lane departure warnings"
+msgstr "车道偏离警告"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "lateral maneuver mode"
+msgstr "横向变道模式"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
@@ -2595,6 +2643,10 @@ msgstr "locationd 永久错误"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "locationd Temporary Error"
 msgstr "locationd 临时错误"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "longitudinal maneuver mode"
+msgstr "纵向变道模式"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "looking for driver"
@@ -2622,6 +2674,10 @@ msgstr "模型"
 msgid "mph"
 msgstr "mph"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "navigation (alpha)"
+msgstr "导航（Alpha）"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/settings.py
 msgid "network"
 msgstr "网络"
@@ -2642,6 +2698,10 @@ msgstr "无警报"
 msgid "now"
 msgstr "现在"
 
+#: openpilot/selfdrive/ui/mici/layouts/home.py
+msgid "openpilot"
+msgstr "openpilot"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "openpilot Canceled"
 msgstr "openpilot 已取消"
@@ -2650,9 +2710,7 @@ msgstr "openpilot 已取消"
 msgid ""
 "openpilot can't start\n"
 "check alerts"
-msgstr ""
-"openpilot 无法启动\\n"
-"请检查警报"
+msgstr "openpilot 无法启动\\n请检查警报"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device.py
 msgid "pair"
@@ -2683,9 +2741,21 @@ msgstr "进度"
 msgid "queued"
 msgstr "已排队"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload cabin camera"
+msgstr "录制并上传车内摄像头"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "record & upload mic audio"
+msgstr "录制并上传麦克风音频"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "refresh models"
 msgstr "刷新模型"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "regulatory info"
+msgstr "法规信息"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
 msgid "relaxed"
@@ -2719,6 +2789,10 @@ msgstr "选择语言"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "select model"
 msgstr "选择模型"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "serial"
+msgstr "序列号"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "slide to"
@@ -2756,9 +2830,11 @@ msgstr "标准"
 msgid ""
 "start the car to\n"
 "use sunnypilot"
-msgstr ""
-"启动车辆以使用\\n"
-"sunnypilot"
+msgstr "启动车辆以使用\\nsunnypilot"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/onboarding.py
+msgid "sunnylink"
+msgstr "SunnyLink"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
@@ -2820,6 +2896,10 @@ msgstr "网络共享密码"
 msgid "toggles"
 msgstr "开关"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+msgid "ui debug mode"
+msgstr "UI 调试模式"
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "unavailable"
 msgstr "不可用"
@@ -2844,10 +2924,18 @@ msgstr "已是最新，最后检查：{}"
 msgid "update available"
 msgstr "有可用更新"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/toggles.py
+msgid "use metric units"
+msgstr "使用公制单位"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "verifying"
 msgstr "校验中"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "version"
+msgstr "版本"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "what is sunnypilot?"

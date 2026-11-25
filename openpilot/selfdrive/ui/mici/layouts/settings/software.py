@@ -41,12 +41,12 @@ class SoftwareInfoLayoutMici(Widget):
 
     subheader_color = rl.Color(255, 255, 255, int(255 * 0.9 * 0.65))
     max_width = int(self._rect.width - 20)
-    self._version_label = UnifiedLabel("version", 48, max_width=max_width, font_weight=FontWeight.DISPLAY, wrap_text=False)
-    self._version_text_label = UnifiedLabel("", 32, max_width=max_width, text_color=subheader_color,
+    self._version_label = UnifiedLabel(tr("version"), 48, max_width=max_width, font_weight=FontWeight.DISPLAY, wrap_text=False)
+    self._version_text_label = UnifiedLabel(tr(""), 32, max_width=max_width, text_color=subheader_color,
                                             font_weight=FontWeight.ROMAN, wrap_text=False)
 
-    self._branch_label = UnifiedLabel("branch", 48, max_width=max_width, font_weight=FontWeight.DISPLAY, wrap_text=False)
-    self._branch_text_label = UnifiedLabel("", 32, max_width=max_width, text_color=subheader_color,
+    self._branch_label = UnifiedLabel(tr("branch"), 48, max_width=max_width, font_weight=FontWeight.DISPLAY, wrap_text=False)
+    self._branch_text_label = UnifiedLabel(tr(""), 32, max_width=max_width, text_color=subheader_color,
                                            font_weight=FontWeight.ROMAN, wrap_text=False, scroll=True)
 
   def _update_state(self):
@@ -121,7 +121,7 @@ class CheckUpdateButton(BigButton):
   def set_value(self, value: str):
     super().set_value(value)
     if value:
-      self.set_text("")
+      self.set_text(tr(""))
     else:
       self.set_text(tr("check for update"))
 

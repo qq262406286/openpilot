@@ -22,19 +22,19 @@ class TogglesLayoutMici(NavScroller):
                                                                "Use the steering wheel distance button on supported cars."))
     self._initial_cruise_speed = InitialCruiseSpeedButton()
     self._initial_cruise_speed.set_visible(lambda: ui_state.CP is not None and ui_state.has_longitudinal_control and not ui_state.CP.pcmCruise)
-    is_metric_toggle = BigToggle("use metric units", initial_state=ui_state.params.get_bool("IsMetric"), toggle_callback=self._on_metric_toggle)
-    ldw_toggle = BigParamControl("lane departure warnings", "IsLdwEnabled",
+    is_metric_toggle = BigToggle(tr("use metric units"), initial_state=ui_state.params.get_bool("IsMetric"), toggle_callback=self._on_metric_toggle)
+    ldw_toggle = BigParamControl(tr("lane departure warnings"), "IsLdwEnabled",
                                  description=tr("Warn when you drift across a detected lane line.\n" +
                                              "Only above 31 mph (50 km/h), with no turn signal."))
-    always_on_dm_toggle = BigParamControl("always-on driver monitor", "AlwaysOnDM", description=tr("Monitor the driver even when sunnypilot is not engaged."))
-    record_front = BigParamControl("record & upload cabin camera", "RecordFront",
+    always_on_dm_toggle = BigParamControl(tr("always-on driver monitor"), "AlwaysOnDM", description=tr("Monitor the driver even when sunnypilot is not engaged."))
+    record_front = BigParamControl(tr("record & upload cabin camera"), "RecordFront",
                                    description_icon=gui_app.texture("icons_mici/settings/device/cameras.png", 64, 64),
                                    toggle_callback=restart_needed_callback, description=tr("Upload cabin camera data to help improve driver monitoring."))
-    record_mic = BigParamControl("record & upload mic audio", "RecordAudio", description_icon=gui_app.texture("icons_mici/microphone.png", 64, 64),
+    record_mic = BigParamControl(tr("record & upload mic audio"), "RecordAudio", description_icon=gui_app.texture("icons_mici/microphone.png", 64, 64),
                                  toggle_callback=restart_needed_callback,
                                  description=tr("Record microphone audio while driving.\n" +
                                              "Audio is included in dashcam videos in sunnylink."))
-    enable_openpilot = BigParamControl("enable sunnypilot", "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback,
+    enable_openpilot = BigParamControl(tr("enable sunnypilot"), "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback,
                                        description=tr("Enable to use sunnypilot driver assistance.\n" +
                                                    "Disable to use your car's stock driver assistance."))
 

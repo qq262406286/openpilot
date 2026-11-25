@@ -60,9 +60,9 @@ class TrainingGuidePreDMTutorial(NavScroller):
     self._scroller.add_widgets([
       GreyBigButton(tr("driver monitoring\ncheck"), "scroll to continue",
                     gui_app.texture("icons_mici/setup/green_dm.png", 64, 64)),
-      GreyBigButton("", "Next, we'll check if comma four can detect the driver properly."),
-      GreyBigButton("", "sunnypilot uses the cabin camera to check if the driver is distracted."),
-      GreyBigButton("", "If it does not have a clear view of the driver, unplug and remount before continuing."),
+      GreyBigButton(tr(""), "Next, we'll check if comma four can detect the driver properly."),
+      GreyBigButton(tr(""), "sunnypilot uses the cabin camera to check if the driver is distracted."),
+      GreyBigButton(tr(""), "If it does not have a clear view of the driver, unplug and remount before continuing."),
       continue_button,
     ])
 
@@ -82,7 +82,7 @@ class DMBadFaceDetected(NavScroller):
     self._scroller.add_widgets([
       GreyBigButton(tr("looking for driver"), "make sure comma\nfour can see your face",
                     gui_app.texture("icons_mici/setup/orange_dm.png", 64, 64)),
-      GreyBigButton("", "Remount if your face is blocked, or driver monitoring has difficulty tracking your face."),
+      GreyBigButton(tr(""), "Remount if your face is blocked, or driver monitoring has difficulty tracking your face."),
       back_button,
     ])
 
@@ -233,7 +233,7 @@ class TrainingGuideRecordFront(NavScroller):
     self._scroller.add_widgets([
       GreyBigButton(tr("driver camera data"), "do you want to share video data for training?",
                     gui_app.texture("icons_mici/setup/green_dm.png", 64, 64)),
-      GreyBigButton("", "Sharing your data with comma helps improve openpilot and sunnypilot for everyone."),
+      GreyBigButton(tr(""), "Sharing your data with comma helps improve openpilot and sunnypilot for everyone."),
       self._accept_button,
       self._decline_button,
     ])
@@ -249,10 +249,10 @@ class TrainingGuideAttentionNotice(Scroller):
     self._scroller.add_widgets([
       GreyBigButton(tr("what is sunnypilot?"), "scroll to continue",
                     gui_app.texture("icons_mici/setup/green_info.png", 64, 64)),
-      GreyBigButton("", "1. sunnypilot is a driver assistance system."),
-      GreyBigButton("", "2. You must pay attention at all times."),
-      GreyBigButton("", "3. You must be ready to take over at any time."),
-      GreyBigButton("", "4. You are fully responsible for driving the car."),
+      GreyBigButton(tr(""), "1. sunnypilot is a driver assistance system."),
+      GreyBigButton(tr(""), "2. You must pay attention at all times."),
+      GreyBigButton(tr(""), "3. You must be ready to take over at any time."),
+      GreyBigButton(tr(""), "4. You are fully responsible for driving the car."),
       continue_button,
     ])
 
@@ -302,7 +302,7 @@ class TermsPage(Scroller):
 
     self._terms_header = GreyBigButton(tr("terms of\nservice"), "scroll to continue",
                                        gui_app.texture("icons_mici/setup/green_info.png", 64, 64))
-    self._must_accept_card = GreyBigButton("", "You must accept the Terms of Service to use sunnypilot.")
+    self._must_accept_card = GreyBigButton(tr(""), "You must accept the Terms of Service to use sunnypilot.")
 
     self._scroller.add_widgets([
       self._terms_header,

@@ -29,7 +29,8 @@ def main():
   for should_render, frame_time, cpu_time in gui_app.render():
     if multilang.consume_reload_request():
       cloudlog.info(f"Rebuilding UI in-process for language: {multilang.language}")
-      main_layout.close()
+      if hasattr(main_layout, "close"):
+        main_layout.close()
       gui_app.reset_nav_stack()
       if BIG_UI:
         main_layout = MainLayout()

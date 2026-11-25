@@ -4,6 +4,7 @@ import datetime
 import math
 
 from openpilot.cereal import log
+from openpilot.system.ui.lib.multilang import tr
 import pyray as rl
 from collections.abc import Callable
 from openpilot.system.ui.widgets import Widget

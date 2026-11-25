@@ -328,8 +328,13 @@ class AlertRenderer(Widget, SpeedLimitAlertRenderer):
 
     # TODO: hack
     alert_text1 = alert.text1.lower().replace('calibrating: ', 'calibrating:\n')
+    # Chinese calibration alert: break after the status label so the speed hint has room
+    alert_text1 = alert_text1.replace('正在标定: ', '正在标定:\n').replace('正在标定：', '正在标定：\n')
+    alert_text1 = alert_text1.replace('标定中: ', '标定中:\n').replace('标定中：', '标定中：\n')
     # TODO: there should be a common way to determine font size based on text length to maximize rect
-    if len(alert_text1) <= 12:
+    if alert_text1.startswith(('正在标定', '标定中', '校准中')):
+      font_size = 48
+    elif len(alert_text1) <= 12:
       font_size = 92 - 10
     elif len(alert_text1) <= 16:
       font_size = 70

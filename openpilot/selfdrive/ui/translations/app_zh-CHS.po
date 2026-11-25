@@ -69,6 +69,7 @@ msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>转向延迟校准已完成 {}%。"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "ACTIVE"
 msgstr "激活"
 
@@ -91,10 +92,6 @@ msgstr "APN 设置"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Acceleration Boost"
 msgstr "加速度增强"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
-msgid "Adds a small push on top of sunnypilot's own acceleration, stronger in Aggressive and gentler in Relaxed. Eases off in curves and when sunnypilot slows or stops. Never goes past your set speed, and lead-car following still comes first."
-msgstr "在 sunnypilot 原有加速基础上提供轻微加速增强；激进模式更强，舒适模式更柔和。弯道中或 sunnypilot 减速、停车时会自动减弱。不会超过设定车速，并始终优先跟随前车。"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Acknowledge Excessive Actuation"
@@ -161,6 +158,7 @@ msgid "Always On"
 msgstr "始终开启"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Any fast phone or laptop charger should be fine."
 msgstr "任何快速手机或笔记本电脑充电器都可以。"
 
@@ -273,14 +271,6 @@ msgstr "大模型不可用，{} 将继续驱动直到下次行程。"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Blendful (Alpha)"
 msgstr "融合车道居中（Alpha）"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
-msgid "Adds a gentle nudge toward lane center on top of the model's own steering, stronger when lane lines are clear. Yields around obstacles. Not available with the Default model."
-msgstr "在模型自身转向的基础上，向车道中心提供轻微修正；车道线清晰时修正更强。遇到障碍物时会让行。默认模型不支持。"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
-msgid "Select a non-Default model to use Blendful."
-msgstr "请选择非默认模型以使用融合车道居中。"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Block Lane Change: Road Edge Detection"
@@ -566,31 +556,6 @@ msgstr "行车记录模式"
 msgid "Dashcam mode"
 msgstr "行车记录模式"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "Dashcam Player"
-msgstr "行车记录播放器"
-
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "Play"
-msgstr "播放"
-
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "Previous"
-msgstr "上一段"
-
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "Next"
-msgstr "下一段"
-
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "No recordings"
-msgstr "暂无行车记录"
-
-#: openpilot/selfdrive/ui/widgets/dashcam_player.py
-msgid "Decode failed"
-msgstr "视频解码失败"
-
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Dashcam mode for unsupported car"
 msgstr "不支持的车辆：行车记录模式"
@@ -635,6 +600,10 @@ msgstr "开发者界面"
 msgid "Device"
 msgstr "设备"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "Device must be registered with the comma.ai backend to pair."
+msgstr "设备必须先注册到 comma.ai 后端才能配对。"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid ""
 "Device will automatically shutdown after set time once the engine is turned off.\n"
@@ -654,6 +623,10 @@ msgstr "禁用 sunnypilot 纵向控制（测试版）开关以允许智能巡航
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Disable your car's stock LKAS to engage"
 msgstr "请关闭车辆的原始 LKAS 以启用"
+
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Disconnect the C3XL from power for at least 10 seconds, then power it on again. A normal reboot will not work."
+msgstr "请断开 C3XL 电源，等待至少 10 秒后再上电。普通重启无效。"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Disengage"
@@ -712,14 +685,17 @@ msgid "Distance"
 msgstr "距离"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Do all of my segments get pulled in Firehose Mode?"
 msgstr "Firehose 模式下我的所有片段都会被拉取吗？"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Does it matter how or where I drive?"
 msgstr "我驾驶的方式或地点有关系吗？"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Does it matter which software I run?"
 msgstr "我运行的软件有关系吗？"
 
@@ -788,6 +764,14 @@ msgstr "错误"
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ETH"
 msgstr "ETH"
+
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "EXTRACT"
+msgstr "提取"
+
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "EXTRACTING"
+msgstr "提取中"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Electronic Stability Control Active"
@@ -879,6 +863,10 @@ msgstr "强制扭矩横向控制"
 msgid "Engage lateral and longitudinal control with cruise control engagement."
 msgstr "启用巡航控制时同时启用横向和纵向控制。"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
+msgid "Ensure you're connected to the internet and try again."
+msgstr "请确认已连接互联网后重试。"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter APN"
 msgstr "输入 APN"
@@ -931,6 +919,10 @@ msgstr "退出停车设置模式"
 msgid "Experimental feature to enable auto-resume during stop-and-go for certain supported Subaru platforms."
 msgstr "实验性功能：为某些受支持的 Subaru 平台在走走停停时启用自动恢复。"
 
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Extract SecOC Key"
+msgstr "提取 SecOC 密钥"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "FETCHING..."
@@ -939,6 +931,10 @@ msgstr "获取中..."
 #: openpilot/system/ui/widgets/network.py
 msgid "FORGETTING..."
 msgstr "正在遗忘..."
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "Failed to get available branches. Ensure you're connected to the internet and try again."
+msgstr "获取可用分支失败。请确认已连接互联网后重试。"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Fan Malfunction"
@@ -958,6 +954,7 @@ msgstr "数据洪流"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
@@ -983,6 +980,7 @@ msgid "Forget Wi-Fi Network \"{}\"?"
 msgstr "要忘记 Wi‑Fi 网络“{}”吗？"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Frequently Asked Questions"
 msgstr "常见问题"
 
@@ -1035,40 +1033,13 @@ msgid "How long the screen saver runs before the screen turns off."
 msgstr "屏幕保护程序运行多长时间后屏幕关闭。"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "INACTIVE: connect to an unmetered network"
 msgstr "未激活：连接到非计费网络"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "INSTALL"
 msgstr "安装"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "Extract SecOC Key"
-msgstr "提取 SecOC 密钥"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "EXTRACT"
-msgstr "提取"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. Before retrying, run the engine for 5 minutes. Continue?"
-msgstr "仅适用于受支持的 2021-2023 款丰田车辆。请将车辆置于 IGNITION ON / Not Ready to Drive 且发动机不运行，关闭空调；每次停留不要超过 5 分钟。需要重试时，先启动发动机运行 5 分钟。是否继续？"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "EXTRACTING"
-msgstr "提取中"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "TSK Key Extraction Result"
-msgstr "TSK 密钥提取结果"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "Retry"
-msgstr "重试"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "Return"
-msgstr "返回"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "IP Address"
@@ -1114,6 +1085,10 @@ msgstr "遥杆模式"
 msgid "KM"
 msgstr "公里"
 
+#: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
+msgid "KPH"
+msgstr "公里/小时"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "LKAS Fault: Restart the Car"
 msgstr "LKAS 故障：请重启车辆"
@@ -1129,10 +1104,6 @@ msgstr "加载中"
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "LTE"
 msgstr "LTE"
-
-#: openpilot/sunnypilot/selfdrive/selfdrived/events.py
-msgid "Lane Change Unavailable: Road Edge"
-msgstr "无法变道：检测到道路边缘"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Lane Departure Detected"
@@ -1196,10 +1167,15 @@ msgstr "内存不足：请重启设备"
 msgid "MADS Screen Activation"
 msgstr "MADS 屏幕激活"
 
+#: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/sunnypilot/onroad/hud_renderer.py
 msgid "MAX"
 msgstr "最大"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
+msgid "MPH"
+msgstr "英里/小时"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Manual Real-Time Tuning"
@@ -1292,8 +1268,13 @@ msgid "No SSH keys found for user '{}'"
 msgstr "未找到用户“{}”的 SSH 密钥"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models are available for this hardware yet. Connect to the internet and refresh the model list."
 msgstr "当前硬件暂无可用模型。请连接网络后刷新模型列表。"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "No models available"
+msgstr "暂无可用模型"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "No release notes available."
@@ -1304,6 +1285,7 @@ msgid "No vehicle selected"
 msgstr "未选择车辆"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "No, we selectively pull a subset of your segments."
 msgstr "不，我们有选择地拉取您的一部分片段。"
 
@@ -1316,6 +1298,7 @@ msgid "None: No Offset"
 msgstr "无：不加偏移"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Nope, just drive as you normally would."
 msgstr "不需要，正常驾驶即可。"
 
@@ -1347,6 +1330,7 @@ msgstr "无轻推"
 msgid "OFFLINE"
 msgstr "离线"
 
+#: openpilot/selfdrive/ui/layouts/main.py
 #: openpilot/system/ui/widgets/confirm_dialog.py
 #: openpilot/system/ui/widgets/html_render.py
 msgid "OK"
@@ -1383,6 +1367,10 @@ msgstr "停车：设备开机/唤醒后将处于停车设置模式。"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Only available when vehicle is off, or always offroad mode is on"
 msgstr "仅在车辆熄火或停车设置模式开启时可用"
+
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Only use this on supported 2021-2023 Toyota vehicles. Set the car to IGNITION ON / Not Ready to Drive with the engine off, turn off A/C, and do not stay in this mode for more than 5 minutes. Before retrying, run the engine for 5 minutes. Continue?"
+msgstr "仅适用于受支持的 2021-2023 款丰田车辆。请将车辆置于 IGNITION ON / Not Ready to Drive 且发动机不运行，关闭空调；每次停留不要超过 5 分钟。需要重试时，先启动发动机运行 5 分钟。是否继续？"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Onroad Brightness"
@@ -1437,6 +1425,10 @@ msgstr "将设备配对到您的 comma 账号"
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
 msgstr "将设备与 comma connect（connect.comma.ai）配对，领取您的 comma prime 优惠。"
 
+#: openpilot/selfdrive/ui/layouts/main.py
+msgid "Panda firmware recovery required"
+msgstr "Panda 恢复需要完整断电"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Parking Brake Engaged"
 msgstr "手刹已拉起"
@@ -1480,6 +1472,14 @@ msgstr "使用硬件蜂鸣器播放接管、退出和警告提示音。"
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
 msgstr "请连接 Wi‑Fi 以完成初始配对"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/device.py
+msgid "Please connect to Wi-Fi to complete initial pairing."
+msgstr "请连接 Wi-Fi 完成初始配对。"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "Please connect to Wi-Fi to update."
+msgstr "请连接 Wi-Fi 进行更新。"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Please enable \"Always Offroad\" mode or turn off the vehicle to adjust these toggles."
@@ -1668,6 +1668,14 @@ msgstr "重置校准"
 msgid "Reset Settings"
 msgstr "重置设置"
 
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Retry"
+msgstr "重试"
+
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Return"
+msgstr "返回"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Reverse"
 msgstr "倒车"
@@ -1774,6 +1782,10 @@ msgstr "选择分支"
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Select a language"
 msgstr "选择语言"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+msgid "Select a non-Default model to use Blendful."
+msgstr "请选择非默认模型以使用融合车道居中。"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Select a vehicle"
@@ -1998,6 +2010,14 @@ msgstr "请立即接管控制"
 msgid "TEMP"
 msgstr "温度"
 
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "TSK Key Extraction Result"
+msgstr "TSK 密钥提取结果"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
+msgid "TSS2 Smooth Longitudinal (Alpha)"
+msgstr "TSS2 平滑纵向控制（Alpha）"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Take Control"
 msgstr "接管控制"
@@ -2031,6 +2051,7 @@ msgid "This feature defaults to ON, and does not allow selection due to vehicle 
 msgstr "此功能默认为开启，由于车辆限制不允许选择。"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "This feature is currently not available on this platform."
 msgstr "此功能当前在此平台上不可用。"
 
@@ -2135,10 +2156,6 @@ msgstr "带路线地图的逐向导航。请通过 comma connect 设置目的地
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "UI Debug Mode"
 msgstr "界面调试模式"
-
-#: openpilot/selfdrive/ui/layouts/settings/software.py
-msgid "UNINSTALL"
-msgstr "卸载"
 
 #: openpilot/selfdrive/ui/layouts/home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
@@ -2268,6 +2285,7 @@ msgid "Welcome to sunnypilot"
 msgstr "欢迎使用 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "What's a good USB-C adapter?"
 msgstr "什么是好的 USB-C 适配器？"
 
@@ -2316,6 +2334,7 @@ msgid "Yes, delete all maps"
 msgstr "是，删除所有地图"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Yes, only upstream openpilot (and particular forks) are able to be used for training."
 msgstr "是的，只有上游 openpilot（及特定分支）能用于训练。"
 
@@ -2339,17 +2358,61 @@ msgstr "您的车辆将使用动态纵向调校。"
 msgid "Your vehicle will use the Predictive longitudinal tuning."
 msgstr "您的车辆将使用预测纵向调校。"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "active"
+msgstr "已启用"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "active model"
+msgstr "当前模型"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "big"
 msgstr "大"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "big model"
+msgstr "大模型"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "big models"
+msgstr "大模型"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "blendful (alpha)"
+msgstr "混合模式（Alpha）"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
+#: openpilot/selfdrive/ui/mici/onroad/cabin_camera_dialog.py
 #: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
 msgid "camera starting"
 msgstr "相机启动中"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "cancel download"
+msgstr "取消下载"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "cancel verification"
+msgstr "取消校验"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "canceling..."
+msgstr "正在取消..."
+
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "checking..."
 msgstr "检查中..."
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "clear cache"
+msgstr "清除缓存"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "clearing..."
+msgstr "正在清除..."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
@@ -2359,25 +2422,50 @@ msgstr "comma prime"
 msgid "copyparty Service"
 msgstr "copyparty 服务"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "custom model only"
+msgstr "仅自定义模型"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "default"
 msgstr "默认"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
+msgid "disengage to enable always offroad"
+msgstr "请先退出控制以启用始终离车模式"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "down"
 msgstr "下"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "download failed"
 msgstr "下载失败"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "downloaded"
+msgstr "已下载"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "downloading"
+msgstr "正在下载"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "downloading..."
 msgstr "下载中..."
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "error"
+msgstr "错误"
+
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "failed to check for update"
 msgstr "检查更新失败"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "fetching..."
+msgstr "正在获取..."
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "finalizing update..."
@@ -2387,17 +2475,26 @@ msgstr "正在完成更新..."
 msgid "for \"{}\""
 msgstr "用于“{}”"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "getting ready"
+msgstr "准备中"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "h"
 msgstr "小时"
 
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
+#: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/sunnypilot/onroad/speed_renderer.py
 msgid "km/h"
 msgstr "km/h"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
+msgid "kph"
+msgstr "公里/小时"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
@@ -2423,7 +2520,13 @@ msgstr "分钟"
 msgid "metered"
 msgstr "计量"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
+msgid "models"
+msgstr "模型"
+
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
+#: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/initial_cruise_speed.py
@@ -2434,6 +2537,10 @@ msgstr "mph"
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "never"
 msgstr "从不"
+
+#: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
+msgid "no alerts"
+msgstr "无警报"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "now"
@@ -2451,9 +2558,23 @@ msgstr "paramsd 永久错误"
 msgid "paramsd Temporary Error"
 msgstr "paramsd 临时错误"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "progress"
+msgstr "进度"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "queued"
 msgstr "已排队"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "refresh models"
+msgstr "刷新模型"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "resuming..."
+msgstr "正在恢复..."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "right"
@@ -2463,9 +2584,33 @@ msgstr "右"
 msgid "s"
 msgstr "秒"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "select model"
+msgstr "选择模型"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "slide to"
+msgstr "滑动以"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
+msgid "slide to exit always offroad"
+msgstr "滑动退出始终离车模式"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
+msgid "slide to force offroad"
+msgstr "滑动强制离车模式"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "small"
 msgstr "小"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "small model"
+msgstr "小模型"
+
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "small models"
+msgstr "小模型"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
@@ -2495,6 +2640,10 @@ msgstr "sunnypilot 不会接管油门和刹车控制。将使用原厂 Toyota �
 msgid "take control"
 msgstr "接管控制"
 
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
+msgid "unavailable"
+msgstr "不可用"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "unmetered"
 msgstr "不限流量"
@@ -2516,6 +2665,7 @@ msgid "update available"
 msgstr "有可用更新"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "verifying"
 msgstr "校验中"
 
@@ -2549,6 +2699,7 @@ msgstr[0] "{} 分钟前"
 msgstr[1] "{} 分钟前"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose_base.py
+#: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "{} segment of your driving is in the training dataset so far."
 msgid_plural "{} segments of your driving is in the training dataset so far."
 msgstr[0] "到目前为止，您有 {} 段驾驶数据被用于训练数据集。"
@@ -2566,178 +2717,3 @@ msgstr "由 {} 驱动。若行程中失败，{} 将接管直到下次行程。"
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已订阅"
 
-#: openpilot/selfdrive/ui/layouts/main.py
-msgid "Panda firmware recovery required"
-msgstr "Panda 恢复需要完整断电"
-
-#: openpilot/selfdrive/ui/layouts/main.py
-msgid "Disconnect the C3XL from power for at least 10 seconds, then power it on again. A normal reboot will not work."
-msgstr "请断开 C3XL 电源，等待至少 10 秒后再上电。普通重启无效。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Guided Honda/Acura EPS diagnostics, dry run, and firmware write. Offroad only. Every dangerous action requires a separate confirmation."
-msgstr "引导式本田/讴歌 EPS 诊断、预演和固件写入。仅限停车状态。每个危险操作都需要单独确认。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Flashing the wrong firmware can permanently damage the EPS and disable power steering. Keep the vehicle stationary with stable power throughout. Do not disconnect power, turn off the ignition, or leave this screen while an operation is running."
-msgstr "错误的固件可能永久损坏 EPS 并导致动力转向失效。操作期间请保持车辆静止、供电稳定。运行期间请勿断开电源、关闭点火或离开此页面。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Confirm the vehicle is stationary with ignition ON, engine OFF, A/C off, OBD connected, and a stable power supply. The first operation only reads EPS diagnostics and does not write firmware."
-msgstr "请确认车辆静止，点火开关位于 ON，发动机未运行，空调关闭，OBD 已连接且供电稳定。第一步只读取 EPS 诊断信息，不会写入固件。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "The dry run validates the image and walks the EPS security/erase sequence, but aborts before the first mutating command. It does not write firmware."
-msgstr "预演会验证固件并执行 EPS 安全访问及擦除前流程，但在第一个写入命令前中止，不会写入固件。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "FINAL CONFIRMATION: The next operation erases and writes EPS firmware. If the image is wrong, the EPS may be permanently bricked. Do not touch the vehicle or disconnect power. Write the selected firmware now?"
-msgstr "最终确认：下一步将擦除并写入 EPS 固件。如果固件不匹配，EPS 可能永久损坏。请勿触碰车辆或断开电源。现在写入所选固件吗？"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Completed successfully."
-msgstr "操作成功完成。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Operation failed. Review the details before retrying."
-msgstr "操作失败。请先检查详细信息再重试。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "START"
-msgstr "开始"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "DIAGNOSING"
-msgstr "诊断中"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "DRY RUNNING"
-msgstr "预演中"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "FLASHING"
-msgstr "正在写入"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "I Understand"
-msgstr "我了解风险"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Select EPS firmware"
-msgstr "选择 EPS 固件"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "CAN bus 1 (recommended)"
-msgstr "CAN 1（推荐）"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "CAN bus 0"
-msgstr "CAN 0"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Select EPS CAN bus"
-msgstr "选择 EPS CAN 总线"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Run diagnostic"
-msgstr "运行诊断"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Run dry run"
-msgstr "运行预演"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "WRITE FIRMWARE"
-msgstr "写入固件"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Continue to dry run"
-msgstr "继续预演"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Retry diagnostic"
-msgstr "重试诊断"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Continue"
-msgstr "继续"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Retry dry run"
-msgstr "重试预演"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS Flash Result"
-msgstr "EPS 刷写结果"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS flashing is only available while offroad."
-msgstr "仅可在停车状态下执行 EPS 刷写。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "An EPS operation is already running. Wait for it to finish."
-msgstr "已有 EPS 操作正在运行，请等待完成。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS Firmware Flashing"
-msgstr "EPS 固件刷写"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Only Honda and Acura vehicles supported by this EPS tool should continue."
-msgstr "仅适用于此 EPS 工具支持的本田和讴歌车辆。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "No reviewed EPS firmware images were found."
-msgstr "未找到经过审核的 EPS 固件。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Select a reviewed EPS firmware image."
-msgstr "请选择一个经过审核的 EPS 固件。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Select an EPS CAN bus."
-msgstr "请选择 EPS CAN 总线。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Run EPS Diagnostic"
-msgstr "运行 EPS 诊断"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Firmware"
-msgstr "固件"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "CAN bus"
-msgstr "CAN 总线"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Run EPS Dry Run"
-msgstr "运行 EPS 预演"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Final EPS Write Confirmation"
-msgstr "EPS 最终写入确认"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS Diagnostic Result"
-msgstr "EPS 诊断结果"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS Dry Run Result"
-msgstr "EPS 预演结果"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "No reviewed firmware matches the detected EPS. UI flashing is blocked."
-msgstr "没有经过审核的固件与检测到的 EPS 匹配，已阻止通过 UI 刷写。"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Current EPS"
-msgstr "当前 EPS"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "Not detected"
-msgstr "未检测到"
-
-#: openpilot/selfdrive/ui/layouts/settings/eps_flash.py
-msgid "EPS flashing is only available on Honda and Acura vehicles."
-msgstr "EPS 刷写仅适用于本田和讴歌车辆。"

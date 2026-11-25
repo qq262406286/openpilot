@@ -185,6 +185,9 @@ class HudRenderer(Widget):
     if self.is_cruise_set:
       self._draw_set_speed(rect)
 
+    if self._can_draw_top_icons:
+      self._draw_current_speed(rect)
+
     self._draw_model_source(rect)
 
     self._draw_steering_wheel(rect)

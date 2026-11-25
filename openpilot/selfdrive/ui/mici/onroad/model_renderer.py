@@ -137,10 +137,9 @@ class ModelRenderer(Widget, ModelRendererSP):
       self._update_model(lead_one, path_x_array)
       self._transform_dirty = False
 
-    # Draw elements (hide when disengaged)
-    if ui_state.status != UIStatus.DISENGAGED:
-      self._draw_lane_lines()
-      self._draw_path()
+    # Keep the model preview visible onroad, even before engagement.
+    self._draw_lane_lines()
+    self._draw_path()
 
     if render_lead_indicator:
       self._update_leads(sm)

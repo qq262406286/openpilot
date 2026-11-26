@@ -43,7 +43,6 @@ class TurnSignalWidget(Widget):
     self._turn_signal_alpha_filter = FirstOrderFilter(0.0, 0.3, 1 / gui_app.target_fps)
 
     self._signal_texture = gui_app.texture('icons_mici/onroad/turn_signal_left.png', 120, 109, flip_x=(direction == IconSide.right))
-    self._blind_spot_texture = gui_app.texture('icons_mici/onroad/blind_spot_left.png', 120, 109, flip_x=(direction == IconSide.right))
     self._texture = self._signal_texture
 
   def _render(self, _):
@@ -59,8 +58,6 @@ class TurnSignalWidget(Widget):
       icon_alpha = int(min(self._turn_signal_alpha_filter.x, 255))
     else:
       icon_alpha = 255
-
-    self._texture = self._blind_spot_texture if self._type == 'blind_spot' else self._signal_texture
 
     if self._texture:
       pos_x = self._rect.x + (self._rect.width - self._texture.width) / 2
@@ -86,10 +83,8 @@ class TurnSignalController:
     self._right_signal = TurnSignalWidget(direction=IconSide.right)
 
   @staticmethod
-  def _update_signal(signal, blindspot, blinker):
-    if ui_state.blindspot and blindspot:
-      signal.activate('blind_spot')
-    elif ui_state.turn_signals and blinker:
+  def _update_signal(signal, blinker):
+    if ui_state.turn_signals and blinker:
       signal.activate('signal')
     else:
       signal.deactivate()
@@ -97,8 +92,8 @@ class TurnSignalController:
   def update(self):
     CS = ui_state.sm['carState']
 
-    self._update_signal(self._left_signal, CS.leftBlindspot, CS.leftBlinker)
-    self._update_signal(self._right_signal, CS.rightBlindspot, CS.rightBlinker)
+    self._update_signal(self._left_signal, CS.leftBlinker)
+    self._update_signal(self._right_signal, CS.rightBlinker)
 
   def render(self, rect: rl.Rectangle):
     if not ui_state.turn_signals and not ui_state.blindspot:

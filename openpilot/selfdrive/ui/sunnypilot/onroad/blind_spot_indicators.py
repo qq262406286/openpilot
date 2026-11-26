@@ -12,9 +12,9 @@ from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.common.filter_simple import FirstOrderFilter
 
-BAND_WIDTH = 26
-DANGER_BAND_WIDTH = 34
-CORE_WIDTH = 4
+MIN_BAND_WIDTH = 26
+MAX_BAND_WIDTH = 72
+DANGER_WIDTH_MULTIPLIER = 1.3
 NORMAL_COLOR = rl.Color(255, 176, 32, 255)
 DANGER_COLOR = rl.Color(255, 64, 48, 255)
 NORMAL_PULSE_RATE = 0.9
@@ -45,7 +45,10 @@ class BlindSpotIndicators:
     if alpha < 0.01:
       return
 
-    width = DANGER_BAND_WIDTH if danger else BAND_WIDTH
+    base_width = max(MIN_BAND_WIDTH, min(MAX_BAND_WIDTH, round(rect.height * 0.06)))
+    width = round(base_width * (DANGER_WIDTH_MULTIPLIER if danger else 1.0))
+    core_width = max(4, width // 8)
+    glow_width = width + max(10, width // 2)
     color = DANGER_COLOR if danger else NORMAL_COLOR
     pulse_rate = DANGER_PULSE_RATE if danger else NORMAL_PULSE_RATE
     pulse = 0.58 + 0.42 * (0.5 - 0.5 * math.cos(rl.get_time() * pulse_rate * 2 * math.pi))
@@ -54,8 +57,7 @@ class BlindSpotIndicators:
     glow = rl.Color(color.r, color.g, color.b, int(90 * alpha * pulse))
     transparent = rl.Color(color.r, color.g, color.b, 0)
 
-    glow_width = width + 10
-    glow_x = rect.x - 10 if left else rect.x + rect.width - glow_width
+    glow_x = rect.x - (glow_width - width) if left else rect.x + rect.width - glow_width
     glow_start, glow_end = (transparent, glow) if left else (glow, transparent)
     rl.draw_rectangle_gradient_h(int(glow_x), int(rect.y), glow_width, int(rect.height),
                                  glow_start, glow_end)
@@ -65,8 +67,8 @@ class BlindSpotIndicators:
     rl.draw_rectangle_gradient_h(int(band_x), int(rect.y), width, int(rect.height),
                                  band_start, band_end)
 
-    core_x = rect.x if left else rect.x + rect.width - CORE_WIDTH
-    rl.draw_rectangle(int(core_x), int(rect.y), CORE_WIDTH, int(rect.height), core)
+    core_x = rect.x if left else rect.x + rect.width - core_width
+    rl.draw_rectangle(int(core_x), int(rect.y), core_width, int(rect.height), core)
 
   def render(self, rect: rl.Rectangle) -> None:
     if not ui_state.blindspot:

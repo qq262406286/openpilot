@@ -24,7 +24,7 @@ function agnos_init {
     if "$AGNOS_PY" --verify "$MANIFEST"; then
       sudo reboot
     fi
-    if ! python3 -c 'import pyray; getattr(pyray, "GuiTextAlignment"); getattr(pyray, "GuiControl")' >/dev/null 2>&1; then
+    if ! python3 -c 'import pyray' >/dev/null 2>&1; then
       # Old AGNOS images may not have pyray. The GUI updater is only a wrapper
       # around the headless agnos.py flasher, so use the flasher directly.
       while true; do

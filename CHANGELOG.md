@@ -1,18 +1,18 @@
 sunnypilot Version MR.ONE-2026.12 (2026-12-02)
 ========================
 * Bluetooth
-  * 全新蓝牙系统：移植 sunnypilot 蓝牙架构（bluez/daemon/manager/protocol/radio），替代旧的 bluetooth_manager + BLE + connect_phone
-  * 蓝牙设置 UI（扫描、配对、连接、断开）
-  * 设备可被手机发现，蓝牙名显示为 comma-<序列号>
-  * 蓝牙设置中文翻译
-  * 补齐蓝牙参数 key（BluetoothDisconnectControllersOffroad、ButtonSimAddress、CruiseSpeedController）
+  * Ported the sunnypilot Bluetooth system (bluez/daemon/manager/protocol/radio), replacing the old bluetooth_manager + BLE + connect_phone
+  * Bluetooth settings UI (scan, pair, connect, disconnect)
+  * Device is discoverable by phones, named comma-<serial>
+  * Simplified Chinese translations for Bluetooth settings
+  * Added Bluetooth param keys (BluetoothDisconnectControllersOffroad, ButtonSimAddress, CruiseSpeedController)
 * AGNOS
-  * C3XL 专用固件 StarPilot C3 20.6.1（tici boot + system，R2 镜像分发）
-  * updater 替换为 toyopilot-c4 版本
+  * C3XL firmware StarPilot C3 20.6.1 (tici boot + system, served from R2 mirror)
+  * updater replaced with the toyopilot-c4 version
 * Models
-  * Blendful（融合车道居中）默认关闭
+  * Blendful (fused lane centering) defaults to off
 * System
-  * 禁用 modem 进程（C3XL 使用 WiFi）
+  * Disabled the modem process (C3XL uses WiFi)
 
 sunnypilot Version MR.ONE-2026 (2026-09-28)
 ========================

@@ -320,6 +320,13 @@ class BlueZClient:
     if reply.header.message_type == MessageType.error:
       raise RuntimeError(str(reply.body[0] if reply.body else "Unable to change Bluetooth discoverability"))
 
+  def set_alias(self, alias: str) -> None:
+    path, _ = self.adapter()
+    address = DBusAddress(path, bus_name=BLUEZ, interface=ADAPTER_IFACE)
+    reply = self.router.send_and_get_reply(Properties(address).set("Alias", "s", alias), timeout=10.0)
+    if reply.header.message_type == MessageType.error:
+      raise RuntimeError(str(reply.body[0] if reply.body else "Unable to set Bluetooth alias"))
+
   def start_discovery(self) -> None:
     path, _ = self.adapter()
     self._call(path, ADAPTER_IFACE, "StartDiscovery")

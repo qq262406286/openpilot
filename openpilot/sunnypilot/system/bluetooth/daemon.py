@@ -13,6 +13,18 @@ from openpilot.sunnypilot.system.bluetooth.protocol import BLUETOOTH_SOCKET_PATH
 from openpilot.sunnypilot.system.bluetooth.radio import BluetoothRadio
 
 
+def get_serial() -> str:
+  try:
+    with open("/proc/cmdline") as f:
+      cmdline = f.read()
+    for part in cmdline.split():
+      if part.startswith("androidboot.serialno="):
+        return part.split("=", 1)[1]
+  except Exception:
+    pass
+  return "unknown"
+
+
 OFFROAD_COMMANDS = {"start_scan", "stop_scan", "pair", "forget", "pairing_response"}
 SCAN_DURATION = 20.0
 RECONNECT_INTERVAL_SECONDS = 15.0
@@ -56,6 +68,7 @@ class BluetoothController:
         self._bluez.agent.set_auto_accept_incoming(False)
         try:
           self._bluez.set_discoverable(True)
+          self._bluez.set_alias("comma-" + get_serial())
         except Exception as error:
           cloudlog.warning(f"Bluetooth discoverability setup failed: {error}")
       return self._bluez

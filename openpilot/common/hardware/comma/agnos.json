@@ -57,23 +57,23 @@
   {
     "full_check": true,
     "has_ab": true,
-    "hash": "c30f7d7ebca14afe18900b6dbffbde0e8fa3f25330de989d7f8154d1cba922db",
-    "hash_raw": "c30f7d7ebca14afe18900b6dbffbde0e8fa3f25330de989d7f8154d1cba922db",
+    "hash": "3738917c3745cf7e4f317f91d2ad57476f978ac5173af6fa521ebd00288a7772",
+    "hash_raw": "3738917c3745cf7e4f317f91d2ad57476f978ac5173af6fa521ebd00288a7772",
     "name": "boot",
-    "ondevice_hash": "c30f7d7ebca14afe18900b6dbffbde0e8fa3f25330de989d7f8154d1cba922db",
-    "size": 48232448,
+    "ondevice_hash": "3738917c3745cf7e4f317f91d2ad57476f978ac5173af6fa521ebd00288a7772",
+    "size": 48302080,
     "sparse": false,
-    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-sunny-bt-stable-20261202/boot-c30f7d7ebca14afe18900b6dbffbde0e8fa3f25330de989d7f8154d1cba922db.img.xz"
+    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-star-c3xl-20.5-20261202/boot-3738917c3745cf7e4f317f91d2ad57476f978ac5173af6fa521ebd00288a7772.img.xz"
   },
   {
     "full_check": false,
     "has_ab": true,
-    "hash": "1b4a360c5bd0ba30c50dbcf7d6a180b602fe7ff20989aab1d4252661fa28be6e",
-    "hash_raw": "a228d9f809d80ac733c6c86b3bf0428cc8455c03ce4b8718610978413a3e7016",
+    "hash": "f6820c16571ca5b93fece728486b11b9d01f5fab2560ccf69484877574e2c0ae",
+    "hash_raw": "57cd70efeaa53a0bb142f86f7afbd96038304bd23eb8b75466fb6c73b8c80e1c",
     "name": "system",
-    "ondevice_hash": "a228d9f809d80ac733c6c86b3bf0428cc8455c03ce4b8718610978413a3e7016",
+    "ondevice_hash": "57cd70efeaa53a0bb142f86f7afbd96038304bd23eb8b75466fb6c73b8c80e1c",
     "size": 2147483648,
     "sparse": true,
-    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-sunny-bt-stable-20261202/system-1b4a360c5bd0ba30c50dbcf7d6a180b602fe7ff20989aab1d4252661fa28be6e.img.xz"
+    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-star-c3xl-20.5-20261202/system-57cd70efeaa53a0bb142f86f7afbd96038304bd23eb8b75466fb6c73b8c80e1c.img.xz"
   }
 ]

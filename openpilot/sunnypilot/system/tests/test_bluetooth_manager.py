@@ -546,7 +546,7 @@ class TestDaemon(OpenpilotTestCase):
     daemon.step(101.0)
     assert params.puts == [cp.WINDOW_KEY, bm.STATUS_KEY]
     assert params.data[cp.WINDOW_KEY] == {"seq": 0, "state": "closed", "reason": "", "prompt": None}
-    bt.set_enabled.assert_called_with(False)
+    bt.set_enabled.assert_called_with(True)
 
   def test_cancel(self, mocker):
     daemon, params, bt = make_daemon(mocker)
@@ -556,7 +556,7 @@ class TestDaemon(OpenpilotTestCase):
     daemon.step(101.0)
 
     assert params.data[cp.WINDOW_KEY] == {"seq": 7, "state": "closed", "reason": "cancel", "prompt": None}
-    bt.set_enabled.assert_called_with(False)
+    bt.set_enabled.assert_called_with(True)
 
   def test_not_opened_while_bluetooth_is_off(self, mocker):
     daemon, params, bt = make_daemon(mocker, BluetoothAllowed=False)
@@ -584,7 +584,7 @@ class TestDaemon(OpenpilotTestCase):
     daemon.step(100.0)
 
     assert params.data[cp.WINDOW_KEY] == {"seq": 7, "state": "closed", "reason": "no_key"}
-    bt.set_enabled.assert_called_with(False)
+    bt.set_enabled.assert_called_with(True)
 
     cp.qr_text.side_effect = ValueError
     request(params, "open", 8)
@@ -659,7 +659,7 @@ class TestDaemon(OpenpilotTestCase):
     on_write(DEVICE, b"\x01", 247)
     bt.disconnect.assert_called_once_with(DEVICE)
     on_tick()
-    bt.set_enabled.assert_called_with(False)
+    bt.set_enabled.assert_called_with(True)
 
   def test_main_replaces_a_failed_manager_and_keeps_ticking(self, mocker):
     manager, handlers, params = self.run_main(mocker, [ConnectionResetError(), ValueError(), "signal"])

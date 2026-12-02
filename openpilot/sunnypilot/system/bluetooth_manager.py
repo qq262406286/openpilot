@@ -437,7 +437,7 @@ class Daemon:
     self._act(self._engine.tick(now))
 
     phones = grant_count()
-    enabled = allowed and (window.active or phones >= 1)
+    enabled = allowed
     bt.set_enabled(enabled)
     if not enabled or bt.ready:
       self._retry_at = None

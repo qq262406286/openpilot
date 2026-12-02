@@ -684,7 +684,7 @@ class TestRpcOverSession(OpenpilotTestCase):
         # Pump until OPEN_OK arrives
         for _ in range(10):
           for fd, events in h.engine.stream_selector_entries():
-            h._deliver(h.engine.on_stream_ready(fd, bool(events & selectors.EVENT_READ), bool(events & selectors.EVENT_WRITE)))
+            h.route(h.engine.on_stream_ready(fd, bool(events & selectors.EVENT_READ), bool(events & selectors.EVENT_WRITE)))
           if phone.inbox:
             break
         ok = phone.pop_record(s.STREAM)
@@ -699,7 +699,7 @@ class TestRpcOverSession(OpenpilotTestCase):
         conn.sendall(b"SSH-2.0-OpenSSH\r\n")
         for _ in range(10):
           for fd, events in h.engine.stream_selector_entries():
-            h._deliver(h.engine.on_stream_ready(fd, bool(events & selectors.EVENT_READ), bool(events & selectors.EVENT_WRITE)))
+            h.route(h.engine.on_stream_ready(fd, bool(events & selectors.EVENT_READ), bool(events & selectors.EVENT_WRITE)))
           if phone.inbox:
             break
         echoed = phone.pop_record(s.STREAM)

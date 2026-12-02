@@ -13,8 +13,8 @@ from openpilot.common.params import ParamKeyType
 from openpilot.common.version import get_version
 from openpilot.sunnypilot.sunnylink.athena.params_guard import BLOCKED_PARAMS, is_local_param
 from openpilot.sunnypilot.models.model_name import DEFAULT_BIG_MODEL, DEFAULT_MODEL
-from openpilot.sunnypilot.sunnylink.capabilities import CAPABILITY_LABELS, CAR_CAPABILITY_FIELDS, generate_capabilities
-from openpilot.sunnypilot.sunnylink.tools.generate_settings_schema import generate_schema
+from openpilot.sunnypilot.sunnylink import capabilities as sl_capabilities
+from openpilot.sunnypilot.sunnylink.tools import generate_settings_schema
 
 # what sunnylink's getParams reports for a key that was never set and has no default
 UNSET_VALUES = {ParamKeyType.BOOL: False, ParamKeyType.INT: 0, ParamKeyType.FLOAT: 0.0, ParamKeyType.STRING: "", ParamKeyType.JSON: {}}
@@ -177,10 +177,10 @@ class Rpc:
 
   def _params_metadata(self) -> dict:
     try:
-      schema = generate_schema()
-      schema["capabilities"] = generate_capabilities(self._params)
-      schema["capability_labels"] = CAPABILITY_LABELS
-      schema["car_capability_fields"] = CAR_CAPABILITY_FIELDS
+      schema = generate_settings_schema.generate_schema()
+      schema["capabilities"] = sl_capabilities.generate_capabilities(self._params)
+      schema["capability_labels"] = sl_capabilities.CAPABILITY_LABELS
+      schema["car_capability_fields"] = sl_capabilities.CAR_CAPABILITY_FIELDS
       schema["default_model"] = DEFAULT_MODEL
       schema["default_big_model"] = DEFAULT_BIG_MODEL
       schema["chestnut_active"] = self._params.get_bool("ChestnutActive")

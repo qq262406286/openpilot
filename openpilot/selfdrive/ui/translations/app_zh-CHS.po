@@ -3376,3 +3376,43 @@ msgstr "打开蓝牙"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
 msgid "{} connected"
 msgstr "已连接 {} 台"
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Stop scan"
+msgstr "停止扫描"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Scan for devices"
+msgstr "搜索设备"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Connect"
+msgstr "连接"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "connected"
+msgstr "已连接"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "controller"
+msgstr "控制器"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "button sim"
+msgstr "按键模拟"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Bluetooth device"
+msgstr "蓝牙设备"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Pair {}?"
+msgstr "配对 {}？"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+msgid "Pair"
+msgstr "配对"
+

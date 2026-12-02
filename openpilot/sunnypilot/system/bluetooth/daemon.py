@@ -55,7 +55,7 @@ class BluetoothController:
         self._bluez.set_powered(True)
         self._bluez.agent.set_auto_accept_incoming(False)
         try:
-          self._bluez.set_discoverable(False)
+          self._bluez.set_discoverable(True)
         except Exception as error:
           cloudlog.warning(f"Bluetooth discoverability setup failed: {error}")
       return self._bluez

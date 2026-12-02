@@ -10,7 +10,6 @@ import time
 import pyray as rl
 from dataclasses import dataclass
 from openpilot.selfdrive.ui.ui_state import ui_state, ChestnutState
-from openpilot.sunnypilot.system.connect_phone import phone_indicator, read_status
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.lib.multilang import tr_noop
 
@@ -71,7 +70,7 @@ class SidebarSP:
     now = time.monotonic()
     if now - self._bt_polled_at >= BT_POLL_SECONDS:
       self._bt_polled_at = now
-      self._bt_state = phone_indicator(read_status(ui_state.params))
+      self._bt_state = "hidden"
     if self._bt_state == "hidden":
       return
     alpha = 255 if self._bt_state == "connected" else int(255 * BT_WAITING_OPACITY)

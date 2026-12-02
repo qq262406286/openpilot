@@ -23,7 +23,7 @@ export FPS=30
 export DISABLE_DRIVER=1
 
 if [ -z "$AGNOS_VERSION" ]; then
-  export AGNOS_VERSION="20.5"
+  export AGNOS_VERSION="20.6.1"
 fi
 
 export STAGING_ROOT="/data/safe_staging"

@@ -4,8 +4,10 @@ Copyright (c) 2021-, sunnypilot, and a number of other contributors.
 This file is part of sunnypilot and is licensed under the MIT License.
 See the LICENSE.md file in the root directory for more details.
 """
+import os
 import selectors
 import signal
+import subprocess
 import threading
 import time
 from collections.abc import Callable
@@ -59,6 +61,13 @@ STOP_CALL_TIMEOUT = 0.5  # seconds, once stop() is called: the manager kills the
 ENABLE_RETRY_AFTER = 10.0  # seconds enabled without a ready adapter
 RESTART_BACKOFF = 1.0  # seconds before a new manager replaces a failed one, doubling up to the maximum
 RESTART_BACKOFF_MAX = 60.0  # seconds
+
+
+def _ensure_bt_tty():
+  # Older C3XL systems attach to /dev/ttyHS1, but the actual Bluetooth UART is
+  # /dev/ttyHS0. Recreate the symlink if the old node is missing.
+  if os.path.exists("/dev/ttyHS0") and not os.path.exists("/dev/ttyHS1"):
+    subprocess.run(["sudo", "-n", "ln", "-sf", "/dev/ttyHS0", "/dev/ttyHS1"], check=False)
 
 
 def _prop(ifaces: dict, iface: str, name: str, default=None):
@@ -451,6 +460,7 @@ class Daemon:
 
 
 def main():
+  _ensure_bt_tty()
   # selfdrived blocks engagement while an always-run process is dead, and the manager never starts it again:
   # only a signal ends this loop
   exiting = threading.Event()

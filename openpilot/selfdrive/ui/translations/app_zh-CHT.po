@@ -2476,3 +2476,360 @@ msgstr ""
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已訂閱"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "8 phones already connected"
+msgstr "已連線 8 支手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Allow"
+msgstr "允許"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Allow phones to connect to this device over Bluetooth."
+msgstr "允許手機透過藍牙連線到此裝置。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth did not start"
+msgstr "藍牙未能啟動"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth is off. Turn Bluetooth on to connect a phone."
+msgstr "藍牙已關閉。請先開啟藍牙再連線手機。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Check that both screens show the same code, then tap Allow"
+msgstr "確認兩邊螢幕顯示的配對碼相同，然後點擊「允許」"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Code {}\nIs the same code on your phone?"
+msgstr "配對碼 {}\n手機顯示的配對碼是否相同？"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connect a phone to {}"
+msgstr "將手機連線到 {}"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connect phone"
+msgstr "連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connecting phone"
+msgstr "正在連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Deny"
+msgstr "拒絕"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Open the sunnylink app and tap Connect phone"
+msgstr "開啟手機 App，點擊「連線手機」"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone connected."
+msgstr "手機已連線。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected."
+msgstr "手機未連線。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: 8 phones are already connected. Remove one first."
+msgstr "手機未連線：已連線 8 支手機，請先移除一支。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: Allow was not tapped in time."
+msgstr "手機未連線：未及時點擊「允許」。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: the phone disconnected."
+msgstr "手機未連線：手機已中斷。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: too many wrong codes. Try again."
+msgstr "手機未連線：配對碼錯誤次數過多，請重試。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Remove"
+msgstr "移除"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Remove \"{}\"?"
+msgstr "移除「{}」？"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Scan the QR code on the right"
+msgstr "掃描右側 QR 條碼"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Scan the QR code on the right, or type {}"
+msgstr "掃描右側 QR 條碼，或輸入 {}"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Starting Bluetooth"
+msgstr "正在啟動藍牙"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "The connect window timed out. Try again."
+msgstr "連線逾時，請重試。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "The device key is unavailable. Reboot and try again."
+msgstr "裝置金鑰不可用，請重新啟動後再試。"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Time left {}:{:02d}"
+msgstr "剩餘時間 {}:{:02d}"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "allow\nthis phone"
+msgstr "允許\n此手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "allow not tapped in time"
+msgstr "未及時點擊允許"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "bluetooth"
+msgstr "藍牙"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "bluetooth did not start"
+msgstr "藍牙未能啟動"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connect phone"
+msgstr "連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connect timed out"
+msgstr "連線逾時"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connecting phone"
+msgstr "正在連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "deny"
+msgstr "拒絕"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "device key unavailable"
+msgstr "裝置金鑰不可用"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "expires in"
+msgstr "剩餘"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "no phones connected yet"
+msgstr "尚無已連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "none connected"
+msgstr "未連線"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone connected"
+msgstr "手機已連線"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone disconnected"
+msgstr "手機已中斷"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone not connected"
+msgstr "手機未連線"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phones"
+msgstr "已連線手機"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "remove"
+msgstr "移除"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "same code on your phone?"
+msgstr "手機顯示的配對碼相同？"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "scan or type"
+msgstr "掃描或輸入"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "slide to remove"
+msgstr "滑動移除"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "starting bluetooth"
+msgstr "正在啟動藍牙"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "too many wrong codes"
+msgstr "配對碼錯誤次數過多"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "turn on bluetooth"
+msgstr "開啟藍牙"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "{} connected"
+msgstr "已連線 {} 支"

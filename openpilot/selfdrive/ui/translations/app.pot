@@ -3015,3 +3015,359 @@ msgstr ""
 msgid "Reverse"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "8 phones already connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Allow"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Allow phones to connect to this device over Bluetooth."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth did not start"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Bluetooth is off. Turn Bluetooth on to connect a phone."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Check that both screens show the same code, then tap Allow"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Code {}\nIs the same code on your phone?"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connect a phone to {}"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connect phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Connecting phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Deny"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Open the sunnylink app and tap Connect phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone connected."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: 8 phones are already connected. Remove one first."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: Allow was not tapped in time."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: the phone disconnected."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Phone not connected: too many wrong codes. Try again."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Remove"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Remove \"{}\"?"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Scan the QR code on the right"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Scan the QR code on the right, or type {}"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Starting Bluetooth"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "The connect window timed out. Try again."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "The device key is unavailable. Reboot and try again."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "Time left {}:{:02d}"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "allow\nthis phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "allow not tapped in time"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "bluetooth"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "bluetooth did not start"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connect phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connect timed out"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "connecting phone"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "deny"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "device key unavailable"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "expires in"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "no phones connected yet"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "none connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone disconnected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phone not connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "phones"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "remove"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "same code on your phone?"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "scan or type"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "slide to remove"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "starting bluetooth"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "too many wrong codes"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "turn on bluetooth"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/connect_phone.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/bluetooth.py
+#: openpilot/selfdrive/ui/sunnypilot/mici/layouts/connect_phone.py
+msgid "{} connected"
+msgstr ""

@@ -16,22 +16,9 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.sunnypilot.selfdrive.pandad.rivian_long_flasher import flash_rivian_long
 
 PANDA_APP_BOOT_TIMEOUT = 15.0
-PANDA_POST_COLD_BOOT_TIMEOUT = 60.0
 PANDA_DFU_TIMEOUT = 5.0
 PANDA_COLD_BOOT_REQUIRED = "PandaColdBootRequired"
 PANDA_COLD_BOOT_REQUIRED_FN = Path("/data/panda_cold_boot_required")
-PANDA_BOOTSTUB_PROVISIONED = "PandaBootstubProvisioned"
-PANDA_BOOTSTUB_PROVISIONED_FN = Path("/data/panda_bootstub_provisioned")
-
-
-def get_bool_param(key: str, fallback_path: Path) -> bool:
-  try:
-    return Params().get_bool(key)
-  except UnknownKeyName:
-    try:
-      return fallback_path.read_text(encoding="utf-8").strip() == "1"
-    except OSError:
-      return False
 
 
 def set_bool_param(key: str, fallback_path: Path, value: bool) -> None:
@@ -45,10 +32,6 @@ def set_bool_param(key: str, fallback_path: Path, value: bool) -> None:
 
 def set_cold_boot_required(required: bool) -> None:
   set_bool_param(PANDA_COLD_BOOT_REQUIRED, PANDA_COLD_BOOT_REQUIRED_FN, required)
-
-
-def set_bootstub_provisioned(provisioned: bool) -> None:
-  set_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN, provisioned)
 
 
 def wait_for_panda(timeout: float) -> list[str]:
@@ -121,14 +104,12 @@ def prepare_internal_bootstub() -> bool:
 
   if wait_for_panda(PANDA_APP_BOOT_TIMEOUT):
     cloudlog.info("Bootstub enumerated after jump; continuing with app flashing")
-    set_bootstub_provisioned(True)
     set_cold_boot_required(False)
     return False
 
   # Only a failed jump leaves the panda without a usable bootstub, so a real
   # power cycle is the last resort rather than the default.
   cloudlog.warning("Bootstub flashed but did not enumerate after jump; full power cycle required")
-  set_bootstub_provisioned(True)
   set_cold_boot_required(True)
   return True
 
@@ -175,11 +156,8 @@ def flash_panda(panda_serial: str):
     cloudlog.info("Version mismatch after flashing, exiting")
     raise AssertionError
 
-  set_bootstub_provisioned(True)
+  # The app is running, so any pending cold-boot prompt is stale.
   set_cold_boot_required(False)
-  # Keep the bootstub-provisioned marker for the lifetime of the device. If the
-  # app is slow to appear on a later boot, waiting for the bootstub is safe;
-  # reflashing the bootstub on every boot is not.
   panda.close()
 
 
@@ -227,21 +205,15 @@ def main() -> None:
   while not do_exit:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
-      bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
 
       HARDWARE.reset_internal_panda()
       count += 1
 
       panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
-      if not panda_serials and bootstub_provisioned:
-        # A previously provisioned bootstub normally shows up right after a cold
-        # boot, so give it the longer window once before falling back to the ROM.
-        cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
-        panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
-
       if not panda_serials:
-        # Always fall back to the ROM bootloader instead of only waiting for a
-        # cold boot: a stale provisioned flag must never deadlock recovery.
+        # Nothing enumerated: fall back to the ROM bootloader instead of asking
+        # for a power cycle, which cannot create a bootstub that was never
+        # written. Recovery is idempotent, so retrying here is always safe.
         cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
         if prepare_internal_bootstub():
           # The bootstub could not be started by a jump, so keep this process

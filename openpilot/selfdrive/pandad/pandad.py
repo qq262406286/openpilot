@@ -87,7 +87,9 @@ def wait_for_internal_dfu(timeout: float) -> list[str]:
 def prepare_internal_bootstub() -> bool:
   """Enter the ROM bootloader and provision the packaged bootstub.
 
-  Returns True when the panda must be fully powered off before app flashing.
+  Returns True only when the freshly written bootstub does not come up and the
+  panda must be fully powered off before app flashing. A jump out of the ROM
+  bootloader is enough on this hardware, so the cold boot is a fallback.
   The ROM path is only used when no app enumerated after the normal boot window.
   """
   HARDWARE.recover_internal_panda()
@@ -109,11 +111,23 @@ def prepare_internal_bootstub() -> bool:
         bootstub = f.read()
       cloudlog.info(f"Flashing internal panda bootstub ({len(bootstub)} bytes)")
       dfu.program_bootstub(bootstub)
+      # Jump straight into the freshly written bootstub. Without this the MCU
+      # stays parked in the ROM bootloader, never enumerates over SPI, and the
+      # write only takes effect after an external power cycle.
+      dfu.reset()
   except Exception:
     set_cold_boot_required(False)
     raise
 
-  cloudlog.warning("Bootstub flashed successfully; full power cycle required before app flashing")
+  if wait_for_panda(PANDA_APP_BOOT_TIMEOUT):
+    cloudlog.info("Bootstub enumerated after jump; continuing with app flashing")
+    set_bootstub_provisioned(True)
+    set_cold_boot_required(False)
+    return False
+
+  # Only a failed jump leaves the panda without a usable bootstub, so a real
+  # power cycle is the last resort rather than the default.
+  cloudlog.warning("Bootstub flashed but did not enumerate after jump; full power cycle required")
   set_bootstub_provisioned(True)
   set_cold_boot_required(True)
   return True
@@ -214,37 +228,32 @@ def main() -> None:
     try:
       cloudlog.event("pandad.flash_and_connect", count=count)
       bootstub_provisioned = get_bool_param(PANDA_BOOTSTUB_PROVISIONED, PANDA_BOOTSTUB_PROVISIONED_FN)
-      # A cold-boot prompt is only actionable after a bootstub was successfully
-      # written. Clear any stale prompt while entering a new recovery attempt.
-      set_cold_boot_required(False)
 
       HARDWARE.reset_internal_panda()
       count += 1
 
       panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+      if not panda_serials and bootstub_provisioned:
+        # A previously provisioned bootstub normally shows up right after a cold
+        # boot, so give it the longer window once before falling back to the ROM.
+        cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
+        panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
+
       if not panda_serials:
-        if bootstub_provisioned:
-          cloudlog.info("Waiting for previously provisioned bootstub after cold boot")
-          panda_serials = wait_for_panda(PANDA_POST_COLD_BOOT_TIMEOUT)
-          if not panda_serials:
-            # The cold boot has already happened. Asking for another one cannot
-            # create a working bootstub, so surface this as a hardware recovery
-            # failure instead of showing the misleading cold-boot prompt.
-            cloudlog.error("Provisioned bootstub did not enumerate after cold boot; hardware bootstub recovery required")
-            set_cold_boot_required(False)
-            continue
-        else:
-          cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
-          if prepare_internal_bootstub():
-            # A bootstub write must be followed by a real power cycle. Keep this
-            # process alive so manager does not immediately retry app flashing.
-            while not do_exit:
-              time.sleep(1)
-            break
-          panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
-          if not panda_serials:
-            cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
-            continue
+        # Always fall back to the ROM bootloader instead of only waiting for a
+        # cold boot: a stale provisioned flag must never deadlock recovery.
+        cloudlog.info("Panda did not enumerate after reset, checking internal ROM bootloader")
+        if prepare_internal_bootstub():
+          # The bootstub could not be started by a jump, so keep this process
+          # alive until the user power cycles the device; otherwise manager
+          # immediately retries app flashing against a dead bootstub.
+          while not do_exit:
+            time.sleep(1)
+          break
+        panda_serials = wait_for_panda(PANDA_APP_BOOT_TIMEOUT)
+        if not panda_serials:
+          cloudlog.warning("Panda still missing after ROM bootloader recovery, retrying")
+          continue
 
       panda_serials = Panda.list()
       if len(panda_serials):

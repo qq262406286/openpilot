@@ -67,8 +67,8 @@
   },
   {
     "name": "system",
-    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-star-c3xl-20.6.2-20261203/system-2f69548b229f67bbff54f4a69bfb64c24b54fddb8f4c58018e8def41ce952398.img.xz",
-    "hash": "1feb2b01eba4f57f5141f0126513a1f55430c2842d184a8a0bcc0098b5221c13",
+    "url": "https://pub-c2f6aecf8ae1480090fc1e130c185fa2.r2.dev/r2-star-c3xl-20.6.2-20261204/system-2f69548b229f67bbff54f4a69bfb64c24b54fddb8f4c58018e8def41ce952398.img.xz",
+    "hash": "998612a1c46308ce185f11a19325c5869487f98386e5f0d273deb3c8370f0806",
     "hash_raw": "2f69548b229f67bbff54f4a69bfb64c24b54fddb8f4c58018e8def41ce952398",
     "size": 4718592000,
     "sparse": true,

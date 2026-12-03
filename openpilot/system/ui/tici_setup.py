@@ -31,6 +31,10 @@ BUTTON_HEIGHT = 160
 BUTTON_SPACING = 50
 
 OPENPILOT_URL = "https://openpilot.comma.ai"
+# The setup screen has to come up on networks where comma.ai is unreachable, so
+# probe a widely reachable endpoint instead of the installer source. Plain HTTP
+# keeps the probe working before the (RTC-less) clock has been set by NTP.
+CONNECTIVITY_CHECK_URL = "http://www.baidu.com"
 USER_AGENT = f"AGNOSSetup-{HARDWARE.get_os_version()}"
 
 INSTALLER_DESTINATION_PATH = "/tmp/installer"
@@ -214,7 +218,7 @@ class Setup(Widget):
     while not self.stop_network_check_thread.is_set():
       if self.state == SetupState.NETWORK_SETUP:
         try:
-          urllib.request.urlopen(OPENPILOT_URL, timeout=2.0)
+          urllib.request.urlopen(CONNECTIVITY_CHECK_URL, timeout=2.0)
           self.network_connected.set()
           if HARDWARE.get_network_type() == NetworkType.wifi:
             self.wifi_connected.set()

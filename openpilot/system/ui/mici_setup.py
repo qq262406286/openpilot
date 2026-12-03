@@ -33,6 +33,10 @@ from openpilot.selfdrive.ui.mici.widgets.button import BigButton, GreyBigButton
 NetworkType = log.DeviceState.NetworkType
 
 OPENPILOT_URL = "https://openpilot.comma.ai"
+# The setup screen has to come up on networks where comma.ai is unreachable, so
+# probe a widely reachable endpoint instead of the installer source. Plain HTTP
+# keeps the probe working before the (RTC-less) clock has been set by NTP.
+CONNECTIVITY_CHECK_URL = "http://www.baidu.com"
 USER_AGENT = f"AGNOSSetup-{HARDWARE.get_os_version()}"
 
 INSTALLER_DESTINATION_PATH = "/tmp/installer"
@@ -73,7 +77,7 @@ class NetworkConnectivityMonitor:
     while not self._stop_event.is_set():
       if self._should_check():
         try:
-          request = urllib.request.Request(OPENPILOT_URL, method="HEAD")
+          request = urllib.request.Request(CONNECTIVITY_CHECK_URL, method="HEAD")
           urllib.request.urlopen(request, timeout=2.0)
 
           # Discard stale result if invalidated during request

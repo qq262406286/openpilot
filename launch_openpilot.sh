@@ -10,8 +10,8 @@ echo -n "0" > /data/params/d/IsMetric
 
 
 
-# Force device timezone to Asia/Shanghai (Beijing)
-sudo ln -sf /usr/share/zoneinfo/Asia/Shanghai /data/etc/localtime
-sudo sh -c 'echo Asia/Shanghai > /data/etc/timezone'
-export TZ="Asia/Shanghai"
+# Force device timezone to America/Los_Angeles
+sudo ln -sf /usr/share/zoneinfo/America/Los_Angeles /data/etc/localtime
+sudo sh -c 'echo America/Los_Angeles > /data/etc/timezone'
+export TZ="America/Los_Angeles"
 exec ./launch_chffrplus.sh

@@ -201,7 +201,7 @@ class Soundd(QuietMode):
           self.spl_filter_weighted.update(sm["soundPressure"].soundPressureWeightedDb)
           if self.current_alert == AudibleAlert.none:
             self.current_volume = self.calculate_volume(float(self.spl_filter_weighted.x))
-        elif time.monotonic() - sm.recv_time['soundPressure'] > SPL_STALE_TIMEOUT:
+        elif self.current_alert == AudibleAlert.none and time.monotonic() - sm.recv_time['soundPressure'] > SPL_STALE_TIMEOUT:
           # micd 没跑(被注释掉了)时收不到 soundPressure，别让音量一直停在 MIN_VOLUME
           self.current_volume = FALLBACK_VOLUME
 
